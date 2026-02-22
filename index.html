@@ -1,748 +1,317 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Customs Tariff Calculator | BD FY 2025-26</title>
-    <meta name="description" content="Calculate customs duties and taxes for imports using HS Code. Supports FOB, C&F, and CIF valuation methods with freight type selection.">
-    <meta name="keywords" content="Customs Tariff Calculator, Import Duty Calculator, Bangladesh Customs, FOB C&F CIF, Tariff Rates">
-
-    <!-- Favicon -->
-    <link rel="icon" type="image/png" href="https://taxcalculator.bd/static/images/favicon.png">
-
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Customs Tariff Calculator (BD FY 2025-26)</title>
     <style>
-        body {
-            font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            padding: 50px 0px;
-        }
-        .calculator-container {
-            width: 100%;
-            max-width: 700px;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            margin: 0 auto;
-            transition: all 0.4s ease;
-        }
-        .calculator-container:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
-        }
-        h1 {
-            color: #0f172a;
-            text-align: center;
-            margin-bottom: 40px;
-            font-size: 32px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-        }
-        h1::after {
-            content: '';
-            display: block;
-            width: 50px;
-            height: 4px;
-            background: linear-gradient(to right, #10b981, #3b82f6);
-            margin: 15px auto 0;
-            border-radius: 2px;
-        }
-        .outlined-field {
-            position: relative;
-            margin-bottom: 30px;
-        }
-        .outlined-field input,
-        .outlined-field select {
-            width: 100%;
-            padding: 15px 20px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            font-size: 16px;
-            background-color: #ffffff;
-            transition: all 0.3s ease;
-            color: #0f172a;
-        }
-        .outlined-field input:focus,
-        .outlined-field select:focus {
-            border-color: #10b981;
-            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
-            outline: none;
-        }
-        .outlined-field label {
-            position: absolute;
-            top: -12px;
-            left: 15px;
-            background-color: white;
-            padding: 0 8px;
-            font-size: 14px;
-            color: #9e9e9e;
-            transition: all 0.3s ease;
-            pointer-events: none;
-        }
-        .outlined-field input:focus + label,
-        .outlined-field select:focus + label,
-        .outlined-field input:not(:placeholder-shown) + label,
-        .outlined-field select:not([value=""]) + label {
-            color: #10b981;
-            font-weight: 600;
-            font-size: 12px;
-            top: -20px;
-        }
-        button[type="submit"] {
-            width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            font-size: 18px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
-        }
-        button[type="submit"]:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.6);
-        }
-        #errorMessage {
-            color: #ef4444;
-            margin-bottom: 20px;
-            font-weight: 600;
-            text-align: center;
-            padding: 10px;
-            border-radius: 8px;
-            background-color: rgba(239, 68, 68, 0.1);
-            display: none;
-        }
-        #loadingIndicator {
-            text-align: center;
-            margin-top: 20px;
-            color: #10b981;
-            font-weight: 600;
-            display: none;
-        }
-        #results {
-            margin-top: 40px;
-            background-color: white;
-            border-radius: 12px;
-            box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
-            overflow: hidden;
-        }
-        #results table {
-            width: 100%;
-            border-collapse: separate;
-            border-spacing: 0;
-        }
-        #results th, #results td {
-            border: none;
-            padding: 16px;
-            text-align: left;
-        }
-        #results th {
-            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
-            color: white;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            text-align: center;
-        }
-        #results td {
-            border-bottom: 1px solid #e0e0e0;
-        }
-        #results tr:last-child td {
-            border-bottom: none;
-        }
-        #results tr:nth-child(even) {
-            background-color: #f8fafc;
-        }
-        #results tr:hover {
-            background-color: #ecfdf5;
-        }
-        #results td:first-child {
-            font-weight: 600;
-            color: #0f172a;
-        }
-        #results td:last-child {
-            text-align: right;
-            font-family: 'Roboto Mono', monospace;
-        }
-        #results .total-row {
-            font-weight: bold;
-            background-color: #ecfdf5;
-        }
-        #results .total-row td {
-            border-top: 2px solid #10b981;
-        }
-        @media (max-width: 768px) {
-            .calculator-container { padding: 5px; }
-            h1 { font-size: 28px; }
-            .outlined-field input, .outlined-field select, button[type="submit"] { font-size: 16px; }
-            #results th, #results td { padding: 12px; }
+        :root {
+            --primary-green: #10b981;
+            --secondary-blue: #3b82f6;
+            --dark-navy: #0f172a;
+            --light-gray: #f8fafc;
+            --border-color: #e2e8f0;
         }
 
-        /* Header & Footer Styles */
-        :root {
-            --primary-color: #3498db;
-            --secondary-color: #2ecc71;
-            --background-color: #f9f9f9;
-            --text-color: #333;
-            --light-gray: #f4f4f4;
-            --dark-gray: #333;
-            --white: #fff;
-            --nav-bg: #0a192f;
-            --mobile-menu-bg: #1a2636;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
-        body { font-family: 'Poppins', sans-serif; background-color: var(--background-color); color: var(--text-color); line-height: 1.6; }
-        .header {
-            background-color: var(--white);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            transition: all 0.3s ease;
+
+        body {
+            background-color: var(--light-gray);
+            color: #1e293b;
+            padding: 2rem;
         }
-        .top-bar { background-color: var(--light-gray); padding: 4px 0; font-size: 14px; }
-        .top-bar-icon { color: var(--text-color); text-decoration: none; margin-right: 15px; transition: color 0.3s ease; }
-        .top-bar-icon:hover { color: var(--primary-color); }
-        .navbar { padding: 4px 0; background-color: var(--nav-bg); }
-        .navbar-brand { padding: 0; }
-        .logo-text {
-            font-family: 'Poppins', sans-serif;
-            font-weight: 600;
-            font-size: 1.5rem;
-            color: #fff;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            padding: 5px 10px;
-            border-radius: 4px;
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
-        .navbar-nav { margin-left: auto; }
-        .nav-item { margin: 0 5px; }
-        .nav-link {
-            color: var(--white) !important;
-            font-size: 14px;
-            font-weight: 500;
-            padding: 8px 12px !important;
-            transition: color 0.3s ease, background-color 0.3s ease;
-            border-radius: 4px;
-            position: relative;
-            overflow: hidden;
-        }
-        .nav-link:hover { color: var(--primary-color) !important; background-color: rgba(255, 255, 255, 0.1); }
-        .btn-outline-primary {
-            color: var(--white);
-            border-color: var(--white);
-            font-size: 14px;
-            padding: 6px 10px;
-            border-width: 2px;
-            font-weight: 500;
-            transition: all 0.3s ease;
-        }
-        .btn-outline-primary:hover {
-            background-color: var(--white);
-            color: var(--dark-gray);
-            transform: translateY(-2px);
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-        }
-        footer {
-            background-color: var(--nav-bg);
-            color: var(--white);
-            padding: 50px 0 20px;
-        }
-        footer h5 { color: var(--white); margin-bottom: 20px; font-weight: 600; }
-        footer ul { padding-left: 0; list-style-type: none; }
-        footer ul li { margin-bottom: 10px; }
-        footer a { color: #bbb; text-decoration: none; transition: color 0.3s ease; }
-        footer a:hover { color: var(--white); }
-        .social-icons a {
-            display: inline-block;
-            width: 36px;
-            height: 36px;
-            line-height: 36px;
+
+        h1 {
             text-align: center;
-            background-color: rgba(255, 255, 255, 0.1);
-            border-radius: 50%;
-            margin-right: 10px;
-            transition: all 0.3s ease;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
         }
-        .social-icons a:hover { background-color: var(--primary-color); transform: translateY(-3px); }
-        .mobile-nav { background-color: var(--nav-bg); border-top-left-radius: 15px; border-top-right-radius: 15px; box-shadow: 0 -4px 10px rgba(0, 0, 0, 0.1); }
-        .mobile-menu { background-color: var(--mobile-menu-bg); border-top-left-radius: 15px; border-top-right-radius: 15px; padding: 15px; }
-        .mobile-menu a {
-            color: var(--white);
-            text-decoration: none;
-            padding: 10px 15px;
+
+        .input-group {
+            margin-bottom: 1.25rem;
+        }
+
+        label {
             display: block;
-            transition: background-color 0.3s, transform 0.2s;
-            border-radius: 8px;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
         }
-        .mobile-menu a:hover { background-color: rgba(255, 255, 255, 0.1); transform: translateX(5px); }
-        .mobile-nav-icons { display: flex; justify-content: space-around; padding: 10px 0; }
-        .mobile-nav-icon {
-            color: var(--white);
-            text-decoration: none;
-            text-align: center;
-            transition: transform 0.2s;
+
+        input, select {
+            width: 100%;
+            padding: 0.6rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 1rem;
         }
-        .mobile-nav-icon:hover { transform: translateY(-3px); }
-        .mobile-nav-icon i { font-size: 1.5rem; margin-bottom: 5px; }
-        .mobile-nav-icon span { display: block; font-size: 0.75rem; }
-        .badge-floating {
-            position: absolute;
-            top: -5px;
-            right: -5px;
-            font-size: 0.7rem;
-            padding: 2px 5px;
+
+        button {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 1rem;
         }
-        @media (max-width: 991.98px) {
-            .navbar-nav { background-color: var(--dark-gray); padding: 10px; border-radius: 5px; }
-            .nav-item { margin: 5px 0; }
-            .btn-outline-primary { display: block; width: 100%; text-align: center; margin-top: 10px; }
+
+        button:hover {
+            background-color: #0da271;
         }
-        @media (max-width: 767.98px) {
-            .top-bar { text-align: center; }
-            .header { position: static; }
-            .main-content { margin-bottom: 70px; }
+
+        .result {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background-color: #ecfdf5;
+            border-left: 4px solid var(--primary-green);
+            border-radius: 6px;
+            display: none;
+        }
+
+        .result h2 {
+            margin-bottom: 1rem;
+            color: var(--dark-navy);
+        }
+
+        .tax-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+
+        .total {
+            font-weight: bold;
+            border-top: 1px dashed #10b981;
+            padding-top: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .status {
+            margin-top: 1rem;
+            padding: 0.5rem;
+            background: #fffbeb;
+            border-left: 3px solid #f59e0b;
+            font-size: 0.9rem;
+            display: none;
         }
     </style>
 </head>
-
 <body>
-    <!-- Header -->
-    <header class="header">
-        <div class="top-bar d-none d-md-block">
-            <div class="container">
-                <div class="row align-items-center">
-                    <div class="col-md-6">
-                        <span class="top-bar-icon">
-                            <i class="fas fa-phone-alt"></i>
-                            <a href="tel:+8801917179881" class="text-decoration-none text-dark">Call: +8801917179881</a>
-                        </span>
-                        <span class="top-bar-icon ms-3">
-                            <i class="fas fa-envelope"></i>
-                            <a href="mailto:shihab71284@gmail.com" class="text-decoration-none text-dark">shihab71284@gmail.com</a>
-                        </span>
-                    </div>
-                    <div class="col-md-6 text-end">
-                        <a href="#" class="top-bar-icon"><i class="fas fa-sign-in-alt"></i> Login</a>
-                        <a href="#" class="top-bar-icon"><i class="fas fa-user-plus"></i> Signup</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <nav class="navbar navbar-expand-lg">
-            <div class="container">
-                <a class="navbar-brand" href="#">
-                    <span class="logo-text">VATX</span>
-                </a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"><i class="fas fa-bars text-white"></i></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarContent">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Tariff Calculator</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">Income Tax Cal</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#">VAT AI</a></li>
-                    </ul>
-                    <div class="ms-lg-2 mt-3 mt-lg-0 d-flex align-items-center">
-                        <a href="#" class="btn btn-outline-primary me-2"><i class="fas fa-user"></i></a>
-                        <a href="#" class="btn btn-outline-primary position-relative me-2">
-                            <i class="fas fa-heart"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
-                        </a>
-                        <a href="#" class="btn btn-outline-primary position-relative">
-                            <i class="fas fa-shopping-cart"></i>
-                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count">0</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </nav>
-    </header>
+    <div class="container">
+        <h1>Customs Tariff Calculator (FY 2025-26)</h1>
 
-    <!-- Mobile Navigation -->
-    <div class="d-md-none fixed-bottom mobile-nav">
-        <div class="collapse" id="mobileMenu">
-            <div class="mobile-menu">
-                <a href="#"><i class="fas fa-home me-2"></i>Home</a>
-                <a href="#"><i class="fas fa-calculator me-2"></i>Tariff Calculator</a>
-                <a href="#"><i class="fas fa-file-invoice-dollar me-2"></i>Income Tax Cal</a>
-                <a href="#"><i class="fas fa-search me-2"></i>VAT AI</a>
-            </div>
+        <!-- CSV URL Input -->
+        <div class="input-group">
+            <label for="csvUrl">Enter Public CSV URL (Google Sheets):</label>
+            <input type="url" id="csvUrl" placeholder="https://docs.google.com/spreadsheets/d/.../export?format=csv" 
+                   value="https://docs.google.com/spreadsheets/YOUR_SHEET_ID_HERE/export?format=csv">
+            <button type="button" onclick="loadTariffData()">Load Tariff Data</button>
+            <div class="status" id="statusMsg"></div>
         </div>
-        <div class="mobile-nav-icons">
-            <button class="btn text-white" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
-                <i class="fas fa-bars"></i><span class="d-block small mt-1">Menu</span>
-            </button>
-            <a href="#" class="mobile-nav-icon"><i class="fas fa-user"></i><span>Profile</span></a>
-            <a href="#" class="mobile-nav-icon position-relative">
-                <i class="fas fa-heart"></i><span>Wishlist</span>
-                <span class="badge bg-danger badge-floating">0</span>
-            </a>
-            <a href="#" class="mobile-nav-icon position-relative">
-                <i class="fas fa-shopping-cart"></i><span>Cart</span>
-                <span class="badge bg-danger badge-floating cart-count">0</span>
-            </a>
+
+        <div class="input-group">
+            <label for="searchInput">Enter HS Code or Tariff Description:</label>
+            <input type="text" id="searchInput" placeholder="e.g., 48119021" disabled>
+        </div>
+        <div class="input-group">
+            <label for="assessableValue">Assessable Value (BDT):</label>
+            <input type="number" id="assessableValue" placeholder="Enter value" min="0" step="any" disabled>
+        </div>
+        <button onclick="calculateTariff()" id="calcBtn" disabled>Calculate Total Tax & Duties</button>
+
+        <div class="result" id="resultBox">
+            <h2>Tariff Breakdown</h2>
+            <div class="tax-row"><span>HS Code:</span><span id="res-hscode"></span></div>
+            <div class="tax-row"><span>Description:</span><span id="res-desc"></span></div>
+            <div class="tax-row"><span>CD (%):</span><span id="res-cd"></span></div>
+            <div class="tax-row"><span>SD:</span><span id="res-sd"></span></div>
+            <div class="tax-row"><span>VAT (%):</span><span id="res-vat"></span></div>
+            <div class="tax-row"><span>AIT (%):</span><span id="res-ait"></span></div>
+            <div class="tax-row"><span>RD (%):</span><span id="res-rd"></span></div>
+            <div class="tax-row"><span>AT (%):</span><span id="res-at"></span></div>
+            <div class="tax-row total"><span>Total Tax & Duties (BDT):</span><span id="res-total"></span></div>
+            <div class="tax-row total"><span>Total Payable (BDT):</span><span id="res-payable"></span></div>
         </div>
     </div>
 
-    <!-- Main Content -->
-    <main class="main-content">
-        <div class="container-fluid">
-            <div class="main-content">
-                <div class="calculator-container">
-                    <h1>Customs Tariff Calculator</h1>
-                    <form id="calculatorForm">
-                        <div class="outlined-field">
-                            <input type="text" id="hsCode" name="hsCode" required pattern="\d+" placeholder=" " autocomplete="off">
-                            <label for="hsCode">HS Code or Description</label>
-                        </div>
-                        
-                        <div class="outlined-field">
-                            <input type="text" id="description" name="description" readonly placeholder=" ">
-                            <label for="description">Description</label>
-                        </div>
-                        
-                        <div id="errorMessage"></div>
-                        <div id="loadingIndicator"><i class="fas fa-spinner fa-spin"></i> Loading tariff data...</div>
-                        
-                        <div class="outlined-field">
-                            <select id="tradeTerms" name="tradeTerms" required>
-                                <option value="" disabled selected> </option>
-                                <option value="FOB">FOB (Free on Board)</option>
-                                <option value="C&F">C&F (Cost and Freight)</option>
-                                <option value="CIF">CIF (Cost Insurance and Freight)</option>
-                            </select>
-                            <label for="tradeTerms">Trade Terms</label>
-                        </div>
-                        
-                        <div id="additionalFields"></div>
-                        <div id="extraadditionalFields"></div>
-                        
-                        <button type="submit"><i class="fas fa-calculator me-2"></i>Calculate Duty</button>
-                    </form>
-                    <div id="results"></div>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
-                    <h5>About VATX</h5>
-                    <p>VATX provides accurate customs duty and tax calculations for Bangladesh imports based on latest fiscal year regulations.</p>
-                    <p class="mt-3"><i class="fas fa-envelope me-2"></i> info@vatx.com.bd<br>
-                       <i class="fas fa-phone me-2"></i> +880 XXXXXXXXXX</p>
-                </div>
-                <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
-                    <h5>Quick Links</h5>
-                    <ul>
-                        <li><a href="#">Home</a></li>
-                        <li><a href="#">Tariff Calculator</a></li>
-                        <li><a href="#">Tax Resources</a></li>
-                        <li><a href="#">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="col-lg-4 col-md-12">
-                    <h5>Newsletter</h5>
-                    <p>Stay updated with latest tax regulations.</p>
-                    <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
-                        <div class="input-group mb-3">
-                            <input type="email" class="form-control" placeholder="Enter your email" required>
-                            <button class="btn btn-primary" type="submit">Subscribe</button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-            <hr class="mt-4 mb-3">
-            <div class="row">
-                <div class="col-md-6 mb-3 mb-md-0">
-                    <p>© 2026 VATX. All rights reserved.</p>
-                </div>
-                <div class="col-md-6 text-md-end social-icons">
-                    <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
-                    <a href="#" class="text-light"><i class="fab fa-twitter"></i></a>
-                    <a href="#" class="text-light"><i class="fab fa-instagram"></i></a>
-                    <a href="#" class="text-light"><i class="fab fa-linkedin-in"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Scripts -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-
     <script>
-    $(document).ready(function() {
-        // ===== EMBEDDED TARIFF DATA FROM UPLOADED FILES =====
-        const tariffData = [
-            { hs: "15132900", desc: "Refined Palm Kernel/Babassu Oil & Fractions,Not Chem.Modifd", cd: 25, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 },
-            { hs: "15141100", desc: "LOW ERUIC ACID RAPE OR COLZA OIL AND ITS FRACTIONS, CRUDE OIL", cd: 10, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 },
-            { hs: "15141900", desc: "LOW ERUIC ACID RAPE OR COLZA OIL AND ITS FRACTIONS, EXCL. CRUDE OIL", cd: 25, sd: 0, vat: 15, ait: 5, rd: 3, at: 5 },
-            { hs: "15149100", desc: "OTHER CRUDE OIL", cd: 10, sd: 0, vat: 15, ait: 5, rd: 10, at: 5 },
-            // ... (include all your tariff entries here)
-            { hs: "87019410", desc: "Other tracktor, of an engine power Exceeding 75 kW but not exceeding 130 kW", cd: 1, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 }
-        ];
+        let tariffData = [];
+        const statusEl = document.getElementById('statusMsg');
+        const searchInput = document.getElementById('searchInput');
+        const assessableValue = document.getElementById('assessableValue');
+        const calcBtn = document.getElementById('calcBtn');
 
-        let isDataLoaded = true;
-
-        // ===== HS CODE LOOKUP =====
-        function findHsCode(code) {
-            const search = code.toString().trim().toLowerCase();
-            
-            // Try exact HS match first
-            if (/^\d+$/.test(search)) {
-                return tariffData.find(row => row.hs === search);
-            }
-            
-            // Fallback to description match
-            return tariffData.find(row => 
-                row.desc.toLowerCase().includes(search) || 
-                search.includes(row.hs.toLowerCase())
-            );
+        function showStatus(msg, isError = false) {
+            statusEl.textContent = msg;
+            statusEl.style.display = 'block';
+            statusEl.style.backgroundColor = isError ? '#fee' : '#fffbeb';
+            statusEl.style.borderLeftColor = isError ? '#ef4444' : '#f59e0b';
         }
 
-        $('#hsCode').on('input', function() {
-            const input = $(this).val().trim();
-            $('#description').val('');
-            $('#errorMessage').hide();
-            
-            if (input.length < 3) {
-                if (input.length > 0) $('#errorMessage').text('Enter valid HS Code or description (min 3 characters)').show();
+        async function loadTariffData() {
+            const url = document.getElementById('csvUrl').value.trim();
+            if (!url) {
+                showStatus("Please enter a valid CSV URL.", true);
                 return;
             }
 
-            const match = findHsCode(input);
-            
-            if (match) {
-                $('#description').val(match.desc);
-                window.tariffData = match;
-                $('#errorMessage').hide();
-            } else {
-                $('#description').val('');
-                $('#errorMessage').text('HS Code or description not found. Please verify.').show();
-                window.tariffData = null;
+            try {
+                showStatus("Loading tariff data...");
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("Failed to load CSV. Ensure the link is public and ends with /export?format=csv");
+                const csvText = await response.text();
+                tariffData = parseCSV(csvText);
+                enableInputs();
+                showStatus(`Loaded ${tariffData.length} tariff entries successfully!`, false);
+            } catch (err) {
+                console.error(err);
+                showStatus("Error: " + err.message, true);
             }
-        });
+        }
 
-        // ===== TRADE TERMS DYNAMIC FIELDS =====
-        $('#tradeTerms').on('change', function() {
-            const tradeTerms = $(this).val();
-            const additionalFields = $('#additionalFields');
-            additionalFields.empty();
+        function parseCSV(csv) {
+            const lines = csv.trim().split('\n');
+            const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+            const data = [];
 
-            if (tradeTerms === 'FOB') {
-                additionalFields.html(`
-                    <div class="outlined-field">
-                        <input type="number" id="fobValue" name="fobValue" step="0.01" min="0" placeholder=" " required>
-                        <label for="fobValue">FOB Value (BDT)</label>
-                    </div>
-                    <div class="outlined-field">
-                        <select id="freightType" name="freightType" required>
-                            <option value="" disabled selected> </option>
-                            <option value="ship">By Ship</option>
-                            <option value="air">By Air</option>
-                        </select>
-                        <label for="freightType">Freight Type</label>
-                    </div>
-                `);
-            } else if (tradeTerms === 'C&F') {
-                additionalFields.html(`
-                    <div class="outlined-field">
-                        <input type="number" id="cnfValue" name="cnfValue" step="0.01" min="0" placeholder=" " required>
-                        <label for="cnfValue">C&F Value (BDT)</label>
-                    </div>
-                    <div class="outlined-field">
-                        <input type="number" id="insurance" name="insurance" step="0.01" placeholder=" " required>
-                        <label for="insurance">Insurance Amount (BDT)</label>
-                    </div>
-                `);
-            } else if (tradeTerms === 'CIF') {
-                additionalFields.html(`
-                    <div class="outlined-field">
-                        <input type="number" id="cifValue" name="cifValue" step="0.01" min="0" placeholder=" " required>
-                        <label for="cifValue">CIF Value (BDT)</label>
-                    </div>
-                `);
+            // Map expected columns
+            const hsIndex = headers.indexOf('hs') !== -1 ? headers.indexOf('hs') :
+                            headers.indexOf('hscode') !== -1 ? headers.indexOf('hscode') : -1;
+            const descIndex = headers.findIndex(h => h.includes('desc') || h.includes('tarriff'));
+            const cdIndex = headers.indexOf('cd');
+            const sdIndex = headers.indexOf('sd');
+            const vatIndex = headers.indexOf('vat');
+            const aitIndex = headers.indexOf('ait');
+            const rdIndex = headers.indexOf('rd');
+            const atIndex = headers.indexOf('at');
+
+            if (hsIndex === -1 || descIndex === -1) {
+                throw new Error("CSV must contain 'hs' and 'desc' columns.");
             }
-        });
 
-        // Freight type handler for FOB
-        $(document).on('change', '#freightType', function() {
-            const freightType = $(this).val();
-            if (!freightType) return;
-            
-            // Add insurance field after freight type selection
-            $('#extraadditionalFields').html(`
-                <div class="outlined-field">
-                    <input type="number" id="insurance" name="insurance" step="0.01" placeholder=" " required>
-                    <label for="insurance">Insurance Amount (BDT)</label>
-                </div>
-            `);
-        });
+            for (let i = 1; i < lines.length; i++) {
+                const row = lines[i].split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/); // Handle commas in quotes
+                if (row.length < Math.max(hsIndex, descIndex, cdIndex, sdIndex, vatIndex, aitIndex, rdIndex, atIndex) + 1) continue;
 
-        // ===== FORM SUBMIT & CALCULATION =====
-        $('#calculatorForm').on('submit', function(e) {
-            e.preventDefault();
-            
-            if (!window.tariffData) {
-                $('#errorMessage').text('Please select a valid HS Code first').show();
+                const hs = (row[hsIndex] || '').replace(/"/g, '').trim();
+                const desc = (row[descIndex] || '').replace(/"/g, '').trim();
+                if (!hs || !desc) continue;
+
+                data.push({
+                    hs,
+                    desc,
+                    cd: parseFloat(row[cdIndex]?.trim()) || 0,
+                    sd: parseFloat(row[sdIndex]?.trim()) || 0,
+                    vat: parseFloat(row[vatIndex]?.trim()) || 0,
+                    ait: parseFloat(row[aitIndex]?.trim()) || 0,
+                    rd: parseFloat(row[rdIndex]?.trim()) || 0,
+                    at: parseFloat(row[atIndex]?.trim()) || 0
+                });
+            }
+            return data;
+        }
+
+        function enableInputs() {
+            searchInput.disabled = false;
+            assessableValue.disabled = false;
+            calcBtn.disabled = false;
+        }
+
+        function calculateTariff() {
+            const input = document.getElementById('searchInput').value.trim().toLowerCase();
+            const assessableValueNum = parseFloat(document.getElementById('assessableValue').value);
+
+            if (!input) {
+                alert("Please enter HS Code or Tariff Description.");
+                return;
+            }
+            if (isNaN(assessableValueNum) || assessableValueNum <= 0) {
+                alert("Please enter a valid Assessable Value.");
                 return;
             }
 
-            const tradeTerms = $('#tradeTerms').val();
-            let fobValue = 0, freightAmount = 0, insuranceAmount = 0;
+            let item = null;
+            const cleanInput = input.replace(/\s/g, '');
 
-            if (tradeTerms === 'FOB') {
-                fobValue = parseFloat($('#fobValue').val()) || 0;
-                const freightType = $('#freightType').val();
-                // Freight amount must be entered manually by user
-                freightAmount = parseFloat($('#freightAmount').val()) || 0;
-                insuranceAmount = parseFloat($('#insurance').val()) || 0;
-                
-                if (!freightType) {
-                    $('#errorMessage').text('Please select freight type').show();
-                    return;
-                }
-            } else if (tradeTerms === 'C&F') {
-                const cnfValue = parseFloat($('#cnfValue').val()) || 0;
-                fobValue = cnfValue; // In C&F, CNF = FOB + Freight
-                insuranceAmount = parseFloat($('#insurance').val()) || 0;
-            } else if (tradeTerms === 'CIF') {
-                const cifValue = parseFloat($('#cifValue').val()) || 0;
-                fobValue = cifValue; // In CIF calculation, we use CIF as base
-                insuranceAmount = 0; // Insurance already included in CIF
+            // Exact HS match
+            if (/^\d+$/.test(cleanInput)) {
+                item = tariffData.find(d => d.hs.replace(/\s/g, '') === cleanInput);
             }
 
-            // Calculate Assessable Value (AV)
-            const av = fobValue + freightAmount + insuranceAmount;
-            
-            // Get tariff rates
-            const cdRate = window.tariffData.cd || 0;
-            const sdVal = window.tariffData.sd || 0;
-            const vatRate = window.tariffData.vat || 0;
-            const aitRate = window.tariffData.ait || 0;
-            const rdRate = window.tariffData.rd || 0;
-            const atRate = window.tariffData.at || 0;
+            // Fallback: description match
+            if (!item) {
+                item = tariffData.find(d =>
+                    d.desc.toLowerCase().includes(input) ||
+                    input.includes(d.hs.toLowerCase())
+                );
+            }
 
-            // Calculate CD (percentage of AV)
-            const cdAmount = (cdRate / 100) * av;
-            
-            // Calculate SD (fixed or percentage)
-            const sdAmount = (sdVal > 100) ? sdVal : (sdVal / 100) * av;
-            
-            // Customs Value = AV + CD + SD
-            const customsValue = av + cdAmount + sdAmount;
-            
-            // Calculate other taxes (percentage of customs value)
+            const resultBox = document.getElementById('resultBox');
+            if (!item) {
+                resultBox.style.display = 'block';
+                document.getElementById('res-hscode').textContent = "—";
+                document.getElementById('res-desc').textContent = "No matching tariff found.";
+                document.getElementById('res-cd').textContent = "—";
+                document.getElementById('res-sd').textContent = "—";
+                document.getElementById('res-vat').textContent = "—";
+                document.getElementById('res-ait').textContent = "—";
+                document.getElementById('res-rd').textContent = "—";
+                document.getElementById('res-at').textContent = "—";
+                document.getElementById('res-total').textContent = "—";
+                document.getElementById('res-payable').textContent = "—";
+                return;
+            }
+
+            // Calculate taxes
+            const cdRate = item.cd || 0;
+            const sdVal = item.sd || 0;
+            const vatRate = item.vat || 0;
+            const aitRate = item.ait || 0;
+            const rdRate = item.rd || 0;
+            const atRate = item.at || 0;
+
+            const cdAmount = (cdRate / 100) * assessableValueNum;
+            const sdAmount = (sdVal > 100) ? sdVal : (sdVal / 100) * assessableValueNum;
+            const customsValue = assessableValueNum + cdAmount + sdAmount;
             const vatAmount = (vatRate / 100) * customsValue;
             const aitAmount = (aitRate / 100) * customsValue;
             const rdAmount = (rdRate / 100) * customsValue;
             const atAmount = (atRate / 100) * customsValue;
 
-            // Total tax & duties
             const totalTax = cdAmount + sdAmount + vatAmount + aitAmount + rdAmount + atAmount;
-            const totalPayable = av + totalTax;
+            const totalPayable = assessableValueNum + totalTax;
 
-            // Display Results
-            displayResults({
-                value_results: {
-                    "Assessable Value (AV)": av,
-                    `Customs Duty (${cdRate}%)`: cdAmount,
-                    `Supplementary Duty (${sdVal}${sdVal > 100 ? ' BDT' : '%'})`: sdAmount,
-                    `VAT (${vatRate}%)`: vatAmount,
-                    `AIT (${aitRate}%)`: aitAmount,
-                    `Regulatory Duty (${rdRate}%)`: rdAmount,
-                    `Advance Tax (${atRate}%)`: atAmount,
-                    "Total Tax & Duties": totalTax,
-                    "Total Payable": totalPayable
-                },
-                duty_details: {
-                    "HS Code": window.tariffData.hs,
-                    "Description": window.tariffData.desc,
-                    "Trade Terms": tradeTerms,
-                    "FOB Value": fobValue,
-                    "Freight Amount": freightAmount,
-                    "Insurance Amount": insuranceAmount
-                }
-            });
-        });
+            // Display results
+            document.getElementById('res-hscode').textContent = item.hs;
+            document.getElementById('res-desc').textContent = item.desc;
+            document.getElementById('res-cd').textContent = `${cdRate}% → BDT ${cdAmount.toFixed(2)}`;
+            document.getElementById('res-sd').textContent = (sdVal > 100 ? `Fixed BDT ${sdVal}` : `${sdVal}%`) + ` → BDT ${sdAmount.toFixed(2)}`;
+            document.getElementById('res-vat').textContent = `${vatRate}% → BDT ${vatAmount.toFixed(2)}`;
+            document.getElementById('res-ait').textContent = `${aitRate}% → BDT ${aitAmount.toFixed(2)}`;
+            document.getElementById('res-rd').textContent = `${rdRate}% → BDT ${rdAmount.toFixed(2)}`;
+            document.getElementById('res-at').textContent = `${atRate}% → BDT ${atAmount.toFixed(2)}`;
+            document.getElementById('res-total').textContent = `BDT ${totalTax.toFixed(2)}`;
+            document.getElementById('res-payable').textContent = `BDT ${totalPayable.toFixed(2)}`;
 
-        // ===== DISPLAY RESULTS =====
-        function displayResults(results) {
-            const resultsDiv = $('#results');
-            resultsDiv.empty().show();
-
-            function formatKey(key) {
-                return key.replace(/([A-Z])/g, ' $1').replace(/^./, s => s.toUpperCase());
-            }
-
-            function createTable(data, title) {
-                let html = `<h4 class="mt-4 mb-3">${title}</h4><table class="table table-bordered"><thead><tr><th width="10%">SL</th><th>Particulars</th><th width="30%" class="text-end">Value (BDT)</th></tr></thead><tbody>`;
-                
-                let sl = 1;
-                const entries = Object.entries(data);
-                entries.forEach(([key, value], index) => {
-                    const isLast = index === entries.length - 1;
-                    const rowClass = isLast ? 'total-row' : '';
-                    const slCell = isLast ? '' : sl++;
-                    html += `<tr class="${rowClass}">
-                        <td class="text-center">${slCell}</td>
-                        <td>${formatKey(key)}</td>
-                        <td class="text-end fw-bold">${typeof value === 'number' ? value.toFixed(2) : value}</td>
-                    </tr>`;
-                });
-                
-                html += '</tbody></table>';
-                return html;
-            }
-
-            if (results.value_results) {
-                resultsDiv.append(createTable(results.value_results, "💰 Calculation Summary"));
-            }
-            if (results.duty_details) {
-                resultsDiv.append(createTable(results.duty_details, "📋 Import Details"));
-            }
-
-            // Scroll to results
-            $('html, body').animate({ scrollTop: resultsDiv.offset().top - 100 }, 500);
+            resultBox.style.display = 'block';
         }
-
-        // ===== INITIALIZE =====
-        // Simulate loading completion
-        setTimeout(() => {
-            $('#loadingIndicator').hide();
-        }, 300);
-    });
     </script>
 </body>
 </html>
-
