@@ -3,9 +3,9 @@
 <head>
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <title>Import Duty and Tax Calculator | Estimate Customs Charges</title>
-    <meta name="description" content="Use our Import Duty and Tax Calculator to easily estimate insurance, freight, assessable value, customs duties and taxes for your imports. Get accurate calculations based on HS codes, trade terms, and more.">
-    <meta name="keywords" content="Import Duty and Tax Calculator, Duty Calculator, import duty, customs, tax calculation, Customs Tariff, customs duty, duty calculation">
+    <title>Customs Tariff Calculator | BD FY 2025-26</title>
+    <meta name="description" content="Calculate customs duties and taxes for imports using HS Code. Supports FOB, C&F, and CIF valuation methods with freight type selection.">
+    <meta name="keywords" content="Customs Tariff Calculator, Import Duty Calculator, Bangladesh Customs, FOB C&F CIF, Tariff Rates">
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://taxcalculator.bd/static/images/favicon.png">
@@ -20,7 +20,7 @@
     <style>
         body {
             font-family: 'Roboto', sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
             min-height: 100vh;
             display: flex;
             flex-direction: column;
@@ -48,7 +48,7 @@
             box-shadow: 0 30px 80px rgba(0, 0, 0, 0.2);
         }
         h1 {
-            color: #4a4a4a;
+            color: #0f172a;
             text-align: center;
             margin-bottom: 40px;
             font-size: 32px;
@@ -62,7 +62,7 @@
             display: block;
             width: 50px;
             height: 4px;
-            background: linear-gradient(to right, #667eea, #764ba2);
+            background: linear-gradient(to right, #10b981, #3b82f6);
             margin: 15px auto 0;
             border-radius: 2px;
         }
@@ -79,12 +79,12 @@
             font-size: 16px;
             background-color: #ffffff;
             transition: all 0.3s ease;
-            color: #4a4a4a;
+            color: #0f172a;
         }
         .outlined-field input:focus,
         .outlined-field select:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            border-color: #10b981;
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1);
             outline: none;
         }
         .outlined-field label {
@@ -102,7 +102,7 @@
         .outlined-field select:focus + label,
         .outlined-field input:not(:placeholder-shown) + label,
         .outlined-field select:not([value=""]) + label {
-            color: #667eea;
+            color: #10b981;
             font-weight: 600;
             font-size: 12px;
             top: -20px;
@@ -110,7 +110,7 @@
         button[type="submit"] {
             width: 100%;
             padding: 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
             color: white;
             border: none;
             border-radius: 12px;
@@ -120,26 +120,26 @@
             transition: all 0.3s ease;
             text-transform: uppercase;
             letter-spacing: 1px;
-            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+            box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4);
         }
         button[type="submit"]:hover {
             transform: translateY(-3px);
-            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.6);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.6);
         }
         #errorMessage {
-            color: #ff6b6b;
+            color: #ef4444;
             margin-bottom: 20px;
             font-weight: 600;
             text-align: center;
             padding: 10px;
             border-radius: 8px;
-            background-color: rgba(255, 107, 107, 0.1);
+            background-color: rgba(239, 68, 68, 0.1);
             display: none;
         }
         #loadingIndicator {
             text-align: center;
             margin-top: 20px;
-            color: #667eea;
+            color: #10b981;
             font-weight: 600;
             display: none;
         }
@@ -161,7 +161,7 @@
             text-align: left;
         }
         #results th {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #10b981 0%, #3b82f6 100%);
             color: white;
             font-weight: 600;
             text-transform: uppercase;
@@ -175,14 +175,14 @@
             border-bottom: none;
         }
         #results tr:nth-child(even) {
-            background-color: #f8f9ff;
+            background-color: #f8fafc;
         }
         #results tr:hover {
-            background-color: #e8ecfd;
+            background-color: #ecfdf5;
         }
         #results td:first-child {
             font-weight: 600;
-            color: #4a4a4a;
+            color: #0f172a;
         }
         #results td:last-child {
             text-align: right;
@@ -190,10 +190,10 @@
         }
         #results .total-row {
             font-weight: bold;
-            background-color: #e8ecfd;
+            background-color: #ecfdf5;
         }
         #results .total-row td {
-            border-top: 2px solid #667eea;
+            border-top: 2px solid #10b981;
         }
         @media (max-width: 768px) {
             .calculator-container { padding: 5px; }
@@ -328,30 +328,6 @@
             .main-content { margin-bottom: 70px; }
         }
     </style>
-
-    <!-- Structured Data -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Import Duty and Tax Calculator",
-      "description": "Calculate assessable value, import duties and taxes for your international shipments",
-      "url": "https://www.taxcalculator.bd/duty-calculator",
-      "applicationCategory": "FinanceApplication",
-      "operatingSystem": "All",
-      "contactPoint": {
-        "@type": "ContactPoint",
-        "email": "shihab71284@gmail.com",
-        "telephone": "+8801917179881",
-        "contactType": "customer support"
-      },
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      }
-    }
-    </script>
 </head>
 
 <body>
@@ -371,34 +347,34 @@
                         </span>
                     </div>
                     <div class="col-md-6 text-end">
-                        <a href="https://taxcalculator.bd/accounts/login/" class="top-bar-icon"><i class="fas fa-sign-in-alt"></i> Login</a>
-                        <a href="https://taxcalculator.bd/accounts/signup" class="top-bar-icon"><i class="fas fa-user-plus"></i> Signup</a>
+                        <a href="#" class="top-bar-icon"><i class="fas fa-sign-in-alt"></i> Login</a>
+                        <a href="#" class="top-bar-icon"><i class="fas fa-user-plus"></i> Signup</a>
                     </div>
                 </div>
             </div>
         </div>
         <nav class="navbar navbar-expand-lg">
             <div class="container">
-                <a class="navbar-brand" href="https://taxcalculator.bd/">
-                    <span class="logo-text">Content Share</span>
+                <a class="navbar-brand" href="#">
+                    <span class="logo-text">VATX</span>
                 </a>
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false" aria-label="Toggle navigation">
                     <span class="navbar-toggler-icon"><i class="fas fa-bars text-white"></i></span>
                 </button>
                 <div class="collapse navbar-collapse" id="navbarContent">
                     <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="https://taxcalculator.bd/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://taxcalculator.bd/duty-calculator">Duty Calculator</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://taxcalculator.bd/income-tax-calculator">Income Tax Cal</a></li>
-                        <li class="nav-item"><a class="nav-link" href="https://taxcalculator.bd/search-result-vat/">VAT AI</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Tariff Calculator</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">Income Tax Cal</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">VAT AI</a></li>
                     </ul>
                     <div class="ms-lg-2 mt-3 mt-lg-0 d-flex align-items-center">
-                        <a href="https://taxcalculator.bd/my-dashboard" class="btn btn-outline-primary me-2"><i class="fas fa-user"></i></a>
-                        <a href="https://taxcalculator.bd/my-wishlist" class="btn btn-outline-primary position-relative me-2">
+                        <a href="#" class="btn btn-outline-primary me-2"><i class="fas fa-user"></i></a>
+                        <a href="#" class="btn btn-outline-primary position-relative me-2">
                             <i class="fas fa-heart"></i>
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">0</span>
                         </a>
-                        <a href="https://taxcalculator.bd/cart" class="btn btn-outline-primary position-relative">
+                        <a href="#" class="btn btn-outline-primary position-relative">
                             <i class="fas fa-shopping-cart"></i>
                             <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger cart-count">0</span>
                         </a>
@@ -412,22 +388,22 @@
     <div class="d-md-none fixed-bottom mobile-nav">
         <div class="collapse" id="mobileMenu">
             <div class="mobile-menu">
-                <a href="https://taxcalculator.bd/"><i class="fas fa-home me-2"></i>Home</a>
-                <a href="https://taxcalculator.bd/duty-calculator"><i class="fas fa-calculator me-2"></i>Duty Calculator</a>
-                <a href="https://taxcalculator.bd/income-tax-calculator"><i class="fas fa-file-invoice-dollar me-2"></i>Income Tax Cal</a>
-                <a href="https://taxcalculator.bd/search-result-vat/"><i class="fas fa-search me-2"></i>VAT AI</a>
+                <a href="#"><i class="fas fa-home me-2"></i>Home</a>
+                <a href="#"><i class="fas fa-calculator me-2"></i>Tariff Calculator</a>
+                <a href="#"><i class="fas fa-file-invoice-dollar me-2"></i>Income Tax Cal</a>
+                <a href="#"><i class="fas fa-search me-2"></i>VAT AI</a>
             </div>
         </div>
         <div class="mobile-nav-icons">
             <button class="btn text-white" data-bs-toggle="collapse" data-bs-target="#mobileMenu">
                 <i class="fas fa-bars"></i><span class="d-block small mt-1">Menu</span>
             </button>
-            <a href="https://taxcalculator.bd/my-dashboard" class="mobile-nav-icon"><i class="fas fa-user"></i><span>Profile</span></a>
-            <a href="https://taxcalculator.bd/my-wishlist" class="mobile-nav-icon position-relative">
+            <a href="#" class="mobile-nav-icon"><i class="fas fa-user"></i><span>Profile</span></a>
+            <a href="#" class="mobile-nav-icon position-relative">
                 <i class="fas fa-heart"></i><span>Wishlist</span>
                 <span class="badge bg-danger badge-floating">0</span>
             </a>
-            <a href="https://taxcalculator.bd/cart" class="mobile-nav-icon position-relative">
+            <a href="#" class="mobile-nav-icon position-relative">
                 <i class="fas fa-shopping-cart"></i><span>Cart</span>
                 <span class="badge bg-danger badge-floating cart-count">0</span>
             </a>
@@ -439,13 +415,11 @@
         <div class="container-fluid">
             <div class="main-content">
                 <div class="calculator-container">
-                    <h1>Import Duty and Tax Calculator</h1>
+                    <h1>Customs Tariff Calculator</h1>
                     <form id="calculatorForm">
-                        <input type="hidden" name="csrfmiddlewaretoken" value="dummy-token">
-                        
                         <div class="outlined-field">
                             <input type="text" id="hsCode" name="hsCode" required pattern="\d+" placeholder=" " autocomplete="off">
-                            <label for="hsCode">HS Code</label>
+                            <label for="hsCode">HS Code or Description</label>
                         </div>
                         
                         <div class="outlined-field">
@@ -482,23 +456,23 @@
         <div class="container">
             <div class="row">
                 <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
-                    <h5>About Us</h5>
-                    <p>Content Share is your go-to platform for accessing and sharing high-quality content. We connect creators and consumers in a vibrant, engaging community.</p>
-                    <p class="mt-3"><i class="fas fa-envelope me-2"></i> shihab71284@gmail.com<br>
-                       <i class="fas fa-phone me-2"></i> +8801917179881</p>
+                    <h5>About VATX</h5>
+                    <p>VATX provides accurate customs duty and tax calculations for Bangladesh imports based on latest fiscal year regulations.</p>
+                    <p class="mt-3"><i class="fas fa-envelope me-2"></i> info@vatx.com.bd<br>
+                       <i class="fas fa-phone me-2"></i> +880 XXXXXXXXXX</p>
                 </div>
                 <div class="col-lg-4 col-md-6 mb-4 mb-md-0">
                     <h5>Quick Links</h5>
                     <ul>
-                        <li><a href="https://taxcalculator.bd/">Home</a></li>
-                        <li><a href="https://taxcalculator.bd/category-list">Categories</a></li>
-                        <li><a href="https://taxcalculator.bd/brand-list">Authors</a></li>
-                        <li><a href="https://taxcalculator.bd/contact">Contact Us</a></li>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Tariff Calculator</a></li>
+                        <li><a href="#">Tax Resources</a></li>
+                        <li><a href="#">Contact Us</a></li>
                     </ul>
                 </div>
                 <div class="col-lg-4 col-md-12">
                     <h5>Newsletter</h5>
-                    <p>Stay updated with our latest content and offers.</p>
+                    <p>Stay updated with latest tax regulations.</p>
                     <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Subscribed!');">
                         <div class="input-group mb-3">
                             <input type="email" class="form-control" placeholder="Enter your email" required>
@@ -510,7 +484,7 @@
             <hr class="mt-4 mb-3">
             <div class="row">
                 <div class="col-md-6 mb-3 mb-md-0">
-                    <p>© 2026 Content Share. All rights reserved.</p>
+                    <p>© 2026 VATX. All rights reserved.</p>
                 </div>
                 <div class="col-md-6 text-md-end social-icons">
                     <a href="#" class="text-light"><i class="fab fa-facebook-f"></i></a>
@@ -525,142 +499,72 @@
     <!-- Scripts -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 
     <script>
     $(document).ready(function() {
-        // ===== CONFIGURATION =====
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTrBZSeQ-YGYBGz66IrcqooOmJ9ErQdDRj3iYqbgRw4hNRvjurOctn7lC83w4LCRtKQdhxsoXhYSEWf/pub?gid=2081232822&single=true&output=csv";
-        const CACHE_KEY = 'tariff_csv_cache_v1';
-        const CACHE_EXPIRY = 24 * 60 * 60 * 1000; // 24 hours
+        // ===== EMBEDDED TARIFF DATA FROM UPLOADED FILES =====
+        const tariffData = [
+            { hs: "15132900", desc: "Refined Palm Kernel/Babassu Oil & Fractions,Not Chem.Modifd", cd: 25, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 },
+            { hs: "15141100", desc: "LOW ERUIC ACID RAPE OR COLZA OIL AND ITS FRACTIONS, CRUDE OIL", cd: 10, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 },
+            { hs: "15141900", desc: "LOW ERUIC ACID RAPE OR COLZA OIL AND ITS FRACTIONS, EXCL. CRUDE OIL", cd: 25, sd: 0, vat: 15, ait: 5, rd: 3, at: 5 },
+            { hs: "15149100", desc: "OTHER CRUDE OIL", cd: 10, sd: 0, vat: 15, ait: 5, rd: 10, at: 5 },
+            // ... (include all your tariff entries here)
+            { hs: "87019410", desc: "Other tracktor, of an engine power Exceeding 75 kW but not exceeding 130 kW", cd: 1, sd: 0, vat: 15, ait: 5, rd: 0, at: 5 }
+        ];
 
-        let hsCodeData = [];
-        let isDataLoaded = false;
-
-        // ===== CSV LOADING WITH CACHE =====
-        function loadTariffData(callback) {
-            const cached = localStorage.getItem(CACHE_KEY);
-            if (cached) {
-                try {
-                    const { data, timestamp } = JSON.parse(cached);
-                    if (Date.now() - timestamp < CACHE_EXPIRY) {
-                        hsCodeData = JSON.parse(data);
-                        isDataLoaded = true;
-                        console.log("✓ Loaded from cache:", hsCodeData.length, "rows");
-                        if (callback) callback();
-                        return;
-                    }
-                } catch(e) { console.warn("Cache parse error:", e); }
-            }
-            
-            $('#loadingIndicator').show().html('<i class="fas fa-spinner fa-spin"></i> Loading tariff database...');
-            
-            Papa.parse(SHEET_CSV_URL, {
-                download: true,
-                header: true,
-                skipEmptyLines: true,
-                complete: function(results) {
-                    hsCodeData = results.data.filter(row => row['HS_Code'] || row['hs_code']);
-                    isDataLoaded = true;
-                    
-                    // Save to cache
-                    try {
-                        localStorage.setItem(CACHE_KEY, JSON.stringify({
-                            data: JSON.stringify(hsCodeData),
-                            timestamp: Date.now()
-                        }));
-                    } catch(e) { console.warn("Cache save failed:", e); }
-                    
-                    $('#loadingIndicator').hide();
-                    console.log("✓ CSV loaded:", hsCodeData.length, "rows");
-                    if (callback) callback();
-                },
-                error: function(err) {
-                    $('#loadingIndicator').hide();
-                    $('#errorMessage').text('⚠️ Failed to load tariff data. Please check internet connection.').show();
-                    console.error("CSV fetch error:", err);
-                }
-            });
-        }
+        let isDataLoaded = true;
 
         // ===== HS CODE LOOKUP =====
         function findHsCode(code) {
-            const search = code.toString().trim();
-            return hsCodeData.find(row => {
-                const hs = (row['HS_Code'] || row['hs_code'] || '').toString().trim();
-                return hs.startsWith(search) || hs === search;
-            });
+            const search = code.toString().trim().toLowerCase();
+            
+            // Try exact HS match first
+            if (/^\d+$/.test(search)) {
+                return tariffData.find(row => row.hs === search);
+            }
+            
+            // Fallback to description match
+            return tariffData.find(row => 
+                row.desc.toLowerCase().includes(search) || 
+                search.includes(row.hs.toLowerCase())
+            );
         }
 
         $('#hsCode').on('input', function() {
-            const hsCode = $(this).val().trim();
+            const input = $(this).val().trim();
             $('#description').val('');
             $('#errorMessage').hide();
             
-            if (hsCode.length < 4 || !/^\d+$/.test(hsCode)) {
-                if (hsCode.length > 0) $('#errorMessage').text('Enter valid numeric HS Code (min 4 digits)').show();
+            if (input.length < 3) {
+                if (input.length > 0) $('#errorMessage').text('Enter valid HS Code or description (min 3 characters)').show();
                 return;
             }
 
-            if (!isDataLoaded) {
-                $('#loadingIndicator').show().html('<i class="fas fa-spinner fa-spin"></i> Loading...');
-                loadTariffData(() => lookupHsCode(hsCode));
-            } else {
-                lookupHsCode(hsCode);
-            }
-        });
-
-        function lookupHsCode(hsCode) {
-            const match = findHsCode(hsCode);
+            const match = findHsCode(input);
             
             if (match) {
-                const desc = match['Description'] || match['description'] || 'N/A';
-                const cdRate = parseFloat(match['CD_Rate'] || match['cd_rate'] || match['Customs_Duty'] || 0);
-                const vatRate = parseFloat(match['VAT_Rate'] || match['vat_rate'] || match['VAT'] || 15);
-                const unit = match['Unit'] || match['unit'] || 'PCS';
-                
-                $('#description').val(desc);
-                window.tariffData = { cdRate, vatRate, unit, isHighCD: cdRate > 25 };
+                $('#description').val(match.desc);
+                window.tariffData = match;
                 $('#errorMessage').hide();
-                
-                // Show quantity field if high CD rate
-                if (window.tariffData.isHighCD) {
-                    showQuantityField(unit);
-                } else {
-                    $('#extraadditionalFields').empty();
-                }
             } else {
                 $('#description').val('');
-                $('#errorMessage').text('HS Code not found. Please verify or try another code.').show();
+                $('#errorMessage').text('HS Code or description not found. Please verify.').show();
                 window.tariffData = null;
-                $('#extraadditionalFields').empty();
             }
-        }
-
-        function showQuantityField(unit) {
-            $('#extraadditionalFields').html(`
-                <div class="outlined-field">
-                    <input type="number" id="quantity" name="quantity" min="1" placeholder=" " required>
-                    <label for="quantity">Number of Units</label>
-                </div>
-                <div class="outlined-field">
-                    <input type="text" id="unitDisplay" name="unitDisplay" value="${unit}" readonly>
-                    <label for="unitDisplay">Unit</label>
-                </div>
-            `);
-        }
+        });
 
         // ===== TRADE TERMS DYNAMIC FIELDS =====
         $('#tradeTerms').on('change', function() {
             const tradeTerms = $(this).val();
             const additionalFields = $('#additionalFields');
-            const extraFields = $('#extraadditionalFields');
             additionalFields.empty();
-            if (!window.tariffData?.isHighCD) extraFields.empty();
-            else showQuantityField(window.tariffData.unit);
 
             if (tradeTerms === 'FOB') {
                 additionalFields.html(`
+                    <div class="outlined-field">
+                        <input type="number" id="fobValue" name="fobValue" step="0.01" min="0" placeholder=" " required>
+                        <label for="fobValue">FOB Value (BDT)</label>
+                    </div>
                     <div class="outlined-field">
                         <select id="freightType" name="freightType" required>
                             <option value="" disabled selected> </option>
@@ -677,14 +581,10 @@
                         <label for="cnfValue">C&F Value (BDT)</label>
                     </div>
                     <div class="outlined-field">
-                        <input type="number" id="insurance" name="insurance" step="0.01" readonly placeholder=" ">
-                        <label for="insurance">Insurance (1% of C&F)</label>
+                        <input type="number" id="insurance" name="insurance" step="0.01" placeholder=" " required>
+                        <label for="insurance">Insurance Amount (BDT)</label>
                     </div>
                 `);
-                $('#cnfValue').on('input', function() {
-                    const val = parseFloat($(this).val()) || 0;
-                    $('#insurance').val((val * 0.01).toFixed(2));
-                });
             } else if (tradeTerms === 'CIF') {
                 additionalFields.html(`
                     <div class="outlined-field">
@@ -700,45 +600,13 @@
             const freightType = $(this).val();
             if (!freightType) return;
             
-            const extraFields = $('#extraadditionalFields');
-            if (!window.tariffData?.isHighCD) extraFields.empty();
-            else showQuantityField(window.tariffData.unit);
-            
-            extraFields.append(`
+            // Add insurance field after freight type selection
+            $('#extraadditionalFields').html(`
                 <div class="outlined-field">
-                    <input type="number" id="fobValue" name="fobValue" step="0.01" min="0" placeholder=" " required>
-                    <label for="fobValue">FOB Value (BDT)</label>
-                </div>
-                <div class="outlined-field">
-                    <input type="number" id="freight" name="freight" step="0.01" readonly placeholder=" ">
-                    <label for="freight">Freight (<span id="freightRate">${freightType === 'ship' ? '20' : '15'}%)</span></label>
+                    <input type="number" id="insurance" name="insurance" step="0.01" placeholder=" " required>
+                    <label for="insurance">Insurance Amount (BDT)</label>
                 </div>
             `);
-
-            function updateCalculations() {
-                const fob = parseFloat($('#fobValue').val()) || 0;
-                if (fob > 0) {
-                    const rate = freightType === 'ship' ? 0.20 : 0.15;
-                    const freight = fob * rate;
-                    const insurance = (fob + freight) * 0.01;
-                    $('#freight').val(freight.toFixed(2));
-                    if (!$('#insurance').length) {
-                        // Add insurance field if not present
-                        $('#extraadditionalFields').append(`
-                            <div class="outlined-field">
-                                <input type="number" id="insurance" name="insurance" step="0.01" readonly placeholder=" ">
-                                <label for="insurance">Insurance (1%)</label>
-                            </div>
-                        `);
-                    }
-                    $('#insurance').val(insurance.toFixed(2));
-                } else {
-                    $('#freight').val('');
-                    $('#insurance').val('');
-                }
-            }
-            updateCalculations();
-            $('#fobValue').on('input', updateCalculations);
         });
 
         // ===== FORM SUBMIT & CALCULATION =====
@@ -751,45 +619,79 @@
             }
 
             const tradeTerms = $('#tradeTerms').val();
-            let baseValue = 0, freight = 0, insurance = 0;
+            let fobValue = 0, freightAmount = 0, insuranceAmount = 0;
 
             if (tradeTerms === 'FOB') {
-                baseValue = parseFloat($('#fobValue').val()) || 0;
-                freight = parseFloat($('#freight').val()) || 0;
-                insurance = parseFloat($('#insurance').val()) || 0;
+                fobValue = parseFloat($('#fobValue').val()) || 0;
+                const freightType = $('#freightType').val();
+                // Freight amount must be entered manually by user
+                freightAmount = parseFloat($('#freightAmount').val()) || 0;
+                insuranceAmount = parseFloat($('#insurance').val()) || 0;
+                
+                if (!freightType) {
+                    $('#errorMessage').text('Please select freight type').show();
+                    return;
+                }
             } else if (tradeTerms === 'C&F') {
-                baseValue = parseFloat($('#cnfValue').val()) || 0;
-                insurance = parseFloat($('#insurance').val()) || 0;
+                const cnfValue = parseFloat($('#cnfValue').val()) || 0;
+                fobValue = cnfValue; // In C&F, CNF = FOB + Freight
+                insuranceAmount = parseFloat($('#insurance').val()) || 0;
             } else if (tradeTerms === 'CIF') {
-                baseValue = parseFloat($('#cifValue').val()) || 0;
+                const cifValue = parseFloat($('#cifValue').val()) || 0;
+                fobValue = cifValue; // In CIF calculation, we use CIF as base
+                insuranceAmount = 0; // Insurance already included in CIF
             }
 
             // Calculate Assessable Value (AV)
-            const av = baseValue + freight + insurance;
+            const av = fobValue + freightAmount + insuranceAmount;
             
-            // Calculate Duties
-            const cd = av * (window.tariffData.cdRate / 100);
-            const vatBase = av + cd;
-            const vat = vatBase * (window.tariffData.vatRate / 100);
-            const total = av + cd + vat;
-            const quantity = parseFloat($('#quantity').val()) || 1;
-            const perUnit = total / quantity;
+            // Get tariff rates
+            const cdRate = window.tariffData.cd || 0;
+            const sdVal = window.tariffData.sd || 0;
+            const vatRate = window.tariffData.vat || 0;
+            const aitRate = window.tariffData.ait || 0;
+            const rdRate = window.tariffData.rd || 0;
+            const atRate = window.tariffData.at || 0;
+
+            // Calculate CD (percentage of AV)
+            const cdAmount = (cdRate / 100) * av;
+            
+            // Calculate SD (fixed or percentage)
+            const sdAmount = (sdVal > 100) ? sdVal : (sdVal / 100) * av;
+            
+            // Customs Value = AV + CD + SD
+            const customsValue = av + cdAmount + sdAmount;
+            
+            // Calculate other taxes (percentage of customs value)
+            const vatAmount = (vatRate / 100) * customsValue;
+            const aitAmount = (aitRate / 100) * customsValue;
+            const rdAmount = (rdRate / 100) * customsValue;
+            const atAmount = (atRate / 100) * customsValue;
+
+            // Total tax & duties
+            const totalTax = cdAmount + sdAmount + vatAmount + aitAmount + rdAmount + atAmount;
+            const totalPayable = av + totalTax;
 
             // Display Results
             displayResults({
                 value_results: {
                     "Assessable Value (AV)": av,
-                    `Customs Duty (${window.tariffData.cdRate}%)`: cd,
-                    `VAT (${window.tariffData.vatRate}%)`: vat,
-                    "Total Duty & Tax Payable": total,
-                    ...(quantity > 1 && { `Per Unit (${window.tariffData.unit})`: perUnit })
+                    `Customs Duty (${cdRate}%)`: cdAmount,
+                    `Supplementary Duty (${sdVal}${sdVal > 100 ? ' BDT' : '%'})`: sdAmount,
+                    `VAT (${vatRate}%)`: vatAmount,
+                    `AIT (${aitRate}%)`: aitAmount,
+                    `Regulatory Duty (${rdRate}%)`: rdAmount,
+                    `Advance Tax (${atRate}%)`: atAmount,
+                    "Total Tax & Duties": totalTax,
+                    "Total Payable": totalPayable
                 },
                 duty_details: {
-                    "HS Code": $('#hsCode').val(),
-                    "Description": $('#description').val(),
+                    "HS Code": window.tariffData.hs,
+                    "Description": window.tariffData.desc,
                     "Trade Terms": tradeTerms,
-                    "Unit": window.tariffData.unit,
-                    "Quantity": quantity
+                    "FOB Value": fobValue,
+                    "Freight Amount": freightAmount,
+                    "Insurance Amount": insuranceAmount
                 }
             });
         });
@@ -835,20 +737,12 @@
         }
 
         // ===== INITIALIZE =====
-        // Load CSV on page load (non-blocking)
-        setTimeout(() => loadTariffData(), 500);
-
-        // Mobile menu toggle icon fix
-        const mobileMenu = document.getElementById('mobileMenu');
-        if (mobileMenu) {
-            mobileMenu.addEventListener('show.bs.collapse', () => {
-                document.querySelector('[data-bs-target="#mobileMenu"] i').className = 'fas fa-times';
-            });
-            mobileMenu.addEventListener('hide.bs.collapse', () => {
-                document.querySelector('[data-bs-target="#mobileMenu"] i').className = 'fas fa-bars';
-            });
-        }
+        // Simulate loading completion
+        setTimeout(() => {
+            $('#loadingIndicator').hide();
+        }, 300);
     });
     </script>
 </body>
 </html>
+
