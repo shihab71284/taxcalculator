@@ -145,10 +145,71 @@
             font-size: 0.9rem;
             display: none;
         }
+        .topnav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .topnav a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .pro-card {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: #ecfdf5;
+            border: 1px solid var(--primary-green);
+            border-radius: 10px;
+        }
+
+        .pro-card h2 {
+            color: var(--dark-navy);
+            margin-bottom: 0.5rem;
+        }
+
+        .pro-card ul {
+            margin: 0.75rem 0 0.25rem 1.2rem;
+            line-height: 1.7;
+        }
+
+        .pro-card .pro-note {
+            font-size: 0.9rem;
+            color: #475569;
+            margin-top: 0.75rem;
+        }
+
+        .btn-link {
+            display: block;
+            text-align: center;
+            background-color: var(--primary-green);
+            color: white;
+            text-decoration: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-top: 1rem;
+        }
+
+        .btn-link:hover {
+            background-color: #0da271;
+        }
+
+        .btn-link.secondary {
+            background-color: white;
+            color: var(--dark-navy);
+            border: 1px solid var(--border-color);
+        }
+
     </style>
 </head>
 <body>
     <div class="container">
+        <nav class="topnav"><a href="index.html">Calculator</a><span>·</span><a href="pricing.html">Pricing / Pro</a></nav>
         <h1>Customs Tariff Calculator (FY 2025-26)</h1>
 
         <!-- CSV URL Input -->
@@ -181,6 +242,21 @@
             <div class="tax-row"><span>AT (%):</span><span id="res-at"></span></div>
             <div class="tax-row total"><span>Total Tax & Duties (BDT):</span><span id="res-total"></span></div>
             <div class="tax-row total"><span>Total Payable (BDT):</span><span id="res-payable"></span></div>
+        </div>
+        <!-- TaxCalculator Pro: upgrade card + official tariff DB loader (Pro feature) -->
+        <div class="pro-card" id="proCard">
+            <h2>TaxCalculator Pro — FY 2025-26 — ৳1,500 / FY</h2>
+            <p><strong>Pre-loaded official NBR tariff database</strong> — no CSV needed — plus bulk calculation, save/export history, HS comparison and FY updates &amp; alerts.</p>
+            <ul>
+                <li>Official NBR tariff database, built in (Pro)</li>
+                <li>Bulk / multi-item calculation (Pro)</li>
+                <li>Save &amp; export history — PDF / Excel (Pro)</li>
+                <li>HS comparison (Pro)</li>
+                <li>FY updates &amp; alerts (Pro)</li>
+            </ul>
+            <a class="btn-link" href="pricing.html">See Pro pricing — ৳1,500 / FY</a>
+            <a class="btn-link secondary" href="javascript:void(0)" onclick="loadOfficialTariffDB()">Load official NBR tariff DB (Pro)</a>
+            <p class="pro-note" id="proStatus">The official tariff database file is provided with Pro. Clicking the button tries to load <code>tariff-db.csv</code> from this site — if the file is not there yet, nothing is loaded and no data is made up.</p>
         </div>
     </div>
 
@@ -219,6 +295,26 @@
             }
         }
 
+        // Pro: load the pre-loaded official NBR tariff database.
+        // The data file (tariff-db.csv) is NOT bundled with this site yet —
+        // it must be provided by the site owner (official NBR tariff data).
+        // If the file is missing, this reports that honestly and loads nothing.
+        // It never fabricates tariff data.
+        async function loadOfficialTariffDB() {
+            const proEl = document.getElementById('proStatus');
+            try {
+                proEl.textContent = 'Loading official NBR tariff database...';
+                const response = await fetch('tariff-db.csv');
+                if (!response.ok) throw new Error("Official tariff database (tariff-db.csv) is not available on this site yet.");
+                const csvText = await response.text();
+                tariffData = parseCSV(csvText);
+                enableInputs();
+                proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length + ' entries. You can now search without pasting a CSV.';
+            } catch (err) {
+                console.error(err);
+                proEl.textContent = 'Official tariff database is not available yet — the data file (tariff-db.csv) has not been provided. No data has been made up; please use your own CSV above for now, or see Pro pricing.';
+            }
+        }
         function parseCSV(csv) {
             const lines = csv.trim().split('\n');
             const headers = lines[0].split(',').map(h => h.trim().toLowerCase());

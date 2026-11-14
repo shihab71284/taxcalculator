@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y1KYNRC3R"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag("js", new Date());
+      gtag("config", "G-9Y1KYNRC3R");
+    </script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <meta name="robots" content="noindex" />
+    <title>Subscription confirmation — taxcalculator.bd</title>
+    <meta name="description" content="Subscription confirmation for TaxCalculator Pro (FY 2025-26). Shows your plan, validity period, transaction ID, amount and payment method." />
+    <link rel="canonical" href="https://taxcalculator.bd/confirmation.html" />
+    <meta property="og:title" content="Subscription confirmation — taxcalculator.bd" />
+    <meta property="og:description" content="Your TaxCalculator Pro subscription details: plan, validity, transaction ID and invoice." />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://taxcalculator.bd/confirmation.html" />
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "taxcalculator.bd",
+      "url": "https://taxcalculator.bd/",
+      "telephone": "+8801917179881",
+      "founder": { "@type": "Person", "name": "S M Sihabul Islam" },
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "114, Alkaran, GPO, Kotowali",
+        "addressLocality": "Chittagong",
+        "postalCode": "4000",
+        "addressCountry": "BD"
+      },
+      "sameAs": [
+        "https://github.com/shihab71284"
+      ]
+    }
+    </script>
+    <style>
+        :root {
+            --primary-green: #10b981;
+            --secondary-blue: #3b82f6;
+            --dark-navy: #0f172a;
+            --light-gray: #f8fafc;
+            --border-color: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-gray);
+            color: #1e293b;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: var(--dark-navy);
+            margin-bottom: 1.5rem;
+        }
+
+        .topnav {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .topnav a {
+            color: var(--secondary-blue);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .warning {
+            margin-bottom: 1.5rem;
+            padding: 1rem;
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .check {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .receipt {
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .receipt h2 {
+            color: var(--dark-navy);
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.55rem 0;
+            border-bottom: 1px dashed var(--border-color);
+        }
+
+        .row:last-child {
+            border-bottom: none;
+        }
+
+        .row span:first-child {
+            color: #64748b;
+        }
+
+        .row span:last-child {
+            font-weight: 600;
+            text-align: right;
+            word-break: break-all;
+        }
+
+        button, .btn {
+            background-color: var(--primary-green);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            margin-top: 0.75rem;
+            text-align: center;
+            text-decoration: none;
+            display: block;
+        }
+
+        button:hover, .btn:hover {
+            background-color: #0da271;
+        }
+
+        .btn.secondary {
+            background-color: white;
+            color: var(--dark-navy);
+            border: 1px solid var(--border-color);
+        }
+
+        .btn.secondary:hover {
+            background-color: var(--light-gray);
+        }
+
+        .note {
+            font-size: 0.9rem;
+            color: #64748b;
+            line-height: 1.6;
+            margin-top: 1rem;
+        }
+
+        .info-box {
+            padding: 1.5rem;
+            background: #f8fafc;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .footer {
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.85rem;
+            color: #64748b;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        @media print {
+            body { background: white; padding: 0; }
+            .topnav, .warning, .no-print { display: none !important; }
+            .container { box-shadow: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="topnav">
+            <a href="index.html">Calculator</a>
+            <span>·</span>
+            <a href="pricing.html">Pricing / Pro</a>
+        </nav>
+
+        <div class="warning">
+            <strong>Important — please read:</strong> this page is a static page. It shows only what the payment
+            provider put in this link — it <strong>does not verify</strong> that any payment actually happened.
+            A real subscription confirmation requires server-side verification with the payment provider, which needs
+            a backend hosted elsewhere (GitHub Pages cannot do it). <strong>Do not treat this page as proof of
+            payment</strong> until that backend exists.
+        </div>
+
+        <!-- Success state (filled by JS only when status=success and a transaction ID is present) -->
+        <div id="successBox" style="display: none;">
+            <div class="check">✅</div>
+            <h1>Subscription confirmed</h1>
+            <div class="receipt">
+                <h2>Receipt — TaxCalculator Pro</h2>
+                <div class="row"><span>Plan</span><span id="rc-plan">—</span></div>
+                <div class="row"><span>Validity</span><span id="rc-validity">—</span></div>
+                <div class="row"><span>Transaction ID</span><span id="rc-trx">—</span></div>
+                <div class="row"><span>Amount paid</span><span id="rc-amount">—</span></div>
+                <div class="row"><span>Payment method</span><span id="rc-method">—</span></div>
+            </div>
+            <button type="button" onclick="downloadInvoice()">Download invoice</button>
+            <button type="button" class="no-print" onclick="window.print()">Print receipt</button>
+            <a class="btn" href="index.html">Go to calculator</a>
+            <p class="note">
+                These details are shown from the link only and are <strong>not verified</strong>. A verified
+                receipt is issued only after the payment provider confirms the transaction on our server.
+                If the amount was deducted but you did not receive a verified confirmation, contact us at
+                vatx.bd@gmail.com or +8801917179881 with your transaction ID.
+            </p>
+        </div>
+
+        <!-- Failure state -->
+        <div id="failBox" style="display: none;">
+            <div class="check">❌</div>
+            <h1>Payment was not completed</h1>
+            <div class="info-box">
+                <p>The payment provider reported that this payment failed or was cancelled. No subscription was
+                activated and (if the provider confirms) no money was taken.</p>
+                <p style="margin-top: 0.75rem;">If money was deducted from your account, please contact us at
+                vatx.bd@gmail.com or +8801917179881 with your transaction ID.</p>
+            </div>
+            <a class="btn" href="pricing.html">Try again — back to pricing</a>
+            <a class="btn secondary" href="index.html">Go to calculator</a>
+        </div>
+
+        <!-- Neutral state — no payment information in the link (default; never fakes a success) -->
+        <div id="emptyBox">
+            <h1>No payment information found</h1>
+            <div class="info-box">
+                <p>This confirmation page was opened without any payment details in the link, so there is
+                nothing to confirm here.</p>
+                <p style="margin-top: 0.75rem;">If you just paid, you will be brought here automatically by the
+                payment provider with your transaction details. If that did not happen, please do not assume the
+                payment succeeded — check with the provider or contact us at vatx.bd@gmail.com or +8801917179881.</p>
+            </div>
+            <a class="btn" href="pricing.html">See pricing &amp; Pro plans</a>
+            <a class="btn secondary" href="index.html">Go to calculator</a>
+        </div>
+
+        <div class="footer">
+            taxcalculator.bd — Customs Tariff Calculator (BD FY 2025-26)<br>
+            114, Alkaran, GPO, Kotowali, Chittagong, 4000 · Phone: +8801917179881 · Email: vatx.bd@gmail.com
+        </div>
+    </div>
+
+    <script>
+        // Reads the provider redirect parameters for DISPLAY ONLY.
+        // Nothing here verifies a payment — that needs a server-side check
+        // with the payment provider, which this static site cannot do.
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            var status = (params.get('status') || '').toLowerCase();
+            var trx = params.get('trx') || params.get('trxID') || params.get('transaction_id') || '';
+            var plan = params.get('plan') || '';
+            var amount = params.get('amount') || '';
+            var method = params.get('method') || '';
+            var from = params.get('valid_from') || '';
+            var to = params.get('valid_to') || '';
+
+            function setText(id, value) {
+                var el = document.getElementById(id);
+                if (el) el.textContent = value;
+            }
+
+            if (status === 'success' && trx) {
+                document.getElementById('emptyBox').style.display = 'none';
+                setText('rc-plan', plan || 'TaxCalculator Pro — FY 2025-26');
+                setText('rc-validity', (from && to) ? (from + ' → ' + to) : 'Until 30 June 2026');
+                setText('rc-trx', trx);
+                setText('rc-amount', amount ? ('৳' + amount) : '—');
+                setText('rc-method', method || '—');
+                document.getElementById('successBox').style.display = 'block';
+            } else if (status === 'failed' || status === 'failure' || status === 'cancelled' || status === 'cancel') {
+                document.getElementById('emptyBox').style.display = 'none';
+                document.getElementById('failBox').style.display = 'block';
+            }
+            // Any other case: the neutral box stays visible. We never show a
+            // success without a provider-supplied status=success + transaction ID.
+        })();
+
+        function downloadInvoice() {
+            function txt(id) {
+                var el = document.getElementById(id);
+                return el ? el.textContent : '';
+            }
+            var lines = [
+                'taxcalculator.bd — Invoice / Receipt',
+                '====================================',
+                'Plan: ' + txt('rc-plan'),
+                'Validity: ' + txt('rc-validity'),
+                'Transaction ID: ' + txt('rc-trx'),
+                'Amount paid: ' + txt('rc-amount'),
+                'Payment method: ' + txt('rc-method'),
+                '',
+                'NOTE: This receipt was generated from the confirmation link only.',
+                'It is NOT a verified payment receipt until the payment provider',
+                'confirms the transaction on our server.',
+                '',
+                'taxcalculator.bd',
+                '114, Alkaran, GPO, Kotowali, Chittagong, 4000',
+                'Phone: +8801917179881 | Email: vatx.bd@gmail.com'
+            ];
+            var blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+            var a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'taxcalculator-pro-invoice.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(a.href);
+        }
+    </script>
+
+    <noscript>
+      <h1>Subscription confirmation — taxcalculator.bd</h1>
+      <p>This page shows your TaxCalculator Pro subscription details (plan, validity, transaction ID, amount, payment method) after a verified payment. JavaScript is required to display the details from the payment provider link.</p>
+      <p>Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: +8801917179881.</p>
+    </noscript>
+</body>
+</html>
