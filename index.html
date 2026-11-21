@@ -607,6 +607,95 @@
 <script>
   if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }
 </script>
+<!-- AI chat assistant (calls gotax.si /api/chat) -->
+<style>
+.tcai-btn{position:fixed;left:18px;bottom:18px;z-index:9998;width:56px;height:56px;border-radius:50%;border:none;background:#10b981;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
+.tcai-btn:hover{background:#0d9a6e}
+.tcai-btn svg{width:28px;height:28px;fill:#fff}
+.tcai-panel{position:fixed;left:18px;bottom:86px;z-index:9999;width:360px;max-width:calc(100vw - 36px);height:480px;max-height:calc(100vh - 110px);background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
+.tcai-panel.tcai-open{display:flex}
+.tcai-head{background:#10b981;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px}
+.tcai-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:2px 6px}
+.tcai-msgs{flex:1;overflow-y:auto;padding:12px;background:#f6f8f7;display:flex;flex-direction:column;gap:8px}
+.tcai-msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
+.tcai-user{align-self:flex-end;background:#10b981;color:#fff;border-bottom-right-radius:4px}
+.tcai-bot{align-self:flex-start;background:#fff;color:#222;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
+.tcai-bot a{color:#0d9a6e;font-weight:600}
+.tcai-typing{align-self:flex-start;color:#64748b;font-size:13px;font-style:italic}
+.tcai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e8f0;background:#fff}
+.tcai-input{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-size:14px;outline:none}
+.tcai-input:focus{border-color:#10b981}
+.tcai-send{background:#10b981;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
+.tcai-send:hover{background:#0d9a6e}
+.tcai-send:disabled{opacity:.6;cursor:default}
+@media (max-width:480px){.tcai-panel{left:10px;right:10px;width:auto;bottom:82px}.tcai-btn{left:12px;bottom:14px}}
+</style>
+<button class="tcai-btn" id="tcaiBtn" aria-label="AI সহায়ক চ্যাট খুলুন" title="AI সহায়ক">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
+</button>
+<div class="tcai-panel" id="tcaiPanel" role="dialog" aria-label="taxcalculator.bd AI সহায়ক">
+  <div class="tcai-head"><span>taxcalculator.bd AI সহায়ক</span><button class="tcai-close" id="tcaiClose" aria-label="বন্ধ করুন">&times;</button></div>
+  <div class="tcai-msgs" id="tcaiMsgs"></div>
+  <form class="tcai-form" id="tcaiForm">
+    <input class="tcai-input" id="tcaiInput" type="text" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off" maxlength="1000">
+    <button class="tcai-send" id="tcaiSend" type="submit">পাঠান</button>
+  </form>
+</div>
+<script>
+(function(){
+  var ENDPOINT="https://www.gotax.si/api/chat";
+  var WA="https://wa.me/8801578367800";
+  var history=[];
+  var btn=document.getElementById("tcaiBtn"),panel=document.getElementById("tcaiPanel"),msgs=document.getElementById("tcaiMsgs"),form=document.getElementById("tcaiForm"),input=document.getElementById("tcaiInput"),sendBtn=document.getElementById("tcaiSend");
+  var greeted=false;
+  function addMsg(role,text){
+    var d=document.createElement("div");
+    d.className="tcai-msg "+(role==="user"?"tcai-user":"tcai-bot");
+    d.textContent=text;
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+    return d;
+  }
+  function addFallback(){
+    var d=document.createElement("div");
+    d.className="tcai-msg tcai-bot";
+    d.textContent="AI chat শীঘ্রই আসছে — জরুরি হলে WhatsApp-এ মেসেজ করুন: ";
+    var a=document.createElement("a");a.href=WA;a.target="_blank";a.rel="noopener";a.textContent="WhatsApp";
+    d.appendChild(a);
+    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
+  }
+  btn.addEventListener("click",function(){
+    panel.classList.toggle("tcai-open");
+    if(panel.classList.contains("tcai-open")){
+      if(!greeted){greeted=true;addMsg("assistant","আসসালামু আলাইকুম! আমি taxcalculator.bd-এর AI সহায়ক। কাস্টমস শুল্ক, ভ্যাট, AIT বা আমদানি খরচ সম্পর্কে প্রশ্ন করুন।");}
+      input.focus();
+    }
+  });
+  document.getElementById("tcaiClose").addEventListener("click",function(){panel.classList.remove("tcai-open");});
+  form.addEventListener("submit",function(e){
+    e.preventDefault();
+    var text=input.value.trim();
+    if(!text)return;
+    if(text.length>1000){addMsg("assistant","দুঃখিত, বার্তাটি অনেক লম্বা। অনুগ্রহ করে ১০০০ অক্ষরের মধ্যে ছোট করে লিখুন।");return;}
+    input.value="";
+    addMsg("user",text);
+    history.push({role:"user",content:text});
+    var typing=document.createElement("div");typing.className="tcai-typing";typing.textContent="লিখছে…";msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
+    sendBtn.disabled=true;
+    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({site:"taxcalculator",messages:history.slice(-10)})})
+    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(res){
+      typing.remove();sendBtn.disabled=false;
+      if(res.ok&&res.j&&res.j.reply){
+        addMsg("assistant",res.j.reply);
+        history.push({role:"assistant",content:res.j.reply});
+      }else{
+        addFallback();
+      }
+    })
+    .catch(function(){typing.remove();sendBtn.disabled=false;addFallback();});
+  });
+})();
+</script>
 </body>
 </html>
 
