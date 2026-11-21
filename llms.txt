@@ -1,0 +1,14 @@
+# taxcalculator.bd
+
+> Customs Tariff Calculator for Bangladesh (FY 2025-26) — calculate customs duty, VAT, AIT and total import cost for goods imported into Bangladesh.
+
+## Key pages
+
+- [Customs Tariff Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
+- [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison for FY 2025-26. Pro adds the pre-loaded official NBR tariff database, bulk calculation, save/export history, HS comparison and FY updates. Payments are not live yet.
+- [Subscription confirmation](https://taxcalculator.bd/confirmation.html): Confirmation page shown after a verified Pro payment.
+
+## Contact
+
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
+- Phone: +8801578-367800
