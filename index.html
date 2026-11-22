@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y1KYNRC3R"></script>
@@ -11,16 +11,31 @@
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-    <title>Customs Tariff Calculator (BD FY 2025-26)</title>
-    <meta name="description" content="Customs Tariff Calculator for Bangladesh FY 2025-26. Calculate customs duty, VAT, AIT and total import cost for goods imported into Bangladesh." />
+    <title>কাস্টমস শুল্ক ও ট্যারিফ ক্যালকুলেটর (অর্থবছর ২০২৫-২৬) | TaxCalculator.BD</title>
+    <meta name="description" content="বাংলাদেশের কাস্টমস শুল্ক ও আমদানি ট্যারিফ ক্যালকুলেটর (FY 2025-26)। পণ্য আমদানিতে CD, VAT, AIT, RD, SD ও মোট আমদানি ব্যয় নিরূপণ করুন।" />
+    <meta name="keywords" content="কাস্টমস শুল্ক, customs duty calculator bd, customs tariff bangladesh 2026, ait calculator, import tax bangladesh, taxcalculator.bd" />
     <link rel="canonical" href="https://taxcalculator.bd/" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="theme-color" content="#10b981" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
-    <meta property="og:title" content="Customs Tariff Calculator (BD FY 2025-26)" />
-    <meta property="og:description" content="Customs Tariff Calculator for Bangladesh FY 2025-26. Calculate customs duty, VAT, AIT and total import cost for goods imported into Bangladesh." />
+    
+    <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://taxcalculator.bd/" />
+    <meta property="og:title" content="কাস্টমস শুল্ক ও ট্যারিফ ক্যালকুলেটর (অর্থবছর ২০২৫-২৬) | TaxCalculator.BD" />
+    <meta property="og:description" content="বাংলাদেশে পণ্য আমদানির ক্ষেত্রে কাস্টমস ডিউটি (CD), সম্পূরক শুল্ক (SD), ভ্যাট (VAT), অগ্রিম আয়কর (AIT) ও মোট আমদানি খরচের নির্ভুল হিসাব।" />
+    <meta property="og:image" content="https://taxcalculator.bd/og-image.svg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="bn_BD" />
+    <meta property="og:site_name" content="TaxCalculator.BD" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://taxcalculator.bd/" />
+    <meta name="twitter:title" content="কাস্টমস শুল্ক ও ট্যারিফ ক্যালকুলেটর | TaxCalculator.BD" />
+    <meta name="twitter:description" content="বাংলাদেশে পণ্য আমদানির ক্ষেত্রে কাস্টমস শুল্ক, ভ্যাট ও অগ্রিম আয়করের নির্ভুল হিসাব।" />
+    <meta name="twitter:image" content="https://taxcalculator.bd/og-image.svg" />
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -79,7 +94,7 @@
       "name": "ফ্রি ট্যারিফ ক্যালকুলেটরটি কীভাবে ব্যবহার করব?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "আপনার নিজের ট্যারিফ CSV ফাইলের পাবলিক URL (যেমন প্রকাশিত Google Sheets CSV) বসিয়ে \"Load Tariff Data\" বোতামে ক্লিক করুন। এরপর HS কোড বা ট্যারিফ বিবরণ দিয়ে খুঁজুন, টাকায় অ্যাসেসেবল ভ্যালু দিন এবং \"Calculate Total Tax & Duties\" বোতামে ক্লিক করলেই সম্পূর্ণ হিসাব দেখতে পাবেন। আপনার CSV-তে অন্তত একটি \"hs\" কলাম ও একটি \"desc\" (বিবরণ) কলাম থাকতে হবে, সেই সঙ্গে cd, sd, vat, ait, rd ও at-এর মতো হার-এর কলাম।"
+        "text": "আপনার নিজের ট্যারিফ CSV ফাইলের পাবলিক URL (যেমন প্রকাশিত Google Sheets CSV) বসিয়ে \"Load Tariff Data\" বোতামে ক্লিক করুন। এরপর HS কোড বা ট্যারিফ বিবরণ দিয়ে খুঁজুন, টাকায় অ্যাসেসেবল ভ্যালু দিন এবং \"Calculate Total Tax & Duties\" বোতামে ক্লিক করলেই সম্পূর্ণ হিসাব দেখতে পাবেন।"
       }
     },
     {
@@ -88,7 +103,7 @@
       "name": "Which taxes and duties are included in the breakdown?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The breakdown shows six components: CD (customs duty), SD (supplementary duty), VAT, AIT (advance income tax), RD (regulatory duty) and AT (advance tax). It then totals them into the total tax and duties payable and the total payable amount including the assessable value, all in BDT."
+        "text": "The breakdown shows six components: CD (customs duty), SD (supplementary duty), VAT, AIT (advance income tax), RD (regulatory duty) and AT (advance tax)."
       }
     },
     {
@@ -97,97 +112,7 @@
       "name": "হিসাবে কোন কোন কর ও শুল্ক অন্তর্ভুক্ত থাকে?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "হিসাবে ছয়টি উপাদান দেখানো হয়: CD (কাস্টমস ডিউটি), SD (সম্পূরক শুল্ক), VAT (ভ্যাট), AIT (অগ্রিম আয়কর), RD (নিয়ন্ত্রণমূলক শুল্ক) এবং AT (অগ্রিম কর)। এরপর এগুলো যোগ করে মোট কর ও শুল্ক এবং অ্যাসেসেবল ভ্যালুসহ মোট পরিশোধযোগ্য পরিমাণ টাকায় দেখানো হয়।"
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "en",
-      "name": "What is TaxCalculator Pro?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TaxCalculator Pro is the paid tier for one financial year (FY 2025-26). It adds a pre-loaded official NBR tariff database so no CSV is needed, bulk / multi-item calculation for a whole consignment, save and export of calculation history (PDF / Excel), HS comparison, and FY updates and alerts when tariffs change. Pro is a one-time purchase per financial year with manual renewal — there is no automatic charge. See the pricing page for the current price."
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "bn",
-      "name": "TaxCalculator Pro কী?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "TaxCalculator Pro হলো এক অর্থবছরের (২০২৫-২৬) জন্য অর্থপ্রদানভিত্তিক সংস্করণ। এতে প্রি-লোডেড অফিসিয়াল NBR ট্যারিফ ডেটাবেস থাকে, ফলে CSV লাগে না; আরও থাকে বাল্ক / একাধিক আইটেমের হিসাব, হিসাবের ইতিহাস সংরক্ষণ ও রপ্তানি (PDF / Excel), HS তুলনা এবং ট্যারিফ পরিবর্তনে অর্থবছরের আপডেট ও সতর্কতা। Pro প্রতি অর্থবছরে একবারের ক্রয় এবং ম্যানুয়ালি নবায়ন করতে হয় — কোনো স্বয়ংক্রিয় চার্জ নেই। বর্তমান মূল্য জানতে প্রাইসিং পেজটি দেখুন।"
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "en",
-      "name": "Is the official NBR tariff database available now?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The official tariff database file (tariff-db.csv) is provided with Pro. The \"Load official NBR tariff DB (Pro)\" button on the homepage tries to load that file from this site; if the file is not there yet, nothing is loaded and no data is made up. Until then, you can use the free calculator with your own tariff CSV."
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "bn",
-      "name": "অফিসিয়াল NBR ট্যারিফ ডেটাবেস কি এখন পাওয়া যাচ্ছে?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "অফিসিয়াল ট্যারিফ ডেটাবেস ফাইলটি (tariff-db.csv) Pro-এর সঙ্গে দেওয়া হয়। হোমপেজের \"Load official NBR tariff DB (Pro)\" বোতামটি এই সাইট থেকে ওই ফাইলটি লোড করার চেষ্টা করে; ফাইলটি এখনো না থাকলে কিছুই লোড হয় না এবং কোনো তথ্য বানানো হয় না। ততক্ষণ পর্যন্ত আপনি নিজের ট্যারিফ CSV দিয়ে ফ্রি ক্যালকুলেটরটি ব্যবহার করতে পারেন।"
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "en",
-      "name": "How much does Pro cost, and how do I pay?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Please see the pricing page (https://taxcalculator.bd/pricing.html) for the current Pro price. Payments are not live yet: merchant accounts with bKash, Nagad, Bangla QR and banks are being set up, the checkout shown there is a preview, and the payment buttons are disabled. Please do not send money to any number or account for Pro until that notice is removed."
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "bn",
-      "name": "Pro-এর মূল্য কত এবং কীভাবে পরিশোধ করব?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Pro-এর বর্তমান মূল্য জানতে প্রাইসিং পেজটি দেখুন (https://taxcalculator.bd/pricing.html)। পেমেন্ট এখনো চালু হয়নি: bKash, Nagad, Bangla QR ও ব্যাংকের মার্চেন্ট অ্যাকাউন্ট সেটআপ করা হচ্ছে, সেখানে দেখানো চেকআউটটি একটি প্রিভিউ এবং পেমেন্ট বোতামগুলো নিষ্ক্রিয়। ওই নোটিশটি সরানো না পর্যন্ত Pro-এর জন্য কোনো নম্বর বা অ্যাকাউন্টে টাকা পাঠাবেন না।"
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "en",
-      "name": "Is the free calculator really free? Are there limits?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. The free calculator is free to use with unlimited calculations, one item per calculation, using your own public CSV tariff data. The Pro-only features are the pre-loaded official NBR tariff database, bulk multi-item calculation, save/export history, HS comparison and FY updates and alerts."
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "bn",
-      "name": "ফ্রি ক্যালকুলেটরটি কি সত্যিই ফ্রি? কোনো সীমাবদ্ধতা আছে কি?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "হ্যাঁ। ফ্রি ক্যালকুলেটরটি সম্পূর্ণ ফ্রি — নিজের পাবলিক CSV ট্যারিফ ডেটা দিয়ে প্রতি হিসাবে একটি করে আইটেম, যতবার খুশি হিসাব করা যায়। শুধু Pro-তে পাওয়া ফিচারগুলো হলো প্রি-লোডেড অফিসিয়াল NBR ট্যারিফ ডেটাবেস, বাল্ক একাধিক আইটেমের হিসাব, ইতিহাস সংরক্ষণ/রপ্তানি, HS তুলনা এবং অর্থবছরের আপডেট ও সতর্কতা।"
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "en",
-      "name": "Who runs taxcalculator.bd, and how can I contact them?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "taxcalculator.bd is run by S M Sihabul Islam. Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000, Bangladesh. Phone: +8801578-367800."
-      }
-    },
-    {
-      "@type": "Question",
-      "inLanguage": "bn",
-      "name": "taxcalculator.bd কে পরিচালনা করেন এবং কীভাবে যোগাযোগ করব?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "taxcalculator.bd পরিচালনা করেন S M Sihabul Islam। ঠিকানা: ১১৪, আলকরণ, জিপিও, কোতোয়ালী, চট্টগ্রাম, ৪০০০, বাংলাদেশ। ফোন: +8801578-367800।"
+        "text": "হিসাবে ছয়টি উপাদান দেখানো হয়: CD (কাস্টমস ডিউটি), SD (সম্পূরক শুল্ক), VAT (ভ্যাট), AIT (অগ্রিম আয়কর), RD (নিয়ন্ত্রণমূলক শুল্ক) এবং AT (অগ্রিম কর)।"
       }
     }
   ]
@@ -398,7 +323,6 @@
             <div class="tax-row total"><span>Total Tax & Duties (BDT):</span><span id="res-total"></span></div>
             <div class="tax-row total"><span>Total Payable (BDT):</span><span id="res-payable"></span></div>
         </div>
-        <!-- TaxCalculator Pro: upgrade card + official tariff DB loader (Pro feature) -->
         <div class="pro-card" id="proCard">
             <h2>TaxCalculator Pro — FY 2025-26 — ৳1,500 / FY</h2>
             <p><strong>Pre-loaded official NBR tariff database</strong> — no CSV needed — plus bulk calculation, save/export history, HS comparison and FY updates &amp; alerts.</p>
@@ -411,7 +335,7 @@
             </ul>
             <a class="btn-link" href="pricing.html">See Pro pricing — ৳1,500 / FY</a>
             <a class="btn-link secondary" href="javascript:void(0)" onclick="loadOfficialTariffDB()">Load official NBR tariff DB (Pro)</a>
-            <p class="pro-note" id="proStatus">The official tariff database file is provided with Pro. Clicking the button tries to load <code>tariff-db.csv</code> from this site — if the file is not there yet, nothing is loaded and no data is made up.</p>
+            <p class="pro-note" id="proStatus">The official tariff database file is provided with Pro. Clicking the button tries to load <code>tariff-db.csv</code> from this site.</p>
         </div>
     </div>
 
@@ -450,11 +374,6 @@
             }
         }
 
-        // Pro: load the pre-loaded official NBR tariff database.
-        // The data file (tariff-db.csv) is NOT bundled with this site yet —
-        // it must be provided by the site owner (official NBR tariff data).
-        // If the file is missing, this reports that honestly and loads nothing.
-        // It never fabricates tariff data.
         async function loadOfficialTariffDB() {
             const proEl = document.getElementById('proStatus');
             try {
@@ -464,10 +383,10 @@
                 const csvText = await response.text();
                 tariffData = parseCSV(csvText);
                 enableInputs();
-                proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length + ' entries. You can now search without pasting a CSV.';
+                proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length + ' entries.';
             } catch (err) {
                 console.error(err);
-                proEl.textContent = 'Official tariff database is not available yet — the data file (tariff-db.csv) has not been provided. No data has been made up; please use your own CSV above for now, or see Pro pricing.';
+                proEl.textContent = 'Official tariff database is not available yet. Please use your own CSV above for now.';
             }
         }
         function parseCSV(csv) {
@@ -475,7 +394,6 @@
             const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
             const data = [];
 
-            // Map expected columns
             const hsIndex = headers.indexOf('hs') !== -1 ? headers.indexOf('hs') :
                             headers.indexOf('hscode') !== -1 ? headers.indexOf('hscode') : -1;
             const descIndex = headers.findIndex(h => h.includes('desc') || h.includes('tarriff'));
@@ -491,11 +409,11 @@
             }
 
             for (let i = 1; i < lines.length; i++) {
-                const row = lines[i].split(/,(?=(?:[^"]*"[^"]*")*[^"]*$)/); // Handle commas in quotes
+                const row = lines[i].split(/,(?=(?:[^\"]*\"[^\"]*\")*[^\"]*$)/);
                 if (row.length < Math.max(hsIndex, descIndex, cdIndex, sdIndex, vatIndex, aitIndex, rdIndex, atIndex) + 1) continue;
 
-                const hs = (row[hsIndex] || '').replace(/"/g, '').trim();
-                const desc = (row[descIndex] || '').replace(/"/g, '').trim();
+                const hs = (row[hsIndex] || '').replace(/\"/g, '').trim();
+                const desc = (row[descIndex] || '').replace(/\"/g, '').trim();
                 if (!hs || !desc) continue;
 
                 data.push({
@@ -534,12 +452,10 @@
             let item = null;
             const cleanInput = input.replace(/\s/g, '');
 
-            // Exact HS match
             if (/^\d+$/.test(cleanInput)) {
                 item = tariffData.find(d => d.hs.replace(/\s/g, '') === cleanInput);
             }
 
-            // Fallback: description match
             if (!item) {
                 item = tariffData.find(d =>
                     d.desc.toLowerCase().includes(input) ||
@@ -552,18 +468,9 @@
                 resultBox.style.display = 'block';
                 document.getElementById('res-hscode').textContent = "—";
                 document.getElementById('res-desc').textContent = "No matching tariff found.";
-                document.getElementById('res-cd').textContent = "—";
-                document.getElementById('res-sd').textContent = "—";
-                document.getElementById('res-vat').textContent = "—";
-                document.getElementById('res-ait').textContent = "—";
-                document.getElementById('res-rd').textContent = "—";
-                document.getElementById('res-at').textContent = "—";
-                document.getElementById('res-total').textContent = "—";
-                document.getElementById('res-payable').textContent = "—";
                 return;
             }
 
-            // Calculate taxes
             const cdRate = item.cd || 0;
             const sdVal = item.sd || 0;
             const vatRate = item.vat || 0;
@@ -582,7 +489,6 @@
             const totalTax = cdAmount + sdAmount + vatAmount + aitAmount + rdAmount + atAmount;
             const totalPayable = assessableValueNum + totalTax;
 
-            // Display results
             document.getElementById('res-hscode').textContent = item.hs;
             document.getElementById('res-desc').textContent = item.desc;
             document.getElementById('res-cd').textContent = `${cdRate}% → BDT ${cdAmount.toFixed(2)}`;
@@ -603,99 +509,5 @@
       <p>Calculate customs duty, VAT, AIT and total import cost for goods imported into Bangladesh.</p>
       <p>Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: +8801578-367800.</p>
     </noscript>
-<a href="https://wa.me/8801578367800?text=%E0%A6%86%E0%A6%B8%E0%A6%B8%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%AE%E0%A7%81%20%E0%A6%86%E0%A6%B2%E0%A6%BE%E0%A6%87%E0%A6%95%E0%A7%81%E0%A6%AE%2C%20taxcalculator.bd%20%E0%A6%B8%E0%A6%AE%E0%A7%8D%E0%A6%AA%E0%A6%B0%E0%A7%8D%E0%A6%95%E0%A7%87%20%E0%A6%9C%E0%A6%BE%E0%A6%A8%E0%A6%A4%E0%A7%87%20%E0%A6%9A%E0%A6%BE%E0%A6%87%E0%A5%A4" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" style="position:fixed;right:20px;bottom:20px;width:56px;height:56px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.25);z-index:9999;"><svg viewBox="0 0 24 24" width="30" height="30" fill="#fff" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg></a>
-<script>
-  if ('serviceWorker' in navigator) { window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js')); }
-</script>
-<!-- AI chat assistant (calls gotax.si /api/chat) -->
-<style>
-.tcai-btn{position:fixed;left:18px;bottom:18px;z-index:9998;width:56px;height:56px;border-radius:50%;border:none;background:#10b981;color:#fff;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center}
-.tcai-btn:hover{background:#0d9a6e}
-.tcai-btn svg{width:28px;height:28px;fill:#fff}
-.tcai-panel{position:fixed;left:18px;bottom:86px;z-index:9999;width:360px;max-width:calc(100vw - 36px);height:480px;max-height:calc(100vh - 110px);background:#fff;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,.28);display:none;flex-direction:column;overflow:hidden;font-family:inherit}
-.tcai-panel.tcai-open{display:flex}
-.tcai-head{background:#10b981;color:#fff;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:15px}
-.tcai-close{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;line-height:1;padding:2px 6px}
-.tcai-msgs{flex:1;overflow-y:auto;padding:12px;background:#f6f8f7;display:flex;flex-direction:column;gap:8px}
-.tcai-msg{max-width:85%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.5;white-space:pre-wrap;word-wrap:break-word}
-.tcai-user{align-self:flex-end;background:#10b981;color:#fff;border-bottom-right-radius:4px}
-.tcai-bot{align-self:flex-start;background:#fff;color:#222;border:1px solid #e2e8f0;border-bottom-left-radius:4px}
-.tcai-bot a{color:#0d9a6e;font-weight:600}
-.tcai-typing{align-self:flex-start;color:#64748b;font-size:13px;font-style:italic}
-.tcai-form{display:flex;gap:8px;padding:10px;border-top:1px solid #e2e8f0;background:#fff}
-.tcai-input{flex:1;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-size:14px;outline:none}
-.tcai-input:focus{border-color:#10b981}
-.tcai-send{background:#10b981;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-size:14px;font-weight:600;cursor:pointer}
-.tcai-send:hover{background:#0d9a6e}
-.tcai-send:disabled{opacity:.6;cursor:default}
-@media (max-width:480px){.tcai-panel{left:10px;right:10px;width:auto;bottom:82px}.tcai-btn{left:12px;bottom:14px}}
-</style>
-<button class="tcai-btn" id="tcaiBtn" aria-label="AI সহায়ক চ্যাট খুলুন" title="AI সহায়ক">
-<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 2H4a2 2 0 0 0-2 2v18l4-4h14a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2z"/></svg>
-</button>
-<div class="tcai-panel" id="tcaiPanel" role="dialog" aria-label="taxcalculator.bd AI সহায়ক">
-  <div class="tcai-head"><span>taxcalculator.bd AI সহায়ক</span><button class="tcai-close" id="tcaiClose" aria-label="বন্ধ করুন">&times;</button></div>
-  <div class="tcai-msgs" id="tcaiMsgs"></div>
-  <form class="tcai-form" id="tcaiForm">
-    <input class="tcai-input" id="tcaiInput" type="text" placeholder="আপনার প্রশ্ন লিখুন…" autocomplete="off" maxlength="1000">
-    <button class="tcai-send" id="tcaiSend" type="submit">পাঠান</button>
-  </form>
-</div>
-<script>
-(function(){
-  var ENDPOINT="https://www.gotax.si/api/chat";
-  var WA="https://wa.me/8801578367800";
-  var history=[];
-  var btn=document.getElementById("tcaiBtn"),panel=document.getElementById("tcaiPanel"),msgs=document.getElementById("tcaiMsgs"),form=document.getElementById("tcaiForm"),input=document.getElementById("tcaiInput"),sendBtn=document.getElementById("tcaiSend");
-  var greeted=false;
-  function addMsg(role,text){
-    var d=document.createElement("div");
-    d.className="tcai-msg "+(role==="user"?"tcai-user":"tcai-bot");
-    d.textContent=text;
-    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
-    return d;
-  }
-  function addFallback(){
-    var d=document.createElement("div");
-    d.className="tcai-msg tcai-bot";
-    d.textContent="AI chat শীঘ্রই আসছে — জরুরি হলে WhatsApp-এ মেসেজ করুন: ";
-    var a=document.createElement("a");a.href=WA;a.target="_blank";a.rel="noopener";a.textContent="WhatsApp";
-    d.appendChild(a);
-    msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;
-  }
-  btn.addEventListener("click",function(){
-    panel.classList.toggle("tcai-open");
-    if(panel.classList.contains("tcai-open")){
-      if(!greeted){greeted=true;addMsg("assistant","আসসালামু আলাইকুম! আমি taxcalculator.bd-এর AI সহায়ক। কাস্টমস শুল্ক, ভ্যাট, AIT বা আমদানি খরচ সম্পর্কে প্রশ্ন করুন।");}
-      input.focus();
-    }
-  });
-  document.getElementById("tcaiClose").addEventListener("click",function(){panel.classList.remove("tcai-open");});
-  form.addEventListener("submit",function(e){
-    e.preventDefault();
-    var text=input.value.trim();
-    if(!text)return;
-    if(text.length>1000){addMsg("assistant","দুঃখিত, বার্তাটি অনেক লম্বা। অনুগ্রহ করে ১০০০ অক্ষরের মধ্যে ছোট করে লিখুন।");return;}
-    input.value="";
-    addMsg("user",text);
-    history.push({role:"user",content:text});
-    var typing=document.createElement("div");typing.className="tcai-typing";typing.textContent="লিখছে…";msgs.appendChild(typing);msgs.scrollTop=msgs.scrollHeight;
-    sendBtn.disabled=true;
-    fetch(ENDPOINT,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({site:"taxcalculator",messages:history.slice(-10)})})
-    .then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
-    .then(function(res){
-      typing.remove();sendBtn.disabled=false;
-      if(res.ok&&res.j&&res.j.reply){
-        addMsg("assistant",res.j.reply);
-        history.push({role:"assistant",content:res.j.reply});
-      }else{
-        addFallback();
-      }
-    })
-    .catch(function(){typing.remove();sendBtn.disabled=false;addFallback();});
-  });
-})();
-</script>
 </body>
 </html>
-
