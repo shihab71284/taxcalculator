@@ -285,6 +285,46 @@
             border: 1px solid var(--border-color);
         }
 
+        .quick-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            align-items: center;
+            margin: 0.75rem 0 1.25rem;
+        }
+
+        .pill-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--secondary-blue);
+        }
+
+        .pill {
+            background: #ecfdf5;
+            color: #065f46;
+            border: 1px solid #a7f3d0;
+            padding: 0.35rem 0.65rem;
+            border-radius: 9999px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .pill:hover {
+            background: #10b981;
+            color: white;
+            border-color: #10b981;
+        }
+
+        .collapsible-header {
+            font-size: 0.9rem;
+            color: var(--secondary-blue);
+            cursor: pointer;
+            margin-bottom: 0.5rem;
+            text-decoration: underline;
+        }
+
     </style>
 </head>
 <body>
@@ -292,23 +332,40 @@
         <nav class="topnav"><a href="index.html">Calculator</a><span>·</span><a href="pricing.html">Pricing / Pro</a></nav>
         <h1>Customs Tariff Calculator (FY 2025-26)</h1>
 
-        <!-- CSV URL Input -->
         <div class="input-group">
-            <label for="csvUrl">Enter Public CSV URL (Google Sheets):</label>
-            <input type="url" id="csvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/2PACX-1vTrBZSeQ-YGYBGz66IrcqooOmJ9ErQdDRj3iYqbgRw4hNRvjurOctn7lC83w4LCRtKQdhxsoXhYSEWf/pub?gid=2081232822&single=true&output=csv">
-            <button type="button" onclick="loadTariffData()">Load Tariff Data</button>
-            <div class="status" id="statusMsg"></div>
+            <label for="searchInput">Enter Product Name, Keyword or 8-digit HS Code:</label>
+            <input type="text" id="searchInput" placeholder="e.g., Smartphone, Laptop, Solar panel, or 85171300" list="hsSuggestions">
+            <datalist id="hsSuggestions"></datalist>
+        </div>
+
+        <div class="quick-pills">
+            <span class="pill-label">Popular Commodities:</span>
+            <button type="button" class="pill" onclick="selectHS('85171300')">📱 Smartphones (8517.13)</button>
+            <button type="button" class="pill" onclick="selectHS('84713000')">💻 Laptops (8471.30)</button>
+            <button type="button" class="pill" onclick="selectHS('85414300')">☀️ Solar Panels (8541.43)</button>
+            <button type="button" class="pill" onclick="selectHS('87038011')">⚡ EV Cars (8703.80)</button>
+            <button type="button" class="pill" onclick="selectHS('52010000')">🧵 Raw Cotton (5201.00)</button>
+            <button type="button" class="pill" onclick="selectHS('25231000')">🏗️ Cement Clinker (2523.10)</button>
+            <button type="button" class="pill" onclick="selectHS('30049099')">💊 Medicines (3004.90)</button>
+            <button type="button" class="pill" onclick="selectHS('85183000')">🎧 Earbuds (8518.30)</button>
         </div>
 
         <div class="input-group">
-            <label for="searchInput">Enter HS Code or Tariff Description:</label>
-            <input type="text" id="searchInput" placeholder="e.g., 48119021" disabled>
-        </div>
-        <div class="input-group">
             <label for="assessableValue">Assessable Value (BDT):</label>
-            <input type="number" id="assessableValue" placeholder="Enter value" min="0" step="any" disabled>
+            <input type="number" id="assessableValue" placeholder="Enter value e.g. 100000" min="0" step="any">
         </div>
-        <button onclick="calculateTariff()" id="calcBtn" disabled>Calculate Total Tax & Duties</button>
+        <button onclick="calculateTariff()" id="calcBtn">Calculate Total Tax & Duties</button>
+
+        <!-- Advanced CSV URL Input (Collapsible) -->
+        <details style="margin-top: 1.5rem; margin-bottom: 1rem;">
+            <summary class="collapsible-header">Advanced: Load custom Google Sheets CSV URL</summary>
+            <div class="input-group" style="margin-top: 0.75rem;">
+                <label for="csvUrl">Enter Public CSV URL (Google Sheets):</label>
+                <input type="url" id="csvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+                <button type="button" onclick="loadTariffData()" style="margin-top: 0.5rem;">Load Custom CSV Data</button>
+                <div class="status" id="statusMsg"></div>
+            </div>
+        </details>
 
         <div class="result" id="resultBox">
             <h2>Tariff Breakdown</h2>
@@ -434,7 +491,33 @@
             searchInput.disabled = false;
             assessableValue.disabled = false;
             calcBtn.disabled = false;
+            populateSuggestions();
         }
+
+        function populateSuggestions() {
+            const dl = document.getElementById('hsSuggestions');
+            if (!dl) return;
+            dl.innerHTML = '';
+            tariffData.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = item.hs;
+                opt.label = `${item.hs} - ${item.desc}`;
+                dl.appendChild(opt);
+            });
+        }
+
+        function selectHS(code) {
+            document.getElementById('searchInput').value = code;
+            const valInput = document.getElementById('assessableValue');
+            if (!valInput.value) {
+                valInput.value = '100000';
+            }
+            calculateTariff();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            loadOfficialTariffDB();
+        });
 
         function calculateTariff() {
             const input = document.getElementById('searchInput').value.trim().toLowerCase();
