@@ -512,6 +512,9 @@
             if (!valInput.value) {
                 valInput.value = '100000';
             }
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'hs_code_search', { hs_code: code });
+            }
             calculateTariff();
         }
 
@@ -584,6 +587,15 @@
             document.getElementById('res-payable').textContent = `BDT ${totalPayable.toFixed(2)}`;
 
             resultBox.style.display = 'block';
+
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', 'tariff_calculation', {
+                    hs_code: item.hs,
+                    commodity: item.desc.slice(0, 50),
+                    assessable_value: assessableValueNum,
+                    total_tax: parseFloat(totalTax.toFixed(2))
+                });
+            }
         }
     </script>
 
