@@ -1,11 +1,11 @@
 # taxcalculator.bd
 
-> Customs Tariff Calculator for Bangladesh (FY 2025-26) — calculate customs duty, VAT, AIT and total import cost for goods imported into Bangladesh.
+> Customs Tariff Calculator for Bangladesh (FY 2025-26 / 2026-27) — calculate Customs Duty (CD), Regulatory Duty (RD), Supplementary Duty (SD), VAT, AIT, AT, and Total Tax Incidence (TTI) for goods imported into Bangladesh.
 
 ## Key pages
 
 - [Customs Tariff Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
-- [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison for FY 2025-26. Pro adds the pre-loaded official NBR tariff database, bulk calculation, save/export history, HS comparison and FY updates.
+- [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison with pre-loaded official NBR tariff database, bulk calculation, history, and HS comparison.
 - [All Customs & Import Duty Guides](https://taxcalculator.bd/guides/): Complete hub for Bangladesh Customs Duty (CD), RD, SD, VAT, AIT, AT & TTI guides.
   - [HS Code Lookup Bangladesh](https://taxcalculator.bd/guides/hs-code-lookup-bangladesh/)
   - [Customs Duty (CD) Rates BD](https://taxcalculator.bd/guides/customs-duty-cd-rates-bd/)
@@ -17,10 +17,10 @@
   - [Chittagong Port Customs Clearance](https://taxcalculator.bd/guides/chittagong-port-customs-clearance/)
   - [Smartphone & Laptop Import Duty BD](https://taxcalculator.bd/guides/smartphone-laptop-import-duty-bd/)
   - [Solar Panel & EV Import Duty BD](https://taxcalculator.bd/guides/solar-panel-ev-import-duty-bd/)
+
+## Legal & Contact
+
 - [About](https://taxcalculator.bd/about/) | [Contact](https://taxcalculator.bd/contact/) | [Privacy](https://taxcalculator.bd/privacy/) | [Terms](https://taxcalculator.bd/terms/) | [Cookies](https://taxcalculator.bd/cookies/)
 - [Sitemap](https://taxcalculator.bd/sitemap.xml)
-
-## Contact
-
-- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
-- Phone: +8801578-367800
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
+- Phone: +8801578367800 | Email: vatx.bd@gmail.com
