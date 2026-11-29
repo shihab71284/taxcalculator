@@ -5,8 +5,20 @@
 ## Key pages
 
 - [Customs Tariff Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
-- [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison for FY 2025-26. Pro adds the pre-loaded official NBR tariff database, bulk calculation, save/export history, HS comparison and FY updates. Payments are not live yet.
-- [Subscription confirmation](https://taxcalculator.bd/confirmation.html): Confirmation page shown after a verified Pro payment.
+- [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison for FY 2025-26. Pro adds the pre-loaded official NBR tariff database, bulk calculation, save/export history, HS comparison and FY updates.
+- [All Customs & Import Duty Guides](https://taxcalculator.bd/guides/): Complete hub for Bangladesh Customs Duty (CD), RD, SD, VAT, AIT, AT & TTI guides.
+  - [HS Code Lookup Bangladesh](https://taxcalculator.bd/guides/hs-code-lookup-bangladesh/)
+  - [Customs Duty (CD) Rates BD](https://taxcalculator.bd/guides/customs-duty-cd-rates-bd/)
+  - [Total Tax Incidence (TTI) BD](https://taxcalculator.bd/guides/total-tax-incidence-tti-bd/)
+  - [Import VAT, AIT & AT Formula](https://taxcalculator.bd/guides/import-vat-ait-at-formula/)
+  - [Assessable Value, CIF & Landing Charge](https://taxcalculator.bd/guides/assessable-value-cif-landing-charge/)
+  - [Supplementary Duty (SD) Calculation](https://taxcalculator.bd/guides/supplementary-duty-sd-calculation/)
+  - [Regulatory Duty (RD) Bangladesh](https://taxcalculator.bd/guides/regulatory-duty-rd-bangladesh/)
+  - [Chittagong Port Customs Clearance](https://taxcalculator.bd/guides/chittagong-port-customs-clearance/)
+  - [Smartphone & Laptop Import Duty BD](https://taxcalculator.bd/guides/smartphone-laptop-import-duty-bd/)
+  - [Solar Panel & EV Import Duty BD](https://taxcalculator.bd/guides/solar-panel-ev-import-duty-bd/)
+- [About](https://taxcalculator.bd/about/) | [Contact](https://taxcalculator.bd/contact/) | [Privacy](https://taxcalculator.bd/privacy/) | [Terms](https://taxcalculator.bd/terms/) | [Cookies](https://taxcalculator.bd/cookies/)
+- [Sitemap](https://taxcalculator.bd/sitemap.xml)
 
 ## Contact
 
