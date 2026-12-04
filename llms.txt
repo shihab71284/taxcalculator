@@ -4,7 +4,8 @@
 
 ## Key pages
 
-- [Customs Tariff Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
+- [Customs Tariff & Custom Duty Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
+- [VATX.BD Custom Duty & Waterfall Calculator](https://vatx.bd/tools/customs-duty-calculator/): Companion cascading Custom Duty, currency converter (USD/EUR/CNY), and TTI% calculator.
 - [Pricing / TaxCalculator Pro](https://taxcalculator.bd/pricing.html): Free vs Pro comparison with pre-loaded official NBR tariff database, bulk calculation, history, and HS comparison.
 - [All Customs & Import Duty Guides](https://taxcalculator.bd/guides/): Complete hub for Bangladesh Customs Duty (CD), RD, SD, VAT, AIT, AT & TTI guides.
   - [HS Code Lookup Bangladesh](https://taxcalculator.bd/guides/hs-code-lookup-bangladesh/)
