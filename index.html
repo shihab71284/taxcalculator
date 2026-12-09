@@ -118,6 +118,9 @@
   ]
 }
     </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
     <style>
         :root {
             --primary-green: #059669;
@@ -126,61 +129,85 @@
             --dark-navy: #0f172a;
             --slate-800: #1e293b;
             --light-gray: #f1f5f9;
+            --surface: #ffffff;
+            --surface-soft: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
             --border-color: #e2e8f0;
             --amber: #d97706;
         }
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
-        body { background: var(--light-gray); color: #1e293b; line-height: 1.6; }
-        .topbar { background: var(--dark-navy); color: #f8fafc; border-bottom: 3px solid var(--primary-green); }
-        .topbar-in { max-width: 1180px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
-        .brand { font-size: 1.15rem; font-weight: 800; color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
-        .topnav { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.85rem; align-items: center; }
-        .topnav a { color: #cbd5e1; text-decoration: none; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 999px; transition: 0.15s; }
+        html.dark {
+            --light-gray: #090d16;
+            --surface: #111827;
+            --surface-soft: #1e293b;
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --border-color: #1f2937;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Hind Siliguri', system-ui, -apple-system, sans-serif; }
+        body { background: var(--light-gray); color: var(--text-main); line-height: 1.6; transition: background 0.2s, color 0.2s; }
+        .mono, #res-hscode, #kpi-total, #kpi-payable, .tax-row span:last-child { font-variant-numeric: tabular-nums; }
+        .topbar { background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(10px); color: #f8fafc; border-bottom: 2px solid var(--primary-green); position: sticky; top: 0; z-index: 40; }
+        .topbar-in { max-width: 1180px; margin: 0 auto; padding: 0.75rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+        .brand { font-size: 1.15rem; font-weight: 800; color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; letter-spacing: -0.02em; }
+        .topnav { display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.82rem; align-items: center; }
+        .topnav a { color: #cbd5e1; text-decoration: none; font-weight: 600; padding: 0.35rem 0.7rem; border-radius: 999px; transition: 0.15s; white-space: nowrap; }
         .topnav a:hover, .topnav a.active-tab { background: rgba(16,185,129,0.18); color: #34d399; }
-        .hero-band { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #064e3b 100%); color: #fff; padding: 2rem 1.25rem 3.2rem; }
+        .theme-btn { width: auto; padding: 0.35rem 0.7rem; border-radius: 999px; background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.15); font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+        .theme-btn:hover { background: rgba(255,255,255,0.18); transform: none; }
+        .hero-band { background: linear-gradient(135deg, #0f172a 0%, #1e293b 60%, #064e3b 100%); color: #fff; padding: 2.2rem 1.25rem 3.4rem; }
         .hero-in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
-        h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 800; color: #fff; margin-bottom: 0.35rem; }
+        h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 800; color: #fff; margin-bottom: 0.35rem; letter-spacing: -0.02em; }
         .hero-sub { color: #cbd5e1; font-size: 0.94rem; max-width: 680px; }
         .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-        .hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #a7f3d0; }
-        .container { max-width: 1180px; margin: -2rem auto 3rem; padding: 0 1.25rem; }
+        .hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #a7f3d0; }
+        .container { max-width: 1180px; margin: -2.1rem auto 3rem; padding: 0 1.25rem; }
         .split-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.25rem; align-items: start; }
         @media (max-width: 920px) { .split-grid { grid-template-columns: 1fr; } }
-        .panel { background: #fff; border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
-        .sticky-panel { position: sticky; top: 1rem; }
-        .input-group { margin-bottom: 1.15rem; }
-        label { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.86rem; color: #334155; }
-        input, select { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #f8fafc; transition: 0.15s; }
-        input:focus, select:focus { outline: none; border-color: var(--primary-green); background: #fff; box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+        .panel { background: var(--surface); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; box-shadow: 0 12px 28px rgba(15,23,42,0.06); }
+        .sticky-panel { position: sticky; top: 4.5rem; }
+        .input-group { margin-bottom: 1.15rem; position: relative; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.86rem; color: var(--text-main); }
+        input, select { width: 100%; padding: 0.75rem 0.9rem; border: 1px solid var(--border-color); border-radius: 10px; font-size: 0.95rem; background: var(--surface-soft); color: var(--text-main); transition: 0.15s; }
+        input:focus, select:focus { outline: none; border-color: var(--primary-green); background: var(--surface); box-shadow: 0 0 0 3px rgba(5,150,105,0.14); }
+        .hs-combo-list { display: none; position: absolute; left: 0; right: 0; z-index: 35; max-height: 270px; overflow-y: auto; background: var(--surface); border: 1px solid var(--border-color); border-radius: 12px; box-shadow: 0 16px 32px rgba(15,23,42,0.14); margin-top: 4px; }
+        .hs-combo-item { padding: 0.6rem 0.85rem; border-bottom: 1px solid var(--border-color); cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 0.65rem; font-size: 0.84rem; }
+        .hs-combo-item:last-child { border-bottom: none; }
+        .hs-combo-item:hover, .hs-combo-item.active { background: rgba(5,150,105,0.1); }
+        .hs-code-tag { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: var(--primary-green); margin-right: 0.4rem; }
+        .hs-rate-tag { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--text-muted); white-space: nowrap; }
         button { background: linear-gradient(135deg, #059669, #047857); color: #fff; border: none; padding: 0.85rem 1.25rem; border-radius: 10px; cursor: pointer; font-size: 0.98rem; font-weight: 700; width: 100%; transition: 0.15s; }
         button:hover { filter: brightness(1.06); transform: translateY(-1px); }
         .quick-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.75rem 0 1.15rem; }
-        .pill-label { font-size: 0.8rem; font-weight: 700; color: #64748b; width: 100%; }
-        .pill { width: auto; margin: 0; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+        .pill-label { font-size: 0.78rem; font-weight: 700; color: var(--text-muted); width: 100%; }
+        .pill { width: auto; margin: 0; background: rgba(5,150,105,0.09); color: var(--primary-green); border: 1px solid rgba(5,150,105,0.28); padding: 0.35rem 0.72rem; border-radius: 999px; font-size: 0.79rem; font-weight: 700; }
         .pill:hover { background: #059669; color: #fff; transform: none; }
         .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
         @media (max-width: 520px) { .kpi-row { grid-template-columns: 1fr; } }
-        .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem; }
-        .kpi-card.highlight { background: #ecfdf5; border-color: #a7f3d0; }
-        .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748b; }
-        .kpi-val { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
-        .bar-chart { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 0.75rem 0 1rem; }
+        .kpi-card { background: var(--surface-soft); border: 1px solid var(--border-color); border-radius: 12px; padding: 0.75rem; }
+        .kpi-card.highlight { background: rgba(5,150,105,0.1); border-color: rgba(5,150,105,0.35); }
+        .kpi-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+        .kpi-val { font-size: 1.08rem; font-weight: 800; color: var(--text-main); margin-top: 2px; }
+        .bar-chart { height: 11px; border-radius: 999px; overflow: hidden; display: flex; background: var(--border-color); margin: 0.75rem 0 0.4rem; }
         .bar-seg { height: 100%; transition: width 0.3s ease; }
+        .bar-legend { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.72rem; color: var(--text-muted); margin-bottom: 0.85rem; }
+        .bar-legend span { display: inline-flex; align-items: center; gap: 0.3rem; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
         .result { display: block; }
-        .tax-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.88rem; }
-        .tax-row.total { font-weight: 800; font-size: 0.96rem; color: #065f46; border-bottom: none; padding-top: 0.65rem; }
+        .tax-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px dashed var(--border-color); font-size: 0.88rem; }
+        .tax-row.total { font-weight: 800; font-size: 0.96rem; color: var(--primary-green); border-bottom: none; padding-top: 0.65rem; }
         .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
-        .btn-sec { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; padding: 0.6rem; font-size: 0.84rem; }
-        .btn-sec:hover { background: #e2e8f0; transform: none; }
-        .status { margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: #fffbeb; border-left: 3px solid #f59e0b; font-size: 0.85rem; display: none; border-radius: 6px; }
-        .pro-card { margin-top: 1.25rem; padding: 1.4rem; background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border: 1px solid #86efac; border-radius: 16px; }
-        .pro-card h2 { color: #064e3b; font-size: 1.15rem; margin-bottom: 0.4rem; }
-        .pro-card ul { margin: 0.6rem 0 0.4rem 1.2rem; font-size: 0.88rem; color: #334155; }
-        .pro-note { font-size: 0.82rem; color: #475569; margin-top: 0.65rem; }
+        .btn-sec { background: var(--surface-soft); color: var(--text-main); border: 1px solid var(--border-color); padding: 0.6rem; font-size: 0.84rem; }
+        .btn-sec:hover { background: var(--border-color); transform: none; }
+        .status { margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: #fffbeb; color: #92400e; border-left: 3px solid #f59e0b; font-size: 0.85rem; display: none; border-radius: 6px; }
+        .pro-card { margin-top: 1.25rem; padding: 1.4rem; background: linear-gradient(135deg, rgba(5,150,105,0.08), rgba(16,185,129,0.04)); border: 1px solid rgba(5,150,105,0.3); border-radius: 16px; }
+        .pro-card h2 { color: var(--primary-green); font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .pro-card ul { margin: 0.6rem 0 0.4rem 1.2rem; font-size: 0.88rem; color: var(--text-main); }
+        .pro-note { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.65rem; }
         .btn-link { display: inline-block; text-align: center; background: #059669; color: #fff; text-decoration: none; padding: 0.65rem 1.1rem; border-radius: 10px; font-weight: 700; font-size: 0.86rem; margin-top: 0.75rem; margin-right: 0.5rem; }
-        .btn-link.secondary { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .btn-link.secondary { background: var(--surface); color: var(--text-main); border: 1px solid var(--border-color); }
         .collapsible-header { font-size: 0.85rem; font-weight: 700; color: var(--secondary-blue); cursor: pointer; }
-        @media print { .topbar, .quick-pills, .action-row, .pro-card, details { display: none !important; } }
+        @media print { .topbar, .quick-pills, .action-row, .pro-card, details { display: none !important; } body { background: #fff; color: #000; } .panel { box-shadow: none; border: 1px solid #ccc; } }
     </style>
 </head>
 <body>
@@ -195,6 +222,7 @@
                 <a href="pricing.html">Pricing / Pro</a>
                 <a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noopener">VATX.BD Waterfall</a>
                 <a href="https://psr.bd/calculators?tab=customs" target="_blank" rel="noopener">PSR.BD AIT Credit</a>
+                <button type="button" class="theme-btn" id="themeToggle" onclick="toggleTheme()">🌙 Dark</button>
             </nav>
         </div>
     </header>
@@ -217,13 +245,9 @@
             <!-- Left Panel: Inputs & HS Dropdown -->
             <div class="panel">
                 <div class="input-group">
-                    <label for="searchInput">1. Search Product Name, Keyword or 8-digit HS Code:</label>
-                    <input type="text" id="searchInput" placeholder="e.g., Smartphone, Laptop, Solar panel, or 85171300" list="hsSuggestions">
-                    <datalist id="hsSuggestions"></datalist>
-                    <label for="hsDropdown" style="margin-top:0.85rem;">Or Select Directly from All HS Codes (<span id="hsCountBadge">Loading...</span>):</label>
-                    <select id="hsDropdown" onchange="if(this.value) selectHS(this.value)">
-                        <option value="">-- Loading all HS Codes from tariff-db.csv --</option>
-                    </select>
+                    <label for="searchInput">1. Search Product or 8-Digit HS Code (<span id="hsCountBadge">Loading...</span>):</label>
+                    <input type="text" id="searchInput" autocomplete="off" placeholder="Type HS Code (e.g. 85171300) or product (e.g. Smartphone, Solar, Laptop)..." />
+                    <div id="hsComboList" class="hs-combo-list" role="listbox" aria-label="HS Code Suggestions"></div>
                 </div>
 
                 <div class="quick-pills">
@@ -283,6 +307,12 @@
                         <div id="bar-sd" class="bar-seg" style="width:0%;background:#f59e0b;"></div>
                         <div id="bar-vat" class="bar-seg" style="width:0%;background:#10b981;"></div>
                         <div id="bar-other" class="bar-seg" style="width:0%;background:#64748b;"></div>
+                    </div>
+                    <div class="bar-legend">
+                        <span><i class="dot" style="background:#2563eb;"></i>CD</span>
+                        <span><i class="dot" style="background:#f59e0b;"></i>SD</span>
+                        <span><i class="dot" style="background:#10b981;"></i>VAT</span>
+                        <span><i class="dot" style="background:#64748b;"></i>AIT / RD / AT</span>
                     </div>
 
                     <div class="tax-row"><span>Description:</span><span id="res-desc" style="text-align:right;max-width:65%;font-weight:600;">Select an HS Code to calculate</span></div>
@@ -454,45 +484,93 @@
             return { items: combined.slice(0, limit), total: combined.length };
         }
 
-        function populateSuggestions(filterText = '') {
-            const dl = document.getElementById('hsSuggestions');
-            const dd = document.getElementById('hsDropdown');
-            const badge = document.getElementById('hsCountBadge');
-            const { items: topItems, total } = filterTariffItems(filterText, 25);
+        let _comboItems = [];
+        let _comboIdx = -1;
 
-            if (dl) {
-                dl.innerHTML = '';
-                topItems.forEach(item => {
-                    const opt = document.createElement('option');
-                    opt.value = item.hs;
-                    opt.label = `${item.hs} - ${item.desc}`;
-                    dl.appendChild(opt);
-                });
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('tc_theme', isDark ? 'dark' : 'light');
+            const btn = document.getElementById('themeToggle');
+            if (btn) btn.textContent = isDark ? '☀️ Light' : '🌙 Dark';
+        }
+        (function initTheme() {
+            if (localStorage.getItem('tc_theme') === 'dark') {
+                document.documentElement.classList.add('dark');
+                const btn = document.getElementById('themeToggle');
+                if (btn) btn.textContent = '☀️ Light';
             }
-            if (dd) {
-                const prev = dd.value;
-                dd.innerHTML = `<option value="">-- Select from ${total.toLocaleString()} matches (showing ${topItems.length}) --</option>`;
-                topItems.forEach(item => {
-                    const opt = document.createElement('option');
-                    opt.value = item.hs;
-                    const cdTag = item.cd > 100 ? `CD: ৳${item.cd}` : `CD: ${item.cd}%`;
-                    const vatTag = item.vat > 100 ? `VAT: ৳${item.vat}` : `VAT: ${item.vat}%`;
-                    opt.textContent = `${item.hs} — ${item.desc.slice(0, 70)} (${cdTag}, ${vatTag})`;
-                    dd.appendChild(opt);
-                });
-                if (prev && topItems.some(i => i.hs === prev)) dd.value = prev;
+        })();
+
+        function renderComboList(items) {
+            const list = document.getElementById('hsComboList');
+            if (!list) return;
+            _comboItems = items;
+            _comboIdx = -1;
+            if (!items.length) {
+                list.innerHTML = '<div class="hs-combo-item"><span>No matching HS Code found</span></div>';
+                list.style.display = 'block';
+                return;
             }
+            list.innerHTML = items.map((item, idx) => {
+                const cdT = item.cd > 100 ? `৳${item.cd}` : `${item.cd}%`;
+                const sdT = item.sd > 500 ? `৳${item.sd}` : `${item.sd}%`;
+                const vatT = item.vat > 100 ? `৳${item.vat}` : `${item.vat}%`;
+                return `<div class="hs-combo-item" data-idx="${idx}" onmousedown="event.preventDefault(); pickComboItem('${item.hs}')"><span><span class="hs-code-tag">${item.hs}</span>${item.desc.slice(0, 68)}</span><span class="hs-rate-tag">CD:${cdT} SD:${sdT} VAT:${vatT}</span></div>`;
+            }).join('');
+            list.style.display = 'block';
+        }
+
+        function pickComboItem(hs) {
+            const list = document.getElementById('hsComboList');
+            if (list) list.style.display = 'none';
+            selectHS(hs);
+        }
+
+        function populateSuggestions(filterText = '', openDropdown = false) {
+            const badge = document.getElementById('hsCountBadge');
+            const { items: topItems } = filterTariffItems(filterText, 25);
+            if (openDropdown) renderComboList(topItems);
             if (badge) {
                 badge.textContent = `${tariffData.length.toLocaleString()} HS Codes`;
             }
         }
 
         let _hsSearchTimer = null;
+        searchInput.addEventListener('focus', () => {
+            if (tariffData.length > 0) populateSuggestions(searchInput.value, true);
+        });
+        searchInput.addEventListener('blur', () => {
+            setTimeout(() => {
+                const list = document.getElementById('hsComboList');
+                if (list) list.style.display = 'none';
+            }, 180);
+        });
+        searchInput.addEventListener('keydown', (e) => {
+            const list = document.getElementById('hsComboList');
+            if (!list || list.style.display === 'none' || !_comboItems.length) return;
+            const rows = list.querySelectorAll('.hs-combo-item');
+            if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                _comboIdx = (_comboIdx + 1) % _comboItems.length;
+                rows.forEach((r, i) => r.classList.toggle('active', i === _comboIdx));
+                rows[_comboIdx]?.scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                _comboIdx = (_comboIdx - 1 + _comboItems.length) % _comboItems.length;
+                rows.forEach((r, i) => r.classList.toggle('active', i === _comboIdx));
+                rows[_comboIdx]?.scrollIntoView({ block: 'nearest' });
+            } else if (e.key === 'Enter' && _comboIdx >= 0 && _comboItems[_comboIdx]) {
+                e.preventDefault();
+                pickComboItem(_comboItems[_comboIdx].hs);
+            } else if (e.key === 'Escape') {
+                list.style.display = 'none';
+            }
+        });
         searchInput.addEventListener('input', (e) => {
             const val = e.target.value;
             clearTimeout(_hsSearchTimer);
             _hsSearchTimer = setTimeout(() => {
-                populateSuggestions(val);
+                populateSuggestions(val, true);
                 const clean = val.trim().replace(/[\s.]/g, '');
                 if (/^\d{7,8}$/.test(clean)) {
                     const padded = clean.padStart(8, '0');
