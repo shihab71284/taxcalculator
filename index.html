@@ -120,294 +120,204 @@
     </script>
     <style>
         :root {
-            --primary-green: #10b981;
-            --secondary-blue: #3b82f6;
+            --primary-green: #059669;
+            --primary-dark: #047857;
+            --secondary-blue: #2563eb;
             --dark-navy: #0f172a;
-            --light-gray: #f8fafc;
+            --slate-800: #1e293b;
+            --light-gray: #f1f5f9;
             --border-color: #e2e8f0;
+            --amber: #d97706;
         }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--light-gray);
-            color: #1e293b;
-            padding: 2rem;
-        }
-
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            background: white;
-            padding: 2rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-        }
-
-        h1 {
-            text-align: center;
-            color: var(--dark-navy);
-            margin-bottom: 1.5rem;
-        }
-
-        .input-group {
-            margin-bottom: 1.25rem;
-        }
-
-        label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 600;
-        }
-
-        input, select {
-            width: 100%;
-            padding: 0.6rem;
-            border: 1px solid var(--border-color);
-            border-radius: 6px;
-            font-size: 1rem;
-        }
-
-        button {
-            background-color: var(--primary-green);
-            color: white;
-            border: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: 600;
-            width: 100%;
-            margin-top: 1rem;
-        }
-
-        button:hover {
-            background-color: #0da271;
-        }
-
-        .result {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background-color: #ecfdf5;
-            border-left: 4px solid var(--primary-green);
-            border-radius: 6px;
-            display: none;
-        }
-
-        .result h2 {
-            margin-bottom: 1rem;
-            color: var(--dark-navy);
-        }
-
-        .tax-row {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-
-        .total {
-            font-weight: bold;
-            border-top: 1px dashed #10b981;
-            padding-top: 0.5rem;
-            margin-top: 0.5rem;
-        }
-
-        .status {
-            margin-top: 1rem;
-            padding: 0.5rem;
-            background: #fffbeb;
-            border-left: 3px solid #f59e0b;
-            font-size: 0.9rem;
-            display: none;
-        }
-        .topnav {
-            display: flex;
-            justify-content: center;
-            gap: 0.75rem;
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
-
-        .topnav a {
-            color: var(--secondary-blue);
-            text-decoration: none;
-            font-weight: 600;
-        }
-
-        .pro-card {
-            margin-top: 2rem;
-            padding: 1.5rem;
-            background: #ecfdf5;
-            border: 1px solid var(--primary-green);
-            border-radius: 10px;
-        }
-
-        .pro-card h2 {
-            color: var(--dark-navy);
-            margin-bottom: 0.5rem;
-        }
-
-        .pro-card ul {
-            margin: 0.75rem 0 0.25rem 1.2rem;
-            line-height: 1.7;
-        }
-
-        .pro-card .pro-note {
-            font-size: 0.9rem;
-            color: #475569;
-            margin-top: 0.75rem;
-        }
-
-        .btn-link {
-            display: block;
-            text-align: center;
-            background-color: var(--primary-green);
-            color: white;
-            text-decoration: none;
-            padding: 0.75rem 1.5rem;
-            border-radius: 6px;
-            font-weight: 600;
-            margin-top: 1rem;
-        }
-
-        .btn-link:hover {
-            background-color: #0da271;
-        }
-
-        .btn-link.secondary {
-            background-color: white;
-            color: var(--dark-navy);
-            border: 1px solid var(--border-color);
-        }
-
-        .quick-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            align-items: center;
-            margin: 0.75rem 0 1.25rem;
-        }
-
-        .pill-label {
-            font-size: 0.85rem;
-            font-weight: 700;
-            color: var(--secondary-blue);
-        }
-
-        .pill {
-            background: #ecfdf5;
-            color: #065f46;
-            border: 1px solid #a7f3d0;
-            padding: 0.35rem 0.65rem;
-            border-radius: 9999px;
-            font-size: 0.82rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.15s ease;
-        }
-
-        .pill:hover {
-            background: #10b981;
-            color: white;
-            border-color: #10b981;
-        }
-
-        .collapsible-header {
-            font-size: 0.9rem;
-            color: var(--secondary-blue);
-            cursor: pointer;
-            margin-bottom: 0.5rem;
-            text-decoration: underline;
-        }
-
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--light-gray); color: #1e293b; line-height: 1.6; }
+        .topbar { background: var(--dark-navy); color: #f8fafc; border-bottom: 3px solid var(--primary-green); }
+        .topbar-in { max-width: 1180px; margin: 0 auto; padding: 0.9rem 1.25rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; }
+        .brand { font-size: 1.15rem; font-weight: 800; color: #34d399; text-decoration: none; display: flex; align-items: center; gap: 0.5rem; }
+        .topnav { display: flex; flex-wrap: wrap; gap: 0.6rem; font-size: 0.85rem; align-items: center; }
+        .topnav a { color: #cbd5e1; text-decoration: none; font-weight: 600; padding: 0.35rem 0.75rem; border-radius: 999px; transition: 0.15s; }
+        .topnav a:hover, .topnav a.active-tab { background: rgba(16,185,129,0.18); color: #34d399; }
+        .hero-band { background: linear-gradient(135deg, #0f172a 0%, #1e293b 65%, #064e3b 100%); color: #fff; padding: 2rem 1.25rem 3.2rem; }
+        .hero-in { max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; }
+        h1 { font-size: clamp(1.55rem, 3vw, 2.25rem); font-weight: 800; color: #fff; margin-bottom: 0.35rem; }
+        .hero-sub { color: #cbd5e1; font-size: 0.94rem; max-width: 680px; }
+        .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+        .hbadge { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.16); padding: 0.35rem 0.75rem; border-radius: 999px; font-size: 0.78rem; font-weight: 700; color: #a7f3d0; }
+        .container { max-width: 1180px; margin: -2rem auto 3rem; padding: 0 1.25rem; }
+        .split-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 1.25rem; align-items: start; }
+        @media (max-width: 920px) { .split-grid { grid-template-columns: 1fr; } }
+        .panel { background: #fff; border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem; box-shadow: 0 10px 25px rgba(15,23,42,0.06); }
+        .sticky-panel { position: sticky; top: 1rem; }
+        .input-group { margin-bottom: 1.15rem; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 700; font-size: 0.86rem; color: #334155; }
+        input, select { width: 100%; padding: 0.7rem 0.85rem; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.95rem; background: #f8fafc; transition: 0.15s; }
+        input:focus, select:focus { outline: none; border-color: var(--primary-green); background: #fff; box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+        button { background: linear-gradient(135deg, #059669, #047857); color: #fff; border: none; padding: 0.85rem 1.25rem; border-radius: 10px; cursor: pointer; font-size: 0.98rem; font-weight: 700; width: 100%; transition: 0.15s; }
+        button:hover { filter: brightness(1.06); transform: translateY(-1px); }
+        .quick-pills { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin: 0.75rem 0 1.15rem; }
+        .pill-label { font-size: 0.8rem; font-weight: 700; color: #64748b; width: 100%; }
+        .pill { width: auto; margin: 0; background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; padding: 0.35rem 0.7rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; }
+        .pill:hover { background: #059669; color: #fff; transform: none; }
+        .kpi-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; margin-bottom: 1rem; }
+        @media (max-width: 520px) { .kpi-row { grid-template-columns: 1fr; } }
+        .kpi-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.75rem; }
+        .kpi-card.highlight { background: #ecfdf5; border-color: #a7f3d0; }
+        .kpi-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: #64748b; }
+        .kpi-val { font-size: 1.08rem; font-weight: 800; color: #0f172a; margin-top: 2px; }
+        .bar-chart { height: 12px; border-radius: 999px; overflow: hidden; display: flex; background: #e2e8f0; margin: 0.75rem 0 1rem; }
+        .bar-seg { height: 100%; transition: width 0.3s ease; }
+        .result { display: block; }
+        .tax-row { display: flex; justify-content: space-between; padding: 0.45rem 0; border-bottom: 1px dashed #e2e8f0; font-size: 0.88rem; }
+        .tax-row.total { font-weight: 800; font-size: 0.96rem; color: #065f46; border-bottom: none; padding-top: 0.65rem; }
+        .action-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin-top: 1rem; }
+        .btn-sec { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; padding: 0.6rem; font-size: 0.84rem; }
+        .btn-sec:hover { background: #e2e8f0; transform: none; }
+        .status { margin-top: 0.75rem; padding: 0.5rem 0.75rem; background: #fffbeb; border-left: 3px solid #f59e0b; font-size: 0.85rem; display: none; border-radius: 6px; }
+        .pro-card { margin-top: 1.25rem; padding: 1.4rem; background: linear-gradient(135deg, #ecfdf5, #f0fdf4); border: 1px solid #86efac; border-radius: 16px; }
+        .pro-card h2 { color: #064e3b; font-size: 1.15rem; margin-bottom: 0.4rem; }
+        .pro-card ul { margin: 0.6rem 0 0.4rem 1.2rem; font-size: 0.88rem; color: #334155; }
+        .pro-note { font-size: 0.82rem; color: #475569; margin-top: 0.65rem; }
+        .btn-link { display: inline-block; text-align: center; background: #059669; color: #fff; text-decoration: none; padding: 0.65rem 1.1rem; border-radius: 10px; font-weight: 700; font-size: 0.86rem; margin-top: 0.75rem; margin-right: 0.5rem; }
+        .btn-link.secondary { background: #fff; color: #0f172a; border: 1px solid #cbd5e1; }
+        .collapsible-header { font-size: 0.85rem; font-weight: 700; color: var(--secondary-blue); cursor: pointer; }
+        @media print { .topbar, .quick-pills, .action-row, .pro-card, details { display: none !important; } }
     </style>
 </head>
 <body>
-    <div class="container">
-        <nav class="topnav"><a href="index.html">Calculator</a><span>·</span><a href="vat-tds-suite/">VAT, Income Tax &amp; TDS Suite</a><span>·</span><a href="guides/">Guides</a><span>·</span><a href="pricing.html">Pricing / Pro</a><span>·</span><a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noopener">VATX.BD Waterfall</a><span>·</span><a href="https://psr.bd/calculators?tab=customs" target="_blank" rel="noopener">PSR.BD AIT Credit</a></nav>
-        <h1>Customs Tariff Calculator (FY 2025-26)</h1>
-        <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:0.75rem 1rem;margin-bottom:1.25rem;font-size:0.88rem;color:#065f46;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
-            <span><strong>New:</strong> Need USD/EUR/CNY CIF conversion, Commercial vs Industrial AT toggle &amp; Cascading Waterfall?</span>
-            <a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noopener" style="color:#047857;font-weight:700;text-decoration:underline;">Open VATX.BD Customs Duty Suite &rarr;</a>
+    <header class="topbar">
+        <div class="topbar-in">
+            <a class="brand" href="index.html">⚖️ TaxCalculator.BD</a>
+            <nav class="topnav" aria-label="Primary">
+                <a href="index.html" class="active-tab">Customs Tariff</a>
+                <a href="vat-tds-suite/">VAT, Income Tax &amp; TDS Suite</a>
+                <a href="guides/">Guides</a>
+                <a href="pricing.html">Pricing / Pro</a>
+                <a href="https://vatx.bd/tools/customs-duty-calculator/" target="_blank" rel="noopener">VATX.BD Waterfall</a>
+                <a href="https://psr.bd/calculators?tab=customs" target="_blank" rel="noopener">PSR.BD AIT Credit</a>
+            </nav>
         </div>
+    </header>
 
-        <div class="input-group">
-            <label for="searchInput">Enter Product Name, Keyword or 8-digit HS Code:</label>
-            <input type="text" id="searchInput" placeholder="e.g., Smartphone, Laptop, Solar panel, or 85171300" list="hsSuggestions">
-            <datalist id="hsSuggestions"></datalist>
-            <label for="hsDropdown" style="margin-top:0.75rem;display:block;">Or Select Directly from All HS Codes (<span id="hsCountBadge">Loading...</span>):</label>
-            <select id="hsDropdown" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff;margin-top:0.25rem;" onchange="if(this.value) selectHS(this.value)">
-                <option value="">-- Loading all HS Codes from tariff-db.csv --</option>
-            </select>
-        </div>
-
-        <div class="quick-pills">
-            <span class="pill-label">Popular Commodities:</span>
-            <button type="button" class="pill" onclick="selectHS('85171300')">📱 Smartphones (8517.13)</button>
-            <button type="button" class="pill" onclick="selectHS('84713000')">💻 Laptops (8471.30)</button>
-            <button type="button" class="pill" onclick="selectHS('85414300')">☀️ Solar Panels (8541.43)</button>
-            <button type="button" class="pill" onclick="selectHS('87038011')">⚡ EV Cars (8703.80)</button>
-            <button type="button" class="pill" onclick="selectHS('52010000')">🧵 Raw Cotton (5201.00)</button>
-            <button type="button" class="pill" onclick="selectHS('25231000')">🏗️ Cement Clinker (2523.10)</button>
-            <button type="button" class="pill" onclick="selectHS('30049099')">💊 Medicines (3004.90)</button>
-            <button type="button" class="pill" onclick="selectHS('85183000')">🎧 Earbuds (8518.30)</button>
-        </div>
-
-        <div class="input-group">
-            <label for="assessableValue">Assessable Value (BDT):</label>
-            <input type="number" id="assessableValue" placeholder="Enter value e.g. 100000" min="0" step="any">
-        </div>
-        <button onclick="calculateTariff()" id="calcBtn">Calculate Total Tax & Duties</button>
-
-        <!-- Advanced CSV URL Input (Collapsible) -->
-        <details style="margin-top: 1.5rem; margin-bottom: 1rem;">
-            <summary class="collapsible-header">Advanced: Load custom Google Sheets CSV URL</summary>
-            <div class="input-group" style="margin-top: 0.75rem;">
-                <label for="csvUrl">Enter Public CSV URL (Google Sheets):</label>
-                <input type="url" id="csvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
-                <button type="button" onclick="loadTariffData()" style="margin-top: 0.5rem;">Load Custom CSV Data</button>
-                <div class="status" id="statusMsg"></div>
+    <section class="hero-band">
+        <div class="hero-in">
+            <div>
+                <h1>Customs Tariff Calculator (FY 2025-26)</h1>
+                <p class="hero-sub">বাংলাদেশ কাস্টমস শুল্ক, সম্পূরক শুল্ক (SD), ভ্যাট (VAT), অগ্রিম আয়কর (AIT) ও মোট আমদানি খরচ (TTI) তাৎক্ষণিক হিসাব করুন।</p>
             </div>
-        </details>
-
-        <div class="result" id="resultBox">
-            <h2>Tariff Breakdown</h2>
-            <div class="tax-row"><span>HS Code:</span><span id="res-hscode"></span></div>
-            <div class="tax-row"><span>Description:</span><span id="res-desc"></span></div>
-            <div class="tax-row"><span>CD (%):</span><span id="res-cd"></span></div>
-            <div class="tax-row"><span>SD:</span><span id="res-sd"></span></div>
-            <div class="tax-row"><span>VAT (%):</span><span id="res-vat"></span></div>
-            <div class="tax-row"><span>AIT (%):</span><span id="res-ait"></span></div>
-            <div class="tax-row"><span>RD (%):</span><span id="res-rd"></span></div>
-            <div class="tax-row"><span>AT (%):</span><span id="res-at"></span></div>
-            <div class="tax-row total"><span>Total Tax & Duties (BDT):</span><span id="res-total"></span></div>
-            <div class="tax-row total"><span>Total Payable (BDT):</span><span id="res-payable"></span></div>
+            <div class="hero-badges">
+                <span class="hbadge">🇧🇩 NBR FY 2025-26</span>
+                <span class="hbadge">📊 6-Layer Duty Breakdown</span>
+            </div>
         </div>
+    </section>
+
+    <div class="container">
+        <div class="split-grid">
+            <!-- Left Panel: Inputs & HS Dropdown -->
+            <div class="panel">
+                <div class="input-group">
+                    <label for="searchInput">1. Search Product Name, Keyword or 8-digit HS Code:</label>
+                    <input type="text" id="searchInput" placeholder="e.g., Smartphone, Laptop, Solar panel, or 85171300" list="hsSuggestions">
+                    <datalist id="hsSuggestions"></datalist>
+                    <label for="hsDropdown" style="margin-top:0.85rem;">Or Select Directly from All HS Codes (<span id="hsCountBadge">Loading...</span>):</label>
+                    <select id="hsDropdown" onchange="if(this.value) selectHS(this.value)">
+                        <option value="">-- Loading all HS Codes from tariff-db.csv --</option>
+                    </select>
+                </div>
+
+                <div class="quick-pills">
+                    <span class="pill-label">Popular Commodities:</span>
+                    <button type="button" class="pill" onclick="selectHS('85171300')">📱 Smartphones</button>
+                    <button type="button" class="pill" onclick="selectHS('84713000')">💻 Laptops</button>
+                    <button type="button" class="pill" onclick="selectHS('85414300')">☀️ Solar Panels</button>
+                    <button type="button" class="pill" onclick="selectHS('87038011')">⚡ EV Cars</button>
+                    <button type="button" class="pill" onclick="selectHS('52010000')">🧵 Raw Cotton</button>
+                    <button type="button" class="pill" onclick="selectHS('25231000')">🏗️ Cement Clinker</button>
+                    <button type="button" class="pill" onclick="selectHS('30049099')">💊 Medicines</button>
+                    <button type="button" class="pill" onclick="selectHS('85183000')">🎧 Earbuds</button>
+                </div>
+
+                <div class="input-group">
+                    <label for="assessableValue">2. Assessable Value (BDT):</label>
+                    <input type="number" id="assessableValue" placeholder="Enter value e.g. 100000" min="0" step="any" value="100000">
+                </div>
+                <button onclick="calculateTariff()" id="calcBtn">Calculate Total Tax &amp; Duties</button>
+
+                <details style="margin-top: 1.25rem;">
+                    <summary class="collapsible-header">Advanced: Load custom Google Sheets CSV URL</summary>
+                    <div class="input-group" style="margin-top: 0.75rem;">
+                        <label for="csvUrl">Enter Public CSV URL (Google Sheets):</label>
+                        <input type="url" id="csvUrl" placeholder="https://docs.google.com/spreadsheets/d/e/.../pub?output=csv">
+                        <button type="button" onclick="loadTariffData()" class="btn-sec" style="margin-top: 0.5rem;">Load Custom CSV Data</button>
+                        <div class="status" id="statusMsg"></div>
+                    </div>
+                </details>
+            </div>
+
+            <!-- Right Panel: Sticky Live Visual Result -->
+            <div class="panel sticky-panel">
+                <div class="result" id="resultBox">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.75rem;">
+                        <h2 style="font-size:1.1rem;color:#0f172a;">Live Tariff Breakdown</h2>
+                        <span id="res-tti-badge" style="font-size:0.75rem;font-weight:800;padding:0.25rem 0.65rem;border-radius:999px;background:#ecfdf5;color:#065f46;">TTI: —</span>
+                    </div>
+
+                    <div class="kpi-row">
+                        <div class="kpi-card highlight">
+                            <div class="kpi-label">Total Tax</div>
+                            <div class="kpi-val" id="kpi-total">—</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">Total Payable</div>
+                            <div class="kpi-val" id="kpi-payable">—</div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-label">HS Code</div>
+                            <div class="kpi-val" id="res-hscode">—</div>
+                        </div>
+                    </div>
+
+                    <div class="bar-chart" title="CD (Blue) | SD (Amber) | VAT (Emerald) | AIT/RD/AT (Slate)">
+                        <div id="bar-cd" class="bar-seg" style="width:0%;background:#2563eb;"></div>
+                        <div id="bar-sd" class="bar-seg" style="width:0%;background:#f59e0b;"></div>
+                        <div id="bar-vat" class="bar-seg" style="width:0%;background:#10b981;"></div>
+                        <div id="bar-other" class="bar-seg" style="width:0%;background:#64748b;"></div>
+                    </div>
+
+                    <div class="tax-row"><span>Description:</span><span id="res-desc" style="text-align:right;max-width:65%;font-weight:600;">Select an HS Code to calculate</span></div>
+                    <div class="tax-row"><span>CD (%):</span><span id="res-cd">—</span></div>
+                    <div class="tax-row"><span>SD:</span><span id="res-sd">—</span></div>
+                    <div class="tax-row"><span>VAT (%):</span><span id="res-vat">—</span></div>
+                    <div class="tax-row"><span>AIT (%):</span><span id="res-ait">—</span></div>
+                    <div class="tax-row"><span>RD (%):</span><span id="res-rd">—</span></div>
+                    <div class="tax-row"><span>AT (%):</span><span id="res-at">—</span></div>
+                    <div class="tax-row total"><span>Total Tax &amp; Duties (BDT):</span><span id="res-total">—</span></div>
+                    <div class="tax-row total"><span>Total Payable (BDT):</span><span id="res-payable">—</span></div>
+
+                    <div class="action-row">
+                        <button type="button" class="btn-sec" onclick="copyQuotation()">📋 Copy Summary</button>
+                        <button type="button" class="btn-sec" onclick="window.print()">🖨️ Print / PDF</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <div class="pro-card" id="proCard">
             <h2>TaxCalculator Pro — FY 2025-26 — ৳1,500 / FY</h2>
-            <p><strong>Pre-loaded official NBR tariff database</strong> — no CSV needed — plus bulk calculation, save/export history, HS comparison and FY updates &amp; alerts.</p>
+            <p><strong>Pre-loaded official NBR tariff database</strong> — plus bulk calculation, save/export history, HS comparison and FY updates &amp; alerts.</p>
             <ul>
-                <li>Official NBR tariff database, built in (Pro)</li>
-                <li>Bulk / multi-item calculation (Pro)</li>
-                <li>Save &amp; export history — PDF / Excel (Pro)</li>
-                <li>HS comparison (Pro)</li>
-                <li>FY updates &amp; alerts (Pro)</li>
+                <li>Official NBR tariff database, built in (Pro) &middot; Bulk / multi-item calculation &middot; PDF/Excel export</li>
             </ul>
             <a class="btn-link" href="pricing.html">See Pro pricing — ৳1,500 / FY</a>
-            <a class="btn-link secondary" href="javascript:void(0)" onclick="loadOfficialTariffDB()">Load official NBR tariff DB (Pro)</a>
-            <p class="pro-note" id="proStatus">The official tariff database file is provided with Pro. Clicking the button tries to load <code>tariff-db.csv</code> from this site.</p>
+            <a class="btn-link secondary" href="javascript:void(0)" onclick="loadOfficialTariffDB()">Reload official NBR tariff DB</a>
+            <p class="pro-note" id="proStatus">Loading <code>tariff-db.csv</code>...</p>
         </div>
 
-        <section style="margin-top:2rem;padding-top:1.25rem;border-top:1px solid var(--border-color);font-size:0.9rem;color:#475569;">
+        <section style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border-color);font-size:0.9rem;color:#475569;">
             <h2 style="font-size:1.1rem;color:var(--dark-navy);margin-bottom:0.5rem;">How Bangladesh Custom Duty &amp; Total Tax Incidence (TTI) Work</h2>
             <p style="margin-bottom:0.6rem;">Under the Bangladesh Customs Act and NBR Tariff Schedule (FY 2025-26), import duties cascade sequentially: <strong>Customs Duty (CD)</strong> and <strong>Regulatory Duty (RD)</strong> apply to Assessable Value, <strong>Supplementary Duty (SD)</strong> applies to <code>AV + CD + RD</code>, and <strong>15% VAT</strong> + <strong>Advance Tax (AT)</strong> apply on top of the SD-inclusive value, while <strong>5% AIT</strong> is assessed on AV and is adjustable in your Income Tax return.</p>
-            <p style="font-size:0.82rem;color:#64748b;margin-bottom:0.6rem;"><strong>Author &amp; Reviewer:</strong> TaxCalculator.BD Trade &amp; Tariff Research Team (Chattogram) &middot; <time datetime="2026-12-06">Updated: December 6, 2026</time></p>
-            <p style="font-size:0.82rem;"><a href="about/">About</a> &middot; <a href="contact/">Contact</a> &middot; <a href="privacy/">Privacy Policy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="guides/">Customs Guides</a></p>
+            <p style="font-size:0.82rem;color:#64748b;margin-bottom:0.6rem;"><strong>Author &amp; Reviewer:</strong> TaxCalculator.BD Trade &amp; Tariff Research Team (Chattogram) &middot; <time datetime="2026-12-09">Updated: December 9, 2026</time></p>
+            <p style="font-size:0.82rem;"><a href="about/">About</a> &middot; <a href="contact/">Contact</a> &middot; <a href="privacy/">Privacy Policy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="guides/">Customs Guides</a> &middot; <a href="vat-tds-suite/">VAT &amp; TDS Suite</a></p>
         </section>
     </div>
 
@@ -456,6 +366,10 @@
                 tariffData = parseCSV(csvText);
                 enableInputs();
                 proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length + ' entries.';
+                if (tariffData.length > 0 && typeof selectHS === 'function') {
+                    const defaultItem = tariffData.find(d => d.hs === '85171300') || tariffData[0];
+                    selectHS(defaultItem.hs);
+                }
             } catch (err) {
                 console.error(err);
                 proEl.textContent = 'Official tariff database is not available yet. Please use your own CSV above for now.';
@@ -627,6 +541,27 @@
             document.getElementById('res-total').textContent = `BDT ${totalTax.toFixed(2)}`;
             document.getElementById('res-payable').textContent = `BDT ${totalPayable.toFixed(2)}`;
 
+            const kpiTotal = document.getElementById('kpi-total');
+            if (kpiTotal) kpiTotal.textContent = `৳${Math.round(totalTax).toLocaleString('en-IN')}`;
+            const kpiPayable = document.getElementById('kpi-payable');
+            if (kpiPayable) kpiPayable.textContent = `৳${Math.round(totalPayable).toLocaleString('en-IN')}`;
+            const ttiBadge = document.getElementById('res-tti-badge');
+            if (ttiBadge && assessableValueNum > 0) {
+                ttiBadge.textContent = `TTI: ${(totalTax / assessableValueNum * 100).toFixed(1)}%`;
+            }
+
+            if (totalTax > 0) {
+                const otherTax = aitAmount + rdAmount + atAmount;
+                const barCd = document.getElementById('bar-cd');
+                const barSd = document.getElementById('bar-sd');
+                const barVat = document.getElementById('bar-vat');
+                const barOther = document.getElementById('bar-other');
+                if (barCd) barCd.style.width = `${(cdAmount / totalTax * 100).toFixed(1)}%`;
+                if (barSd) barSd.style.width = `${(sdAmount / totalTax * 100).toFixed(1)}%`;
+                if (barVat) barVat.style.width = `${(vatAmount / totalTax * 100).toFixed(1)}%`;
+                if (barOther) barOther.style.width = `${(otherTax / totalTax * 100).toFixed(1)}%`;
+            }
+
             resultBox.style.display = 'block';
 
             if (typeof window.gtag === 'function') {
@@ -636,6 +571,19 @@
                     assessable_value: assessableValueNum,
                     total_tax: parseFloat(totalTax.toFixed(2))
                 });
+            }
+        }
+
+        function copyQuotation() {
+            const hs = document.getElementById('res-hscode')?.textContent || '-';
+            const val = document.getElementById('assessableValue')?.value || '0';
+            const tax = document.getElementById('res-total')?.textContent || 'BDT 0';
+            const payable = document.getElementById('res-payable')?.textContent || 'BDT 0';
+            const text = `TaxCalculator.BD Duty Quotation\nHS Code: ${hs}\nAssessable Value: BDT ${val}\nTotal Tax & Duties: ${tax}\nTotal Landed Payable: ${payable}`;
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Quotation copied to clipboard!');
+                }).catch(() => {});
             }
         }
     </script>
