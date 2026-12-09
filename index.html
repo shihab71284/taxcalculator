@@ -340,6 +340,10 @@
             <label for="searchInput">Enter Product Name, Keyword or 8-digit HS Code:</label>
             <input type="text" id="searchInput" placeholder="e.g., Smartphone, Laptop, Solar panel, or 85171300" list="hsSuggestions">
             <datalist id="hsSuggestions"></datalist>
+            <label for="hsDropdown" style="margin-top:0.75rem;display:block;">Or Select Directly from All HS Codes (<span id="hsCountBadge">Loading...</span>):</label>
+            <select id="hsDropdown" style="width:100%;padding:0.75rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.95rem;background:#fff;margin-top:0.25rem;" onchange="if(this.value) selectHS(this.value)">
+                <option value="">-- Loading all HS Codes from tariff-db.csv --</option>
+            </select>
         </div>
 
         <div class="quick-pills">
@@ -505,17 +509,43 @@
             populateSuggestions();
         }
 
-        function populateSuggestions() {
+        function populateSuggestions(filterText = '') {
             const dl = document.getElementById('hsSuggestions');
-            if (!dl) return;
-            dl.innerHTML = '';
-            tariffData.forEach(item => {
-                const opt = document.createElement('option');
-                opt.value = item.hs;
-                opt.label = `${item.hs} - ${item.desc}`;
-                dl.appendChild(opt);
-            });
+            const dd = document.getElementById('hsDropdown');
+            const badge = document.getElementById('hsCountBadge');
+            const q = filterText.trim().toLowerCase();
+            const filteredItems = q
+                ? tariffData.filter(item => item.hs.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
+                : tariffData;
+
+            if (dl) {
+                dl.innerHTML = '';
+                tariffData.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.hs;
+                    opt.label = `${item.hs} - ${item.desc}`;
+                    dl.appendChild(opt);
+                });
+            }
+            if (dd) {
+                const prev = dd.value;
+                dd.innerHTML = `<option value="">-- Select from ${filteredItems.length} HS Codes --</option>`;
+                filteredItems.forEach(item => {
+                    const opt = document.createElement('option');
+                    opt.value = item.hs;
+                    opt.textContent = `${item.hs} — ${item.desc} (CD: ${item.cd}%, VAT: ${item.vat}%)`;
+                    dd.appendChild(opt);
+                });
+                if (prev) dd.value = prev;
+            }
+            if (badge) {
+                badge.textContent = `${tariffData.length} HS Codes`;
+            }
         }
+
+        searchInput.addEventListener('input', (e) => {
+            populateSuggestions(e.target.value);
+        });
 
         function selectHS(code) {
             document.getElementById('searchInput').value = code;
