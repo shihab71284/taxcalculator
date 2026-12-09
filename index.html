@@ -361,12 +361,23 @@
             const proEl = document.getElementById('proStatus');
             try {
                 proEl.textContent = 'Loading official NBR tariff database...';
-                const response = await fetch('tariff-db.csv');
-                if (!response.ok) throw new Error("Official tariff database (tariff-db.csv) is not available on this site yet.");
-                const csvText = await response.text();
-                tariffData = parseCSV(csvText);
+                let loaded = null;
+                try {
+                    const jsonRes = await fetch('tariff-db.json');
+                    if (jsonRes.ok) {
+                        const arr = await jsonRes.json();
+                        if (Array.isArray(arr) && arr.length > 0) loaded = arr;
+                    }
+                } catch (_) {}
+                if (!loaded) {
+                    const response = await fetch('tariff-db.csv');
+                    if (!response.ok) throw new Error("Official tariff database is not available on this site yet.");
+                    const csvText = await response.text();
+                    loaded = parseCSV(csvText);
+                }
+                tariffData = loaded;
                 enableInputs();
-                proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length + ' entries.';
+                proEl.textContent = 'Official NBR tariff database (FY 2025-26) loaded: ' + tariffData.length.toLocaleString() + ' HS codes.';
                 if (tariffData.length > 0 && typeof selectHS === 'function') {
                     const defaultItem = tariffData.find(d => d.hs === '85171300') || tariffData[0];
                     selectHS(defaultItem.hs);
@@ -424,18 +435,34 @@
             populateSuggestions();
         }
 
+        function filterTariffItems(filterText = '', limit = 25) {
+            const q = filterText.trim().toLowerCase();
+            if (!q) return { items: tariffData.slice(0, limit), total: tariffData.length };
+            const qDigits = q.replace(/[\s.]/g, '');
+            const prefixMatches = [];
+            const otherMatches = [];
+            for (let i = 0; i < tariffData.length; i++) {
+                const item = tariffData[i];
+                const hsLower = item.hs.toLowerCase();
+                if (qDigits && (hsLower.startsWith(qDigits) || hsLower.replace(/^0+/, '').startsWith(qDigits))) {
+                    prefixMatches.push(item);
+                } else if (hsLower.includes(qDigits || q) || item.desc.toLowerCase().includes(q)) {
+                    otherMatches.push(item);
+                }
+            }
+            const combined = prefixMatches.concat(otherMatches);
+            return { items: combined.slice(0, limit), total: combined.length };
+        }
+
         function populateSuggestions(filterText = '') {
             const dl = document.getElementById('hsSuggestions');
             const dd = document.getElementById('hsDropdown');
             const badge = document.getElementById('hsCountBadge');
-            const q = filterText.trim().toLowerCase();
-            const filteredItems = q
-                ? tariffData.filter(item => item.hs.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q))
-                : tariffData;
+            const { items: topItems, total } = filterTariffItems(filterText, 25);
 
             if (dl) {
                 dl.innerHTML = '';
-                tariffData.forEach(item => {
+                topItems.forEach(item => {
                     const opt = document.createElement('option');
                     opt.value = item.hs;
                     opt.label = `${item.hs} - ${item.desc}`;
@@ -444,22 +471,44 @@
             }
             if (dd) {
                 const prev = dd.value;
-                dd.innerHTML = `<option value="">-- Select from ${filteredItems.length} HS Codes --</option>`;
-                filteredItems.forEach(item => {
+                dd.innerHTML = `<option value="">-- Select from ${total.toLocaleString()} matches (showing ${topItems.length}) --</option>`;
+                topItems.forEach(item => {
                     const opt = document.createElement('option');
                     opt.value = item.hs;
-                    opt.textContent = `${item.hs} — ${item.desc} (CD: ${item.cd}%, VAT: ${item.vat}%)`;
+                    const cdTag = item.cd > 100 ? `CD: ৳${item.cd}` : `CD: ${item.cd}%`;
+                    const vatTag = item.vat > 100 ? `VAT: ৳${item.vat}` : `VAT: ${item.vat}%`;
+                    opt.textContent = `${item.hs} — ${item.desc.slice(0, 70)} (${cdTag}, ${vatTag})`;
                     dd.appendChild(opt);
                 });
-                if (prev) dd.value = prev;
+                if (prev && topItems.some(i => i.hs === prev)) dd.value = prev;
             }
             if (badge) {
-                badge.textContent = `${tariffData.length} HS Codes`;
+                badge.textContent = `${tariffData.length.toLocaleString()} HS Codes`;
             }
         }
 
+        let _hsSearchTimer = null;
         searchInput.addEventListener('input', (e) => {
-            populateSuggestions(e.target.value);
+            const val = e.target.value;
+            clearTimeout(_hsSearchTimer);
+            _hsSearchTimer = setTimeout(() => {
+                populateSuggestions(val);
+                const clean = val.trim().replace(/[\s.]/g, '');
+                if (/^\d{7,8}$/.test(clean)) {
+                    const padded = clean.padStart(8, '0');
+                    if (tariffData.some(d => d.hs === padded || d.hs === clean)) {
+                        calculateTariff();
+                    }
+                }
+            }, 120);
+        });
+
+        searchInput.addEventListener('change', () => {
+            if (searchInput.value.trim()) calculateTariff();
+        });
+
+        assessableValue.addEventListener('input', () => {
+            if (searchInput.value.trim() && tariffData.length > 0) calculateTariff();
         });
 
         function selectHS(code) {
@@ -492,10 +541,11 @@
             }
 
             let item = null;
-            const cleanInput = input.replace(/\s/g, '');
+            const cleanInput = input.replace(/[\s.]/g, '');
 
             if (/^\d+$/.test(cleanInput)) {
-                item = tariffData.find(d => d.hs.replace(/\s/g, '') === cleanInput);
+                const padded = cleanInput.padStart(8, '0');
+                item = tariffData.find(d => d.hs.replace(/\s/g, '') === padded || d.hs.replace(/\s/g, '') === cleanInput);
             }
 
             if (!item) {
@@ -520,25 +570,25 @@
             const rdRate = item.rd || 0;
             const atRate = item.at || 0;
 
-            const cdAmount = (cdRate / 100) * assessableValueNum;
-            const sdAmount = (sdVal > 100) ? sdVal : (sdVal / 100) * assessableValueNum;
-            const customsValue = assessableValueNum + cdAmount + sdAmount;
-            const vatAmount = (vatRate / 100) * customsValue;
-            const aitAmount = (aitRate / 100) * customsValue;
-            const rdAmount = (rdRate / 100) * customsValue;
-            const atAmount = (atRate / 100) * customsValue;
+            const cdAmount = (cdRate > 100) ? cdRate : (cdRate / 100) * assessableValueNum;
+            const rdAmount = (rdRate > 100) ? rdRate : (rdRate / 100) * assessableValueNum;
+            const sdAmount = (sdVal > 500) ? sdVal : (sdVal / 100) * (assessableValueNum + cdAmount + rdAmount);
+            const customsValue = assessableValueNum + cdAmount + rdAmount + sdAmount;
+            const vatAmount = (vatRate > 100) ? vatRate : (vatRate / 100) * customsValue;
+            const aitAmount = (aitRate > 100) ? aitRate : (aitRate / 100) * assessableValueNum;
+            const atAmount = (atRate > 100) ? atRate : (atRate / 100) * customsValue;
 
             const totalTax = cdAmount + sdAmount + vatAmount + aitAmount + rdAmount + atAmount;
             const totalPayable = assessableValueNum + totalTax;
 
             document.getElementById('res-hscode').textContent = item.hs;
             document.getElementById('res-desc').textContent = item.desc;
-            document.getElementById('res-cd').textContent = `${cdRate}% → BDT ${cdAmount.toFixed(2)}`;
-            document.getElementById('res-sd').textContent = (sdVal > 100 ? `Fixed BDT ${sdVal}` : `${sdVal}%`) + ` → BDT ${sdAmount.toFixed(2)}`;
-            document.getElementById('res-vat').textContent = `${vatRate}% → BDT ${vatAmount.toFixed(2)}`;
-            document.getElementById('res-ait').textContent = `${aitRate}% → BDT ${aitAmount.toFixed(2)}`;
-            document.getElementById('res-rd').textContent = `${rdRate}% → BDT ${rdAmount.toFixed(2)}`;
-            document.getElementById('res-at').textContent = `${atRate}% → BDT ${atAmount.toFixed(2)}`;
+            document.getElementById('res-cd').textContent = (cdRate > 100 ? `Fixed BDT ${cdRate}` : `${cdRate}%`) + ` → BDT ${cdAmount.toFixed(2)}`;
+            document.getElementById('res-sd').textContent = (sdVal > 500 ? `Fixed BDT ${sdVal}` : `${sdVal}%`) + ` → BDT ${sdAmount.toFixed(2)}`;
+            document.getElementById('res-vat').textContent = (vatRate > 100 ? `Fixed BDT ${vatRate}` : `${vatRate}%`) + ` → BDT ${vatAmount.toFixed(2)}`;
+            document.getElementById('res-ait').textContent = (aitRate > 100 ? `Fixed BDT ${aitRate}` : `${aitRate}%`) + ` → BDT ${aitAmount.toFixed(2)}`;
+            document.getElementById('res-rd').textContent = (rdRate > 100 ? `Fixed BDT ${rdRate}` : `${rdRate}%`) + ` → BDT ${rdAmount.toFixed(2)}`;
+            document.getElementById('res-at').textContent = (atRate > 100 ? `Fixed BDT ${atRate}` : `${atRate}%`) + ` → BDT ${atAmount.toFixed(2)}`;
             document.getElementById('res-total').textContent = `BDT ${totalTax.toFixed(2)}`;
             document.getElementById('res-payable').textContent = `BDT ${totalPayable.toFixed(2)}`;
 
