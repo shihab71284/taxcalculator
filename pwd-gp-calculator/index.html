@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-9Y1KYNRC3R"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag("js", new Date());
+    gtag("config", "G-9Y1KYNRC3R");
+  </script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Year-Wise PWD Rate &amp; GP Rate Calculator Bangladesh (2014–2026) | TaxCalculator.BD</title>
+  <meta name="description" content="Calculate year-wise Bangladesh PWD Schedule of Rates (2014, 2018, 2022, 2025-26), 10% Profit, 3.5% Overhead, VAT Adjustment Factor, PLAR 22.703%, VDS/AIT, and NBR GP Rate Tax Assessment." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://taxcalculator.bd/pwd-gp-calculator/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Year-Wise PWD Rate &amp; GP Rate Calculator (2014–2026) | TaxCalculator.BD" />
+  <meta property="og:description" content="Complete PWD Rate Analysis (2014–2026), PLAR Composite Markup, Contractor Bill VDS/AIT &amp; NBR Gross Profit (GP) Rate Tax Calculator." />
+  <meta property="og:url" content="https://taxcalculator.bd/pwd-gp-calculator/" />
+  <meta property="og:image" content="https://taxcalculator.bd/og-image.svg" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "TaxCalculator.BD", "item": "https://taxcalculator.bd/" },
+          { "@type": "ListItem", "position": 2, "name": "PWD Rate & GP Rate Calculator", "item": "https://taxcalculator.bd/pwd-gp-calculator/" }
+        ]
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "Bangladesh Year-Wise PWD Rate & GP Rate Calculator",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "url": "https://taxcalculator.bd/pwd-gp-calculator/",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BDT" }
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --ink: #0f172a; --muted: #64748b;
+      --accent: #059669; --accent-dark: #047857; --accent-soft: #ecfdf5;
+      --navy: #0f172a; --border: #e2e8f0; --warn: #b45309; --warn-bg: #fffbeb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+    .topbar { background: var(--navy); color: #f8fafc; border-bottom: 1px solid #1e293b; }
+    .topbar-in { max-width: 1220px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 1.08rem; color: #ffffff; text-decoration: none; }
+    .topnav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .topnav a { color: #cbd5e1; text-decoration: none; font-size: 0.85rem; font-weight: 600; padding: 6px 11px; border-radius: 8px; transition: all 0.15s; }
+    .topnav a:hover { color: #ffffff; background: rgba(255,255,255,0.08); }
+    .topnav a.active-tab { background: var(--accent); color: #ffffff; }
+    .hero-band { background: linear-gradient(135deg, #0f172a 0%, #064e3b 100%); color: #ffffff; padding: 26px 20px 30px; }
+    .hero-in { max-width: 1220px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+    .hero-in h1 { margin: 0 0 6px; font-size: clamp(1.35rem, 2.5vw, 1.9rem); font-weight: 800; }
+    .hero-sub { margin: 0; color: #cbd5e1; font-size: 0.92rem; max-width: 720px; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hbadge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2); padding: 5px 11px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+    .container { max-width: 1220px; margin: -16px auto 50px; padding: 0 20px; }
+    .mode-switch { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+    .mode-btn { border: 1px solid var(--border); background: var(--surface); color: var(--ink); padding: 11px 18px; border-radius: 12px; font-weight: 700; font-size: 0.92rem; cursor: pointer; box-shadow: 0 2px 6px rgba(15,23,42,0.04); transition: all 0.15s; }
+    .mode-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .split-grid { display: grid; grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 0.95fr); gap: 22px; align-items: start; }
+    @media (max-width: 900px) { .split-grid { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 16px rgba(15,23,42,0.04); }
+    .card-title { margin: 0 0 14px; font-size: 1.06rem; font-weight: 800; color: var(--ink); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    @media (max-width: 560px) { .grid-2 { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.8rem; font-weight: 700; color: #334155; margin: 10px 0 4px; }
+    input, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 0.92rem; background: #f8fafc; color: var(--ink); }
+    input:focus, select:focus { outline: none; border-color: var(--accent); background: #ffffff; box-shadow: 0 0 0 3px rgba(5,150,105,0.12); }
+    .sticky-panel { position: sticky; top: 18px; }
+    .kpi-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    .kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 13px; }
+    .kpi.primary { background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%); border-color: #a7f3d0; }
+    .kpi-lbl { font-size: 0.74rem; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 1.32rem; font-weight: 800; color: var(--ink); margin-top: 3px; }
+    .kpi.primary .kpi-val { color: #065f46; }
+    .pill { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #ecfdf5; color: #047857; border: 1px solid #a7f3d0; }
+    .pill.warn { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+    .bar-wrap { height: 12px; border-radius: 999px; background: #e2e8f0; overflow: hidden; display: flex; margin: 10px 0 6px; }
+    .bar-seg { height: 100%; transition: width 0.25s ease; }
+    .legend { display: flex; flex-wrap: wrap; gap: 12px; font-size: 0.76rem; color: var(--muted); margin-bottom: 14px; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 4px; }
+    .ledger-row { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.89rem; }
+    .ledger-row:last-child { border-bottom: none; }
+    .ledger-row.total { border-top: 2px solid var(--border); border-bottom: none; padding-top: 10px; margin-top: 4px; font-weight: 800; font-size: 0.98rem; color: #065f46; }
+    .btn-row { display: flex; gap: 10px; margin-top: 14px; }
+    .btn { flex: 1; padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 0.86rem; cursor: pointer; border: 1px solid var(--border); background: #ffffff; color: var(--ink); }
+    .btn.primary { background: var(--navy); color: #ffffff; border-color: var(--navy); }
+    .alert-box { margin-top: 12px; padding: 11px 13px; border-radius: 10px; font-size: 0.84rem; border: 1px solid #fde68a; background: var(--warn-bg); color: #92400e; }
+    .alert-box.ok { border-color: #a7f3d0; background: #ecfdf5; color: #065f46; }
+    .table-card { margin-top: 22px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { background: #f8fafc; font-weight: 700; color: #334155; }
+    .hidden { display: none !important; }
+    @media print { .topbar, .mode-switch, .btn-row { display: none !important; } body { background: #ffffff; } .split-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="../index.html">⚖️ TaxCalculator.BD</a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="../index.html">Customs Tariff</a>
+        <a href="../vat-tds-suite/">VAT &amp; TDS Suite</a>
+        <a href="./" class="active-tab">PWD &amp; GP Rate</a>
+        <a href="../guides/">Guides</a>
+        <a href="../pricing.html">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero-band">
+    <div class="hero-in">
+      <div>
+        <h1>Year-Wise PWD Rate &amp; GP Rate Calculator (2014–2026)</h1>
+        <p class="hero-sub">গণপূর্ত অধিদপ্তর (PWD SoR 2014, 2018, 2022, 2025-26) অনুযায়ী বছরভিত্তিক ঠিকাদার বিল, VAT অ্যাডজাস্টমেন্ট ফ্যাক্টর, PLAR, VDS/AIT কর্তন এবং NBR-এর Gross Profit (GP) Rate অনুযায়ী আয়কর অ্যাসেসমেন্ট হিসাব করুন।</p>
+      </div>
+      <div class="hero-badges">
+        <span class="hbadge">🏗️ PWD SoR 2014–2026</span>
+        <span class="hbadge">📊 NBR GP Rate Assessment</span>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="mode-switch">
+      <button type="button" class="mode-btn active" id="tabPwdBtn" onclick="switchMode('pwd')">🏗️ ১. বছরভিত্তিক PWD Rate ও ঠিকাদার বিল</button>
+      <button type="button" class="mode-btn" id="tabGpBtn" onclick="switchMode('gp')">📈 ২. বছরভিত্তিক GP Rate ও NBR কর অ্যাসেসমেন্ট</button>
+    </div>
+
+    <!-- SECTION 1: PWD RATE CALCULATOR -->
+    <section id="pwdSection" class="split-grid">
+      <div class="card">
+        <div class="card-title">
+          <span>PWD Rate Analysis ও বিল ইনপুট</span>
+          <span class="pill" id="pwdEditionPill">SoR 2022 (2nd Rev / 2025-26)</span>
+        </div>
+
+        <label for="pwdYear">PWD Schedule of Rates সংস্করণ (বছর অনুযায়ী)</label>
+        <select id="pwdYear" onchange="calcPWD()">
+          <option value="2025_rev2">PWD SoR 2022 (2nd Rev / FY 2025-26 &amp; 2026-27 · SRO 182 VAT 10%)</option>
+          <option value="2023_rev1">PWD SoR 2022 (1st Rev / FY 2023-24 &amp; 2024-25 · VAT 7.5%)</option>
+          <option value="2022_init">PWD SoR 2022 (Initial / FY 2022-23 · VAT 7.5%)</option>
+          <option value="2018">PWD SoR 2018 (FY 2018-19 to 2021-22 · VAT 6% / PLAR 22.703%)</option>
+          <option value="2014">PWD SoR 2014 (FY 2014-15 to 2017-18 · VAT 5.5%)</option>
+        </select>
+
+        <div class="grid-2">
+          <div>
+            <label for="pwdCalcType">হিসাবের ধরন (Calculation Mode)</label>
+            <select id="pwdCalcType" onchange="togglePwdInputs(); calcPWD();">
+              <option value="item">Item-Rate Analysis (Material+Labor+Equip)</option>
+              <option value="plar">Plinth Area Rate (PLAR Composite Factor)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pwdWorkType">কাজের ধরন (AIT/TDS নির্ধারণ)</label>
+            <select id="pwdWorkType" onchange="calcPWD()">
+              <option value="civil">Civil Construction Contract (Standard Sec 89)</option>
+              <option value="mega">Large Contract (&gt;5 Crore / Sec 89)</option>
+              <option value="supply">Goods / Material Supply</option>
+              <option value="consult">Engineering / Consultancy (Sec 90)</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="itemInputs">
+          <div class="grid-2">
+            <div>
+              <label for="pwdMaterial">মালামাল খরচ / Material Cost (৳)</label>
+              <input type="number" id="pwdMaterial" value="650000" oninput="calcPWD()" />
+            </div>
+            <div>
+              <label for="pwdLabor">শ্রমিক মজুরি / Labor Cost (৳)</label>
+              <input type="number" id="pwdLabor" value="250000" oninput="calcPWD()" />
+            </div>
+          </div>
+          <label for="pwdEquip">যন্ত্রপাতি ও পরিবহন / Equipment &amp; Carriage (৳)</label>
+          <input type="number" id="pwdEquip" value="100000" oninput="calcPWD()" />
+        </div>
+
+        <div id="plarInputs" class="hidden">
+          <div class="grid-2">
+            <div>
+              <label for="plarArea">প্লিন্থ এরিয়া / Plinth Area (Sq.ft)</label>
+              <input type="number" id="plarArea" value="2000" oninput="calcPWD()" />
+            </div>
+            <div>
+              <label for="plarBaseRate">বেস PLAR রেট (৳ / Sq.ft)</label>
+              <input type="number" id="plarBaseRate" value="2400" oninput="calcPWD()" />
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pwdTenderPct">টেন্ডার Above (+) / Less (-) %</label>
+            <input type="number" id="pwdTenderPct" value="-5" step="0.5" oninput="calcPWD()" />
+          </div>
+          <div>
+            <label for="pwdRetentionPct">সিকিউরিটি / রিটেনশন মানি (%)</label>
+            <input type="number" id="pwdRetentionPct" value="10" step="0.5" oninput="calcPWD()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="pwdPsr">ঠিকাদারের PSR (আয়কর রিটার্ন) আছে?</label>
+            <select id="pwdPsr" onchange="calcPWD()">
+              <option value="yes">হ্যাঁ — PSR জমা আছে (স্বাভাবিক AIT)</option>
+              <option value="no">না — PSR নেই (১.৫ গুণ পেনাল্টি AIT)</option>
+            </select>
+          </div>
+          <div>
+            <label for="pwdVatMethod">VAT ক্যালকুলেশন পদ্ধতি</label>
+            <select id="pwdVatMethod" onchange="calcPWD()">
+              <option value="factor">PWD Adjustment Factor (Gross-Up)</option>
+              <option value="direct">Direct % on Base+OH+Profit</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>PWD Rate ও Net Cheque Breakdown</span>
+          <span class="pill" id="pwdVatBadge">VAT: 10.0%</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi primary">
+            <div class="kpi-lbl">চূড়ান্ত টেন্ডার বিল (Gross Bill)</div>
+            <div class="kpi-val" id="pwdKpiGross">৳0</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">ঠিকাদার নিট পাবেন (Net Cheque)</div>
+            <div class="kpi-val" id="pwdKpiNet">৳0</div>
+          </div>
+        </div>
+
+        <div class="bar-wrap">
+          <div class="bar-seg" id="pBarNet" style="background:#059669;width:70%"></div>
+          <div class="bar-seg" id="pBarVat" style="background:#f59e0b;width:12%"></div>
+          <div class="bar-seg" id="pBarAit" style="background:#ef4444;width:8%"></div>
+          <div class="bar-seg" id="pBarRet" style="background:#64748b;width:10%"></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background:#059669"></i>Net Payable</span>
+          <span><i class="dot" style="background:#f59e0b"></i>VDS (VAT)</span>
+          <span><i class="dot" style="background:#ef4444"></i>AIT (TDS)</span>
+          <span><i class="dot" style="background:#64748b"></i>Retention</span>
+        </div>
+
+        <div id="pwdLedger">
+          <div class="ledger-row"><span>১. মূল বেস খরচ (Base Cost)</span><strong id="pBase">৳0</strong></div>
+          <div class="ledger-row"><span>২. ঠিকাদারের ওভারহেড (3.50%)</span><strong id="pOh">৳0</strong></div>
+          <div class="ledger-row"><span>৩. ঠিকাদারের মুনাফা (10.00%)</span><strong id="pProfit">৳0</strong></div>
+          <div class="ledger-row"><span>৪. ভ্যাট পূর্ববর্তী উপ-মোট (Excl. VAT)</span><strong id="pSub">৳0</strong></div>
+          <div class="ledger-row"><span>৫. PWD VAT সংযোজন (<span id="pVatMeta">10%</span>)</span><strong id="pVatAdd">৳0</strong></div>
+          <div class="ledger-row"><span>৬. সরকারি PWD Schedule দর (100%)</span><strong id="pSor">৳0</strong></div>
+          <div class="ledger-row"><span>৭. টেন্ডার সমন্বয় (<span id="pTenderLbl">-5%</span>)</span><strong id="pTenderAmt">৳0</strong></div>
+          <div class="ledger-row"><span>৮. বিল থেকে VDS কর্তন</span><strong id="pVdsDed" style="color:#b45309">-৳0</strong></div>
+          <div class="ledger-row"><span>৯. বিল থেকে AIT / TDS কর্তন</span><strong id="pAitDed" style="color:#b91c1c">-৳0</strong></div>
+          <div class="ledger-row"><span>১০. সিকিউরিটি / রিটেনশন কর্তন</span><strong id="pRetDed" style="color:#475569">-৳0</strong></div>
+          <div class="ledger-row total"><span>নিট প্রদেয় চেক (Net Payable)</span><span id="pNet">৳0</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" onclick="copyReport('pwd')">📋 Copy PWD Summary</button>
+          <button type="button" class="btn" onclick="window.print()">🖨️ Print Bill</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GP RATE CALCULATOR -->
+    <section id="gpSection" class="split-grid hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>বছরভিত্তিক GP Rate ও NBR কর তথ্য</span>
+          <span class="pill" id="gpAyPill">AY 2026-27</span>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="gpYear">করবর্ষ (Assessment Year)</label>
+            <select id="gpYear" onchange="calcGP()">
+              <option value="2026-27">AY 2026-27 (আয়বর্ষ ২০২৫-২৬ · ৪ লাখ সীমা)</option>
+              <option value="2025-26">AY 2025-26 (আয়বর্ষ ২০২৪-২৫ · ৩.৫ লাখ সীমা)</option>
+              <option value="2024-25">AY 2024-25 (আয়বর্ষ ২০২৩-২৪ · ITA 2023)</option>
+              <option value="2023-24">AY 2023-24 (আয়বর্ষ ২০২২-২৩ · ITO 1984)</option>
+              <option value="2022-23">AY 2022-23 (আয়বর্ষ ২০২১-২২ · ITO 1984)</option>
+            </select>
+          </div>
+          <div>
+            <label for="gpSector">ব্যবসার খাত (NBR GP Benchmark)</label>
+            <select id="gpSector" onchange="calcGP()">
+              <option value="construction">Civil Construction Contract (NBR GP: 15%)</option>
+              <option value="earthwork">Earthwork &amp; Labor Contract (NBR GP: 12%)</option>
+              <option value="supply">Govt. / General Supply (NBR GP: 10%)</option>
+              <option value="wholesale">Wholesale / Hardware / Rod-Cement (NBR GP: 8%)</option>
+              <option value="retail">Retail / Pharmacy / Consumer (NBR GP: 15%)</option>
+              <option value="mfg">Manufacturing &amp; Industrial (NBR GP: 20%)</option>
+              <option value="it">IT / Software / Consultancy (NBR GP: 30%)</option>
+              <option value="restaurant">Restaurant / Catering (NBR GP: 28%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="gpTurnover">মোট টার্নওভার / গ্রস বিল প্রাপ্তি (৳)</label>
+            <input type="number" id="gpTurnover" value="25000000" oninput="calcGP()" />
+          </div>
+          <div>
+            <label for="gpCogs">ঘোষিত প্রত্যক্ষ খরচ / COGS (৳)</label>
+            <input type="number" id="gpCogs" value="22250000" oninput="calcGP()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="gpOpex">পরিচালন ও অফিস খরচ (Allowable OpEx) (৳)</label>
+            <input type="number" id="gpOpex" value="1200000" oninput="calcGP()" />
+          </div>
+          <div>
+            <label for="gpTdsPaid">উৎসে কর কর্তিত / AIT জমা (৳)</label>
+            <input type="number" id="gpTdsPaid" value="500000" oninput="calcGP()" />
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="gpEntity">করদাতার ধরন (Entity Type)</label>
+            <select id="gpEntity" onchange="calcGP()">
+              <option value="individual">ব্যক্তি / ঠিকাদারি ফার্ম (Progressive Slab)</option>
+              <option value="company_cashless">প্রাইভেট লিমিটেড কোম্পানি (ব্যাংক কমপ্লায়েন্ট)</option>
+              <option value="company_noncash">প্রাইভেট লিমিটেড কোম্পানি (নন-কমপ্লায়েন্ট +2.5%)</option>
+            </select>
+          </div>
+          <div>
+            <label for="gpCustomBenchmark">কাস্টম NBR GP রেট (%) — ঐচ্ছিক</label>
+            <input type="number" id="gpCustomBenchmark" placeholder="অটো খাত অনুযায়ী" step="0.5" oninput="calcGP()" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card sticky-panel">
+        <div class="card-title">
+          <span>GP Rate তুলনা ও NBR Assessment বিশ্লেষণ</span>
+          <span class="pill" id="gpRiskBadge">Audit Check</span>
+        </div>
+
+        <div class="kpi-row">
+          <div class="kpi primary">
+            <div class="kpi-lbl">ঘোষিত GP Rate vs NBR</div>
+            <div class="kpi-val" id="gpKpiRate">0% vs 15%</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-lbl">NBR বেঞ্চমার্ক অনুযায়ী নিট কর</div>
+            <div class="kpi-val" id="gpKpiTax">৳0</div>
+          </div>
+        </div>
+
+        <div id="gpAlertBox" class="alert-box">হিসাব লোড হচ্ছে...</div>
+
+        <div style="margin-top:12px;">
+          <div class="ledger-row"><span>১. ঘোষিত মোট মুনাফা (Declared GP)</span><strong id="gDeclGp">৳0</strong></div>
+          <div class="ledger-row"><span>২. NBR বেঞ্চমার্ক GP (<span id="gBenchPct">15%</span>)</span><strong id="gBenchGp">৳0</strong></div>
+          <div class="ledger-row"><span>৩. ঘোষিত নিট মুনাফা (Declared Net Profit)</span><strong id="gDeclNp">৳0</strong></div>
+          <div class="ledger-row"><span>৪. NBR অ্যাসেসড নিট আয় (Assessed Income)</span><strong id="gBenchNp">৳0</strong></div>
+          <div class="ledger-row"><span>৫. ঘোষিত আয়ে প্রদেয় কর (Declared Tax)</span><strong id="gDeclTax">৳0</strong></div>
+          <div class="ledger-row"><span>৬. NBR GP বেঞ্চমার্ক কর (Assessed Tax)</span><strong id="gBenchTax">৳0</strong></div>
+          <div class="ledger-row"><span>৭. ন্যূনতম কর যাচাই (Sec 163 Gross Receipt)</span><strong id="gMinTax">৳0</strong></div>
+          <div class="ledger-row"><span>৮. সমন্বয়কৃত AIT / TDS ক্রেডিট</span><strong id="gAitCredit">-৳0</strong></div>
+          <div class="ledger-row total"><span>চূড়ান্ত নিট প্রদেয় / (রিফান্ড)</span><span id="gFinalPayable">৳0</span></div>
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn primary" onclick="copyReport('gp')">📋 Copy GP Assessment</button>
+          <button type="button" class="btn" onclick="window.print()">🖨️ Print Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- MULTI-YEAR COMPARISON REFERENCE TABLE -->
+    <section class="card table-card">
+      <div class="card-title">
+        <span>বিভিন্ন বছরের PWD Schedule of Rates ও VAT/AIT পরিবর্তনের তুলনামূলক চার্ট (২০১৪–২০২৬)</span>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>PWD SoR সংস্করণ</th>
+            <th>কার্যকর অর্থবছর</th>
+            <th>Overhead + Profit</th>
+            <th>নির্মাণ ভ্যাট (VAT/VDS)</th>
+            <th>VAT Gross-Up ফ্যাক্টর</th>
+            <th>PLAR Composite Factor</th>
+            <th>AIT/TDS (Sec 52 / 89)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>PWD SoR 2014</td><td>FY 2014-15 – 2017-18</td><td>3.5% + 10%</td><td>5.50%</td><td>1.05820</td><td>20.310%</td><td>3.0% – 5.0%</td></tr>
+          <tr><td>PWD SoR 2018</td><td>FY 2018-19 – 2021-22</td><td>3.5% + 10%</td><td>6.00%</td><td>1.06383</td><td>22.703%</td><td>5.0% – 7.0%</td></tr>
+          <tr><td>PWD SoR 2022 (Initial)</td><td>FY 2022-23</td><td>3.5% + 10%</td><td>7.50%</td><td>1.08108</td><td>22.703%</td><td>5.0% – 7.0%</td></tr>
+          <tr><td>PWD SoR 2022 (1st Rev)</td><td>FY 2023-24 – 2024-25</td><td>3.5% + 10%</td><td>7.50%</td><td>1.08108</td><td>22.703%</td><td>5.0% (Sec 89 ITA 2023)</td></tr>
+          <tr><td><strong>PWD SoR 2022 (2nd Rev / 2026)</strong></td><td><strong>FY 2025-26 – 2026-27</strong></td><td><strong>3.5% + 10%</strong></td><td><strong>10.00% (SRO 182)</strong></td><td><strong>1.11111</strong></td><td><strong>24.850%</strong></td><td><strong>5.0% – 7.0% (No PSR: 1.5x)</strong></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const PWD_EDITIONS = {
+      '2025_rev2': { label: 'SoR 2022 (2nd Rev / 2025-26)', vatRate: 10.0, factor: 1.11111, plarExtra: 24.850, oh: 3.5, profit: 10.0, ait: { civil: 5.0, mega: 7.0, supply: 5.0, consult: 10.0 } },
+      '2023_rev1': { label: 'SoR 2022 (1st Rev / 2023-25)', vatRate: 7.5,  factor: 1.08108, plarExtra: 22.703, oh: 3.5, profit: 10.0, ait: { civil: 5.0, mega: 7.0, supply: 5.0, consult: 10.0 } },
+      '2022_init': { label: 'SoR 2022 (Initial / 2022-23)', vatRate: 7.5,  factor: 1.08108, plarExtra: 22.703, oh: 3.5, profit: 10.0, ait: { civil: 5.0, mega: 7.0, supply: 5.0, consult: 10.0 } },
+      '2018':      { label: 'SoR 2018 (FY 2018-22)',         vatRate: 6.0,  factor: 1.06383, plarExtra: 22.703, oh: 3.5, profit: 10.0, ait: { civil: 5.0, mega: 6.0, supply: 4.0, consult: 10.0 } },
+      '2014':      { label: 'SoR 2014 (FY 2014-18)',         vatRate: 5.5,  factor: 1.05820, plarExtra: 20.310, oh: 3.5, profit: 10.0, ait: { civil: 4.0, mega: 5.0, supply: 3.0, consult: 7.5 } }
+    };
+
+    const GP_SECTORS = {
+      construction: { gp: 15.0, minTaxRate: 0.006, label: 'Civil Construction' },
+      earthwork:    { gp: 12.0, minTaxRate: 0.006, label: 'Earthwork & Labor' },
+      supply:       { gp: 10.0, minTaxRate: 0.006, label: 'General Supply' },
+      wholesale:    { gp: 8.0,  minTaxRate: 0.006, label: 'Wholesale / Trading' },
+      retail:       { gp: 15.0, minTaxRate: 0.006, label: 'Retail / Pharmacy' },
+      mfg:          { gp: 20.0, minTaxRate: 0.006, label: 'Manufacturing' },
+      it:           { gp: 30.0, minTaxRate: 0.006, label: 'IT / Consultancy' },
+      restaurant:   { gp: 28.0, minTaxRate: 0.006, label: 'Restaurant / Catering' }
+    };
+
+    const GP_YEAR_TAX = {
+      '2026-27': { threshold: 400000, corpCashless: 0.25, corpNonCash: 0.275, slabs: [[300000,0.10],[400000,0.15],[500000,0.20],[2000000,0.25],[Infinity,0.30]] },
+      '2025-26': { threshold: 350000, corpCashless: 0.25, corpNonCash: 0.275, slabs: [[100000,0.05],[400000,0.10],[500000,0.15],[500000,0.20],[2000000,0.25],[Infinity,0.30]] },
+      '2024-25': { threshold: 350000, corpCashless: 0.25, corpNonCash: 0.275, slabs: [[100000,0.05],[300000,0.10],[400000,0.15],[500000,0.20],[Infinity,0.25]] },
+      '2023-24': { threshold: 350000, corpCashless: 0.275, corpNonCash: 0.30,  slabs: [[100000,0.05],[300000,0.10],[400000,0.15],[500000,0.20],[Infinity,0.25]] },
+      '2022-23': { threshold: 300000, corpCashless: 0.275, corpNonCash: 0.30,  slabs: [[100000,0.05],[300000,0.10],[400000,0.15],[500000,0.20],[Infinity,0.25]] }
+    };
+
+    function fmt(n) {
+      const sign = n < 0 ? '-' : '';
+      return sign + '৳' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+    }
+
+    function switchMode(mode) {
+      const isPwd = mode === 'pwd';
+      document.getElementById('pwdSection').classList.toggle('hidden', !isPwd);
+      document.getElementById('gpSection').classList.toggle('hidden', isPwd);
+      document.getElementById('tabPwdBtn').classList.toggle('active', isPwd);
+      document.getElementById('tabGpBtn').classList.toggle('active', !isPwd);
+    }
+
+    function togglePwdInputs() {
+      const isPlar = document.getElementById('pwdCalcType').value === 'plar';
+      document.getElementById('itemInputs').classList.toggle('hidden', isPlar);
+      document.getElementById('plarInputs').classList.toggle('hidden', !isPlar);
+    }
+
+    function calcPWD() {
+      const ed = PWD_EDITIONS[document.getElementById('pwdYear').value];
+      const mode = document.getElementById('pwdCalcType').value;
+      const workType = document.getElementById('pwdWorkType').value;
+      const tenderPct = parseFloat(document.getElementById('pwdTenderPct').value) || 0;
+      const retPct = parseFloat(document.getElementById('pwdRetentionPct').value) || 0;
+      const hasPsr = document.getElementById('pwdPsr').value === 'yes';
+      const vatMethod = document.getElementById('pwdVatMethod').value;
+
+      let baseCost = 0, ohAmt = 0, profitAmt = 0, subExclVat = 0, sorTotal = 0, vatAdd = 0;
+
+      if (mode === 'item') {
+        const mat = parseFloat(document.getElementById('pwdMaterial').value) || 0;
+        const lab = parseFloat(document.getElementById('pwdLabor').value) || 0;
+        const eqp = parseFloat(document.getElementById('pwdEquip').value) || 0;
+        baseCost = mat + lab + eqp;
+        ohAmt = baseCost * (ed.oh / 100);
+        profitAmt = baseCost * (ed.profit / 100);
+        subExclVat = baseCost + ohAmt + profitAmt;
+        sorTotal = vatMethod === 'factor' ? subExclVat * ed.factor : subExclVat * (1 + ed.vatRate / 100);
+        vatAdd = sorTotal - subExclVat;
+      } else {
+        const area = parseFloat(document.getElementById('plarArea').value) || 0;
+        const rate = parseFloat(document.getElementById('plarBaseRate').value) || 0;
+        baseCost = area * rate;
+        ohAmt = baseCost * (ed.oh / 100);
+        profitAmt = baseCost * (ed.profit / 100);
+        subExclVat = baseCost + ohAmt + profitAmt;
+        sorTotal = baseCost * (1 + ed.plarExtra / 100);
+        vatAdd = sorTotal - subExclVat;
+      }
+
+      const grossBill = sorTotal * (1 + tenderPct / 100);
+      const tenderDiff = grossBill - sorTotal;
+      const vdsDed = grossBill * (ed.vatRate / 100);
+      const aitRate = ed.ait[workType] * (hasPsr ? 1 : 1.5);
+      const aitDed = grossBill * (aitRate / 100);
+      const retDed = grossBill * (retPct / 100);
+      const netPayable = grossBill - vdsDed - aitDed - retDed;
+
+      document.getElementById('pwdEditionPill').textContent = ed.label;
+      document.getElementById('pwdVatBadge').textContent = `VAT: ${ed.vatRate.toFixed(1)}% · AIT: ${aitRate.toFixed(1)}%`;
+      document.getElementById('pwdKpiGross').textContent = fmt(grossBill);
+      document.getElementById('pwdKpiNet').textContent = fmt(netPayable);
+
+      document.getElementById('pBase').textContent = fmt(baseCost);
+      document.getElementById('pOh').textContent = fmt(ohAmt);
+      document.getElementById('pProfit').textContent = fmt(profitAmt);
+      document.getElementById('pSub').textContent = fmt(subExclVat);
+      document.getElementById('pVatMeta').textContent = mode === 'plar' ? `PLAR ${ed.plarExtra}%` : (vatMethod === 'factor' ? `Factor ${ed.factor}` : `${ed.vatRate}%`);
+      document.getElementById('pVatAdd').textContent = fmt(vatAdd);
+      document.getElementById('pSor').textContent = fmt(sorTotal);
+      document.getElementById('pTenderLbl').textContent = `${tenderPct >= 0 ? '+' : ''}${tenderPct}%`;
+      document.getElementById('pTenderAmt').textContent = fmt(tenderDiff);
+      document.getElementById('pVdsDed').textContent = '-' + fmt(vdsDed);
+      document.getElementById('pAitDed').textContent = '-' + fmt(aitDed);
+      document.getElementById('pRetDed').textContent = '-' + fmt(retDed);
+      document.getElementById('pNet').textContent = fmt(netPayable);
+
+      if (grossBill > 0) {
+        document.getElementById('pBarNet').style.width = `${(netPayable / grossBill * 100).toFixed(1)}%`;
+        document.getElementById('pBarVat').style.width = `${(vdsDed / grossBill * 100).toFixed(1)}%`;
+        document.getElementById('pBarAit').style.width = `${(aitDed / grossBill * 100).toFixed(1)}%`;
+        document.getElementById('pBarRet').style.width = `${(retDed / grossBill * 100).toFixed(1)}%`;
+      }
+    }
+
+    function calcSlabTax(income, yearCfg) {
+      if (income <= yearCfg.threshold) return income > 0 ? 5000 : 0;
+      let rem = income - yearCfg.threshold;
+      let tax = 0;
+      for (const [limit, rate] of yearCfg.slabs) {
+        if (rem <= 0) break;
+        const chunk = Math.min(rem, limit);
+        tax += chunk * rate;
+        rem -= chunk;
+      }
+      return Math.max(tax, 5000);
+    }
+
+    function calcGP() {
+      const ay = document.getElementById('gpYear').value;
+      const secKey = document.getElementById('gpSector').value;
+      const turnover = parseFloat(document.getElementById('gpTurnover').value) || 0;
+      const cogs = parseFloat(document.getElementById('gpCogs').value) || 0;
+      const opex = parseFloat(document.getElementById('gpOpex').value) || 0;
+      const tdsPaid = parseFloat(document.getElementById('gpTdsPaid').value) || 0;
+      const entity = document.getElementById('gpEntity').value;
+      const customGp = parseFloat(document.getElementById('gpCustomBenchmark').value);
+
+      const sector = GP_SECTORS[secKey];
+      const benchPct = (!isNaN(customGp) && customGp > 0) ? customGp : sector.gp;
+      const yrCfg = GP_YEAR_TAX[ay];
+
+      const declGp = turnover - cogs;
+      const declGpPct = turnover > 0 ? (declGp / turnover * 100) : 0;
+      const benchGp = turnover * (benchPct / 100);
+
+      const declNp = Math.max(0, declGp - opex);
+      const benchNp = Math.max(0, benchGp - opex);
+
+      const computeTax = (np) => {
+        if (entity === 'individual') return calcSlabTax(np, yrCfg);
+        if (entity === 'company_cashless') return np * yrCfg.corpCashless;
+        return np * yrCfg.corpNonCash;
+      };
+
+      const declTax = computeTax(declNp);
+      const benchTaxRaw = computeTax(benchNp);
+      const minTax = turnover * sector.minTaxRate;
+      const finalAssessedTax = Math.max(benchTaxRaw, minTax, tdsPaid);
+      const netPayable = benchTaxRaw - tdsPaid;
+
+      document.getElementById('gpAyPill').textContent = `AY ${ay}`;
+      document.getElementById('gpKpiRate').textContent = `${declGpPct.toFixed(1)}% vs ${benchPct.toFixed(1)}%`;
+      document.getElementById('gpKpiTax').textContent = fmt(Math.max(benchTaxRaw, minTax));
+
+      const riskBadge = document.getElementById('gpRiskBadge');
+      const alertBox = document.getElementById('gpAlertBox');
+      if (declGpPct < benchPct) {
+        riskBadge.textContent = '⚠️ Account Rejection Risk';
+        riskBadge.className = 'pill warn';
+        alertBox.className = 'alert-box';
+        alertBox.innerHTML = `<strong>সতর্কতা:</strong> আপনার ঘোষিত GP (${declGpPct.toFixed(1)}%) এনবিআর বেঞ্চমার্ক (${benchPct.toFixed(1)}%) থেকে কম। পূর্ণাঙ্গ ভাউচার ও অডিটেড রিপোর্ট না থাকলে কর কর্মকর্তা Best Judgment Assessment (Sec 183) প্রয়োগ করে অতিরিক্ত <strong>${fmt(benchTaxRaw - declTax)}</strong> কর আরোপ করতে পারেন।`;
+      } else {
+        riskBadge.textContent = '✓ Safe GP Margin';
+        riskBadge.className = 'pill';
+        alertBox.className = 'alert-box ok';
+        alertBox.innerHTML = `<strong>নিরাপদ অবস্থান:</strong> আপনার ঘোষিত GP (${declGpPct.toFixed(1)}%) এনবিআর বেঞ্চমার্ক (${benchPct.toFixed(1)}%)–এর সমান বা উপরে রয়েছে।`;
+      }
+
+      document.getElementById('gDeclGp').textContent = fmt(declGp) + ` (${declGpPct.toFixed(1)}%)`;
+      document.getElementById('gBenchPct').textContent = `${benchPct.toFixed(1)}%`;
+      document.getElementById('gBenchGp').textContent = fmt(benchGp);
+      document.getElementById('gDeclNp').textContent = fmt(declNp);
+      document.getElementById('gBenchNp').textContent = fmt(benchNp);
+      document.getElementById('gDeclTax').textContent = fmt(declTax);
+      document.getElementById('gBenchTax').textContent = fmt(benchTaxRaw);
+      document.getElementById('gMinTax').textContent = fmt(minTax);
+      document.getElementById('gAitCredit').textContent = '-' + fmt(tdsPaid);
+      document.getElementById('gFinalPayable').textContent = netPayable >= 0 ? fmt(netPayable) + ' প্রদেয়' : fmt(Math.abs(netPayable)) + ' রিফান্ড/অ্যাডজাস্ট';
+    }
+
+    function copyReport(type) {
+      const txt = type === 'pwd'
+        ? `TaxCalculator.BD PWD Rate Summary\nEdition: ${document.getElementById('pwdEditionPill').textContent}\nGross Bill: ${document.getElementById('pwdKpiGross').textContent}\nNet Cheque Payable: ${document.getElementById('pwdKpiNet').textContent}`
+        : `TaxCalculator.BD GP Rate Assessment\nAY: ${document.getElementById('gpAyPill').textContent}\nGP Comparison: ${document.getElementById('gpKpiRate').textContent}\nAssessed Tax: ${document.getElementById('gpKpiTax').textContent}\nNet Balance: ${document.getElementById('gFinalPayable').textContent}`;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => alert('Summary copied!'));
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      calcPWD();
+      calcGP();
+    });
+  </script>
+</body>
+</html>

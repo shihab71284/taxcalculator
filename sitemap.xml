@@ -13,6 +13,12 @@
     <priority>0.95</priority>
   </url>
   <url>
+    <loc>https://taxcalculator.bd/pwd-gp-calculator/</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://taxcalculator.bd/pricing.html</loc>
     <lastmod>2026-11-29</lastmod>
     <changefreq>monthly</changefreq>
