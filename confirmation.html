@@ -72,10 +72,11 @@
             box-shadow: 0 4px 12px rgba(0,0,0,0.05);
         }
 
-        h1 {
+        h1, h2.status-title {
             text-align: center;
             color: var(--dark-navy);
             margin-bottom: 1.5rem;
+            font-size: 2rem;
         }
 
         .topnav {
@@ -248,7 +249,7 @@
         <!-- Failure state -->
         <div id="failBox" style="display: none;">
             <div class="check">❌</div>
-            <h1>Payment was not completed</h1>
+            <h2 class="status-title">Payment was not completed</h2>
             <div class="info-box">
                 <p>The payment provider reported that this payment failed or was cancelled. No subscription was
                 activated and (if the provider confirms) no money was taken.</p>
@@ -261,7 +262,7 @@
 
         <!-- Neutral state — no payment information in the link (default; never fakes a success) -->
         <div id="emptyBox">
-            <h1>No payment information found</h1>
+            <h2 class="status-title">No payment information found</h2>
             <div class="info-box">
                 <p>This confirmation page was opened without any payment details in the link, so there is
                 nothing to confirm here.</p>
@@ -348,7 +349,7 @@
     </script>
 
     <noscript>
-      <h1>Subscription confirmation — taxcalculator.bd</h1>
+      <h2>Subscription confirmation — taxcalculator.bd</h2>
       <p>This page shows your TaxCalculator Pro subscription details (plan, validity, transaction ID, amount, payment method) after a verified payment. JavaScript is required to display the details from the payment provider link.</p>
       <p>Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000. Phone: +8801578-367800.</p>
     </noscript>

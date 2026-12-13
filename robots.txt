@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://taxcalculator.bd/sitemap.xml
+Sitemap: https://taxcalculator.bd/hs-sitemap.xml
