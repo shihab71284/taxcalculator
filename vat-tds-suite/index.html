@@ -121,6 +121,9 @@
             <option value="400000">নারী / ৬৫+ বয়স্ক (করমুক্ত ৪,০০,০০০৳)</option>
             <option value="475000">প্রতিবন্ধী / তৃতীয় লিঙ্গ (করমুক্ত ৪,৭৫,০০০৳)</option>
             <option value="500000">গেজেটভুক্ত মুক্তিযোদ্ধা (করমুক্ত ৫,০০,০০০৳)</option>
+            <option value="firm">ফার্ম / ব্যক্তিসংঘ (AOP) — SRO 443/2026, করবর্ষ ২০২৬-২৭</option>
+            <option value="farm">কৃষি/মৎস্য/প্রাণিসম্পদ আয় (ব্যক্তি) — SRO 444/2026</option>
+            <option value="textile">টেক্সটাইল উৎপাদন ব্যবসা — ১৫% (SRO 449/2026)</option>
           </select>
         </label>
         <label>অনুমোদিত বিনিয়োগ (সঞ্চয়পত্র/DPS/বীমা ৳): <input type="number" id="incInv" value="150000" /></label>
@@ -159,6 +162,19 @@
         </table>
       </section>
     </div>
+
+    <section class="ledger-card" style="margin-top:1rem;">
+      <h2>নতুন আয়কর হার — SRO ৪৪৩, ৪৪৪ ও ৪৪৯-আইন/আয়কর/২০২৬</h2>
+      <p>অভ্যন্তরীণ সম্পদ বিভাগের প্রজ্ঞাপন (গেজেট ১৭ ডিসেম্বর ২০২৬, তাৎক্ষণিক কার্যকর) অনুযায়ী:</p>
+      <table>
+        <thead><tr><th>করদাতা / আয়</th><th>হার</th></tr></thead>
+        <tbody>
+          <tr><td>ফার্ম ও ব্যক্তিসংঘ (AOP), করবর্ষ ২০২৬-২৭ (SRO ৪৪৩)</td><td>প্রথম ৪ লাখ ০%, পরের ৩ লাখ ১০%, পরের ৪ লাখ ১৫%, পরের ৫ লাখ ২০%, পরের ২০ লাখ ২৫%, ৩৬ লাখের ওপরে ২৭.৫%</td></tr>
+          <tr><td>কৃষি/মৎস্য/প্রাণিসম্পদ আয় — ব্যক্তি (SRO ৪৪৪)</td><td>প্রথম ৩ লাখ ৫%, পরের ৫ লাখ ১০%, অবশিষ্ট ১৫%</td></tr>
+          <tr><td>টেক্সটাইল উৎপাদন ব্যবসার আয়, ২০২৯-৩০ করবর্ষ পর্যন্ত (SRO ৪৪৯)</td><td>১৫% (আগে ২৭.৫%; কোম্পানির পাশাপাশি মালিকানা ও অংশীদারি ফার্মও প্রযোজ্য)</td></tr>
+        </tbody>
+      </table>
+    </section>
   </main>
 
   <script>
@@ -179,7 +195,28 @@
 
       function calcIncome() {
         const inc = +document.getElementById('incTotal').value || 0;
-        const ex = +document.getElementById('incCat').value || 350000;
+        const cat = document.getElementById('incCat').value;
+        // SRO 443/444/449-Law/Income Tax/2026 (gazette 17 Dec 2026, immediate effect)
+        const sroSlabs = {
+          firm: [[400000, 0], [300000, 0.10], [400000, 0.15], [500000, 0.20], [2000000, 0.25], [Infinity, 0.275]],
+          farm: [[300000, 0.05], [500000, 0.10], [Infinity, 0.15]],
+          textile: [[Infinity, 0.15]]
+        };
+        if (sroSlabs[cat]) {
+          let rem2 = inc, gross2 = 0;
+          for (const [cap, r] of sroSlabs[cat]) {
+            if (rem2 <= 0) break;
+            const take = Math.min(rem2, cap);
+            gross2 += take * r;
+            rem2 -= take;
+          }
+          const sroNo = cat === 'firm' ? '৪৪৩' : cat === 'farm' ? '৪৪৪' : '৪৪৯';
+          document.getElementById('incRes').innerHTML =
+            '<div class="row"><span>মোট আরোপযোগ্য কর (SRO ' + sroNo + '-আইন/আয়কর/২০২৬):</span><span>' + fmt(gross2) + '</span></div>' +
+            '<div class="row"><span>কার্যকর হার:</span><span>' + (inc > 0 ? (gross2 / inc * 100).toFixed(2) : '0.00') + '%</span></div>';
+          return;
+        }
+        const ex = +cat || 350000;
         const inv = +document.getElementById('incInv').value || 0;
         let rem = Math.max(0, inc - ex);
         const slabs = [[100000, 0.05], [400000, 0.10], [500000, 0.15], [500000, 0.20], [Infinity, 0.25]];
