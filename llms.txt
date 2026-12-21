@@ -19,9 +19,14 @@
   - [Smartphone & Laptop Import Duty BD](https://taxcalculator.bd/guides/smartphone-laptop-import-duty-bd/)
   - [Solar Panel & EV Import Duty BD](https://taxcalculator.bd/guides/solar-panel-ev-import-duty-bd/)
 
+- [VAT, Income Tax & TDS Suite](https://taxcalculator.bd/vat-tds-suite/): Mushak 9.1/6.3, income tax (AY 2026-27: tax-free Tk 4,00,000, slabs 10-30%, minimum tax Tk 5,000) and TDS/VDS.
+- [PWD & GP Rate Calculator](https://taxcalculator.bd/pwd-gp-calculator/)
+  - [A-Challan & Sonali Bank e-Challan Guide](https://taxcalculator.bd/guides/a-challan-sonali-bank-e-challan-guide/)
+
 ## Legal & Contact
 
 - [About](https://taxcalculator.bd/about/) | [Contact](https://taxcalculator.bd/contact/) | [Privacy](https://taxcalculator.bd/privacy/) | [Terms](https://taxcalculator.bd/terms/) | [Cookies](https://taxcalculator.bd/cookies/)
 - [Sitemap](https://taxcalculator.bd/sitemap.xml)
 - Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
-- Phone: +8801578367800 | Email: vatx.bd@gmail.com
+- Phone: +8801578-367800
+- Last updated: 21 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com

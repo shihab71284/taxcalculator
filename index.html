@@ -114,6 +114,33 @@
         "@type": "Answer",
         "text": "হিসাবে ছয়টি উপাদান দেখানো হয়: CD (কাস্টমস ডিউটি), SD (সম্পূরক শুল্ক), VAT (ভ্যাট), AIT (অগ্রিম আয়কর), RD (নিয়ন্ত্রণমূলক শুল্ক) এবং AT (অগ্রিম কর)।"
       }
+    },
+    {
+      "@type": "Question",
+      "inLanguage": "bn",
+      "name": "বাংলাদেশে আমদানি শুল্ক কীভাবে হিসাব হয়?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "শুল্কায়নযোগ্য মূল্য AV = CIF + ১% ল্যান্ডিং চার্জ। AV-এর ওপর CD ও RD, (AV+CD+RD)-এর ওপর SD, SD-সহ মোটের ওপর ১৫% ভ্যাট ও AT এবং AV-এর ওপর AIT বসে। হার পণ্যের ৮ সংখ্যার HS কোড অনুযায়ী এনবিআরের ট্যারিফ তফসিল থেকে নিতে হয়।"
+      }
+    },
+    {
+      "@type": "Question",
+      "inLanguage": "bn",
+      "name": "মোট কর ভার (TTI) কী?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "TTI = (CD + RD + SD + VAT + AIT + AT) ÷ শুল্কায়নযোগ্য মূল্য × ১০০%। শুল্কগুলো ধাপে ধাপে বসে বলে TTI হারের সরল যোগফলের চেয়ে বেশি হয়।"
+      }
+    },
+    {
+      "@type": "Question",
+      "inLanguage": "bn",
+      "name": "২০২৬-২৭ করবর্ষে আয়কর করমুক্ত সীমা ও স্ল্যাব কত?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "সাধারণ করদাতার করমুক্ত সীমা ৪,০০,০০০ টাকা। সীমার ওপরে ধাপে ধাপে ১০% (পরের ৩ লাখ), ১৫% (পরের ৪ লাখ), ২০% (পরের ৫ লাখ), ২৫% (পরের ২০ লাখ) ও বাকি আয়ে ৩০% হারে কর বসে। ন্যূনতম কর ৫,০০০ টাকা, প্রথম রিটার্নে ১,০০০ টাকা।"
+      }
     }
   ]
 }
@@ -344,11 +371,77 @@
             <p class="pro-note" id="proStatus">Loading <code>tariff-db.csv</code>...</p>
         </div>
 
-        <section style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border-color);font-size:0.9rem;color:#475569;">
-            <h2 style="font-size:1.1rem;color:var(--dark-navy);margin-bottom:0.5rem;">How Bangladesh Custom Duty &amp; Total Tax Incidence (TTI) Work</h2>
-            <p style="margin-bottom:0.6rem;">Under the Bangladesh Customs Act and NBR Tariff Schedule (FY 2025-26), import duties cascade sequentially: <strong>Customs Duty (CD)</strong> and <strong>Regulatory Duty (RD)</strong> apply to Assessable Value, <strong>Supplementary Duty (SD)</strong> applies to <code>AV + CD + RD</code>, and <strong>15% VAT</strong> + <strong>Advance Tax (AT)</strong> apply on top of the SD-inclusive value, while <strong>5% AIT</strong> is assessed on AV and is adjustable in your Income Tax return.</p>
-            <p style="font-size:0.82rem;color:#64748b;margin-bottom:0.6rem;"><strong>Author &amp; Reviewer:</strong> TaxCalculator.BD Trade &amp; Tariff Research Team (Chattogram) &middot; <time datetime="2026-12-09">Updated: December 9, 2026</time></p>
-            <p style="font-size:0.82rem;"><a href="about/">About</a> &middot; <a href="contact/">Contact</a> &middot; <a href="privacy/">Privacy Policy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="guides/">Customs Guides</a> &middot; <a href="vat-tds-suite/">VAT &amp; TDS Suite</a></p>
+        <section style="margin-top:1.75rem;padding-top:1.25rem;border-top:1px solid var(--border-color);font-size:0.95rem;color:#334155;line-height:1.75;">
+            <h2 style="font-size:1.25rem;color:var(--dark-navy);margin-bottom:0.5rem;">বাংলাদেশে আমদানি শুল্ক হিসাব: সংক্ষেপে উত্তর</h2>
+            <p style="font-size:0.85rem;color:#64748b;margin-bottom:0.6rem;">সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬ · পর্যালোচনা: S M Sihabul Islam</p>
+            <p style="margin-bottom:0.6rem;"><strong>সংক্ষেপে উত্তর:</strong> বাংলাদেশে আমদানি শুল্ক একটিমাত্র হার নয় — ছয়টি কর ধাপে ধাপে বসে। প্রথমে শুল্কায়নযোগ্য মূল্য (AV) = CIF মূল্য + ১% ল্যান্ডিং চার্জ। তারপর AV-এর ওপর কাস্টমস ডিউটি (CD) ও রেগুলেটরি ডিউটি (RD); (AV+CD+RD)-এর ওপর সম্পূরক শুল্ক (SD); SD-সহ মোটের (AV+CD+RD+SD) ওপর ১৫% ভ্যাট ও অগ্রিম কর (AT); আর AV-এর ওপর অগ্রিম আয়কর (AIT, সাধারণত ৫%)। প্রতিটি হারের পরিমাণ নির্ভর করে পণ্যের ৮ সংখ্যার HS কোডের ওপর — হার এনবিআরের কাস্টমস ট্যারিফ তফসিল থেকে নিতে হয়। ওপরের ফ্রি ক্যালকুলেটরে HS কোড ও AV বসালেই পুরো ভাঙন ও মোট পরিশোধযোগ্য অঙ্ক পাওয়া যায়।</p>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">শুল্কের ধাপ ও হিসাবের ভিত্তি</h3>
+            <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+              <thead><tr>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">ধাপ</th>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">কিসের ওপর হিসাব</th>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">হার কোথা থেকে</th>
+              </tr></thead>
+              <tbody>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">শুল্কায়নযোগ্য মূল্য (AV)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">CIF (দাম + বিমা + ভাড়া) + ১% ল্যান্ডিং চার্জ</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">কাস্টমস বিনিময় হারে টাকায় রূপান্তর</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">কাস্টমস ডিউটি (CD)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">HS কোড অনুযায়ী ট্যারিফ (সাধারণত ০%–২৫%)</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">রেগুলেটরি ডিউটি (RD)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">নির্দিষ্ট পণ্যে ট্যারিফ অনুযায়ী</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">সম্পূরক শুল্ক (SD)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV + CD + RD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">HS কোড অনুযায়ী ট্যারিফ</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">ভ্যাট (VAT)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV + CD + RD + SD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">সাধারণত ১৫%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">অগ্রিম আয়কর (AIT)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">সাধারণত ৫%; আয়কর রিটার্নে সমন্বয় হয়</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">অগ্রিম কর (AT)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">AV + CD + RD + SD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">সাধারণত ৫%; মূসক ৯.১-এ সমন্বয়/রেয়াত হয়</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">হিসাবের উদাহরণ (ধারণামূলক হার)</h3>
+            <p style="margin-bottom:0.6rem;">ধরুন একটি তৈরি ভোগ্যপণ্যের CIF মূল্য ১,০০,০০০ টাকা এবং ট্যারিফ হার CD ২৫%, RD ৫%, SD ০%, ভ্যাট ১৫%, AIT ৫%, AT ৫%। এগুলো উদাহরণের হার — আপনার পণ্যের হার HS কোড অনুযায়ী আলাদা হবে।</p>
+            <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+              <thead><tr>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">ধাপ</th>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">ভিত্তি (টাকা)</th>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">হার</th>
+                <th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">কর (টাকা)</th>
+              </tr></thead>
+              <tbody>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">শুল্কায়নযোগ্য মূল্য (CIF + ১%)</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">—</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">—</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,০১,০০০</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">CD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,০১,০০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">২৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">২৫,২৫০</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">RD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,০১,০০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫,০৫০</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">SD</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,৩১,৩০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">০%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">০</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">ভ্যাট</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,৩১,৩০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১৯,৬৯৫</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">AIT</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,০১,০০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫,০৫০</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">AT</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">১,৩১,৩০০</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৬,৫৬৫</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;"><strong>মোট শুল্ক ও কর (বন্দরে নগদ)</strong></td><td style="border:1px solid #cbd5e1;padding:0.45rem;"></td><td style="border:1px solid #cbd5e1;padding:0.45rem;"></td><td style="border:1px solid #cbd5e1;padding:0.45rem;"><strong>৬১,৬১০</strong></td></tr>
+              </tbody>
+            </table>
+            </div>
+            <p style="margin:0.6rem 0;">অর্থাৎ মোট কর ভার (TTI) = ৬১,৬১০ ÷ ১,০১,০০০ ≈ AV-এর ৬১% — হারের সরল যোগফল (৫৫%) নয়, কারণ ভ্যাট ও AT বসে CD/RD-সহ বড় ভিত্তির ওপর। নিবন্ধিত আমদানিকারকের ক্ষেত্রে ভ্যাট ও AT উপকরণ রেয়াতে এবং AIT আয়কর রিটার্নে সমন্বয় হয়; ব্যবসার প্রকৃত খরচ মূলত CD, RD ও SD, কিন্তু বন্দরে নগদে ছয়টিই দিতে হয়। বন্দর চার্জ, সিএন্ডএফ কমিশন ও পরিবহন খরচ এই হিসাবের বাইরে।</p>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">CD হার বদলালে TTI কত হয় (RD ০%, SD ০%, ভ্যাট ১৫%, AIT ৫%, AT ৫% ধরে)</h3>
+            <div style="overflow-x:auto;">
+            <table style="width:100%;border-collapse:collapse;font-size:0.9rem;">
+              <thead><tr><th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">CD হার</th><th style="border:1px solid #cbd5e1;padding:0.45rem;text-align:left;">মোট কর ভার (TTI, AV-এর %)</th></tr></thead>
+              <tbody>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">০%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">২৫.০%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">১%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">২৬.২%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৩১.০%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">১০%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৩৭.০%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">১৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৪৩.০%</td></tr>
+                <tr><td style="border:1px solid #cbd5e1;padding:0.45rem;">২৫%</td><td style="border:1px solid #cbd5e1;padding:0.45rem;">৫৫.০%</td></tr>
+              </tbody>
+            </table>
+            </div>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">আয়কর ক্যালকুলেটর খুঁজছেন?</h3>
+            <p style="margin-bottom:0.6rem;">ব্যক্তি আয়করের হিসাবের জন্য আমাদের <a href="vat-tds-suite/">ভ্যাট, আয়কর ও টিডিএস স্যুট</a> ব্যবহার করুন। করবর্ষ ২০২৬-২৭-এ সাধারণ করদাতার করমুক্ত সীমা ৪,০০,০০০ টাকা (নারী/৬৫+ ৪,৫০,০০০; প্রতিবন্ধী/তৃতীয় লিঙ্গ ৫,২৫,০০০; গেজেটভুক্ত যুদ্ধাহত মুক্তিযোদ্ধা ও জুলাই যোদ্ধা ৫,৫০,০০০ টাকা)। সীমার ওপরে ধাপে ধাপে ১০% (পরের ৩ লাখ), ১৫% (পরের ৪ লাখ), ২০% (পরের ৫ লাখ), ২৫% (পরের ২০ লাখ) ও বাকি আয়ে ৩০% হারে কর বসে। ন্যূনতম কর ৫,০০০ টাকা (প্রথম রিটার্নে ১,০০০ টাকা); বিনিয়োগ রেয়াত করযোগ্য আয়ের ৩%, বিনিয়োগের ১০% ও ৭,৫০,০০০ টাকার মধ্যে সবচেয়ে কম অঙ্ক। রিটার্ন ৩১ ডিসেম্বর ২০২৬-এর মধ্যে দিলে বাড়তি কর লাগে না; কর পরিশোধের নিয়ম <a href="guides/a-challan-sonali-bank-e-challan-guide/">এ-চালান গাইডে</a> দেখুন।</p>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">সাধারণ প্রশ্নোত্তর</h3>
+            <p style="margin-bottom:0.4rem;"><strong>বাংলাদেশে আমদানি শুল্ক কীভাবে হিসাব হয়?</strong><br>প্রথমে শুল্কায়নযোগ্য মূল্য (AV = CIF + ১% ল্যান্ডিং চার্জ) বের করুন। AV-এর ওপর CD ও RD, (AV+CD+RD)-এর ওপর SD, SD-সহ মোটের ওপর ১৫% ভ্যাট ও AT এবং AV-এর ওপর AIT বসে। সবগুলোর যোগফলই মোট শুল্ক ও কর; AV-এর শতকরা হার হিসেবে তা-ই TTI।</p>
+            <p style="margin-bottom:0.4rem;"><strong>আমার পণ্যের শুল্কহার কোথায় পাব?</strong><br>পণ্যের ৮ সংখ্যার HS কোড অনুযায়ী এনবিআরের কাস্টমস ট্যারিফ তফসিলে CD, RD, SD, VAT, AIT ও AT-এর হার দেওয়া থাকে। হার প্রতি বাজেটে ও SRO-তে বদলাতে পারে, তাই চালান পাঠানোর আগে হালনাগাদ ট্যারিফ যাচাই করুন বা সিএন্ডএফ এজেন্টের কাছে নিশ্চিত হোন।</p>
+            <p style="margin-bottom:0.4rem;"><strong>TTI হারের যোগফলের চেয়ে বেশি হয় কেন?</strong><br>কারণ SD, ভ্যাট ও AT বসে আগের শুল্কসহ বড় ভিত্তির ওপর। যেমন CD ২৫%, RD ৫%, ভ্যাট ১৫%, AIT ৫%, AT ৫% যোগ করলে ৫৫%, কিন্তু প্রকৃত TTI হয় AV-এর প্রায় ৬১%।</p>
+            <p style="margin-bottom:0.4rem;"><strong>ভ্যাট, AT ও AIT কি ফেরত/সমন্বয় হয়?</strong><br>নিবন্ধিত আমদানিকারকের ক্ষেত্রে আমদানি ভ্যাট ও AT মূসক রিটার্নে উপকরণ রেয়াত/সমন্বয় হয় এবং AIT বার্ষিক আয়কর রিটার্নে সমন্বয় হয়। CD, RD ও SD সাধারণত ব্যবসার খরচ হিসেবেই থাকে।</p>
+            <p style="margin-bottom:0.4rem;"><strong>যাত্রীর ব্যাগেজে আনা পণ্যে কি এই হিসাব প্রযোজ্য?</strong><br>না। যাত্রীর সঙ্গে আনা পণ্যে ব্যাগেজ বিধির নির্দিষ্ট ছাড় ও হার প্রযোজ্য। এই ক্যালকুলেটর বিল অব এন্ট্রির মাধ্যমে বাণিজ্যিক আমদানির জন্য।</p>
+            <h3 style="font-size:1.05rem;color:var(--dark-navy);margin:1rem 0 0.4rem;">সম্পর্কিত গাইড ও টুল</h3><ul style="margin:0 0 0.6rem 1.1rem;"><li><a href="guides/hs-code-lookup-bangladesh/">HS কোড গাইড</a></li><li><a href="guides/assessable-value-cif-landing-charge/">শুল্কায়নযোগ্য মূল্য</a></li><li><a href="guides/customs-duty-cd-rates-bd/">CD হার</a></li><li><a href="guides/regulatory-duty-rd-bangladesh/">RD গাইড</a></li><li><a href="guides/supplementary-duty-sd-calculation/">SD হিসাব</a></li><li><a href="guides/import-vat-ait-at-formula/">ভ্যাট/AIT/AT ফর্মুলা</a></li><li><a href="guides/total-tax-incidence-tti-bd/">TTI গাইড</a></li><li><a href="guides/smartphone-laptop-import-duty-bd/">স্মার্টফোন/ল্যাপটপ শুল্ক</a></li><li><a href="guides/solar-panel-ev-import-duty-bd/">সোলার/EV শুল্ক</a></li><li><a href="guides/chittagong-port-customs-clearance/">চট্টগ্রাম বন্দর খালাস</a></li><li><a href="guides/a-challan-sonali-bank-e-challan-guide/">এ-চালান গাইড</a></li><li><a href="vat-tds-suite/">ভ্যাট-আয়কর-টিডিএস স্যুট</a></li><li><a href="pwd-gp-calculator/">PWD/GP ক্যালকুলেটর</a></li><li><a href="guides/">সকল গাইড</a></li></ul>
+            <p style="font-size:0.85rem;color:#64748b;margin:0.8rem 0 0.6rem;"><strong>Author &amp; Reviewer:</strong> S M Sihabul Islam, TaxCalculator.BD (114, Alkaran, GPO, Kotowali, Chittagong, 4000 · +8801578-367800) &middot; <time datetime="2026-12-21">সর্বশেষ হালনাগাদ: ২১ ডিসেম্বর ২০২৬</time>। ক্যালকুলেটরের ট্যারিফ ডেটা ও উদাহরণের হার ধারণামূলক — চূড়ান্ত শুল্ক কাস্টমস শুল্কায়নেই নির্ধারিত হয়।</p>
+            <p style="font-size:0.9rem;"><a href="about/">About</a> &middot; <a href="contact/">Contact</a> &middot; <a href="privacy/">Privacy Policy</a> &middot; <a href="terms/">Terms</a> &middot; <a href="guides/">Customs Guides</a> &middot; <a href="vat-tds-suite/">VAT &amp; TDS Suite</a> &middot; <a href="pwd-gp-calculator/">PWD &amp; GP Calculator</a> &middot; <a href="guides/a-challan-sonali-bank-e-challan-guide/">A-Challan Guide</a></p>
         </section>
     </div>
 
