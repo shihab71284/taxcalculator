@@ -2,6 +2,16 @@
 
 > Customs Tariff Calculator for Bangladesh (FY 2025-26 / 2026-27) — calculate Customs Duty (CD), Regulatory Duty (RD), Supplementary Duty (SD), VAT, AIT, AT, and Total Tax Incidence (TTI) for goods imported into Bangladesh.
 
+## Entity
+
+- Name: taxcalculator.bd (TaxCalculator.BD)
+- Founder: S M Sihabul Islam
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
+- Phone: +8801578-367800
+- Area served: Bangladesh
+- Knows about: Bangladesh customs duty (CD), RD, SD, import VAT/AIT/AT, Total Tax Incidence (TTI), HS codes, assessable value (CIF + landing charge), income tax/VAT/TDS and PWD/GP calculators
+- Sister services: vatx.bd, shikka.bd, psr.bd, exporter.bd, entertainment.bd, gotax.si, rankhub.site
+
 ## Key pages
 
 - [Customs Tariff & Custom Duty Calculator](https://taxcalculator.bd/): Free calculator — load your own tariff CSV, search by HS code or description, and get a CD, SD, VAT, AIT, RD and AT breakdown with total payable in BDT.
@@ -27,6 +37,6 @@
 
 - [About](https://taxcalculator.bd/about/) | [Contact](https://taxcalculator.bd/contact/) | [Privacy](https://taxcalculator.bd/privacy/) | [Terms](https://taxcalculator.bd/terms/) | [Cookies](https://taxcalculator.bd/cookies/)
 - [Sitemap](https://taxcalculator.bd/sitemap.xml)
-- Address: 114, Alkaran, GPO, Kotowali, Chittagong - 4000, Bangladesh
+- Address: 114, Alkaran, GPO, Kotowali, Chittagong, 4000
 - Phone: +8801578-367800
-- Last updated: 21 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
+- Last updated: 24 December 2026 · Reviewed by S M Sihabul Islam | Email: vatx.bd@gmail.com
