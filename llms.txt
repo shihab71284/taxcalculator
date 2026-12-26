@@ -34,6 +34,11 @@
 - [PWD & GP Rate Calculator](https://taxcalculator.bd/pwd-gp-calculator/)
   - [A-Challan & Sonali Bank e-Challan Guide](https://taxcalculator.bd/guides/a-challan-sonali-bank-e-challan-guide/)
 
+- [ই-রিটার্ন কীভাবে দেবেন](https://taxcalculator.bd/guides/how-to-file-e-return-bangladesh/)
+- [জিরো রিটার্ন কী](https://taxcalculator.bd/guides/zero-return-tin-guide/)
+- [কত বেতন হলে আয়কর লাগবে](https://taxcalculator.bd/guides/salary-tax-how-much-bangladesh/)
+- [PSR কী](https://taxcalculator.bd/guides/psr-proof-of-return-guide/)
+
 ## Legal & Contact
 
 - [About](https://taxcalculator.bd/about/) | [Contact](https://taxcalculator.bd/contact/) | [Privacy](https://taxcalculator.bd/privacy/) | [Terms](https://taxcalculator.bd/terms/) | [Cookies](https://taxcalculator.bd/cookies/)
